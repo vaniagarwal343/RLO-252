@@ -1,0 +1,4161 @@
+{
+ "algorithm": "rlo-sampler-v1",
+ "family_algorithm": "dataset-scoped-all-source-component-and-question-v1",
+ "sampling_seed": 20261120,
+ "train_split": "train",
+ "exam_split": "dev",
+ "title_disjoint": true,
+ "source_sha256": {
+  "hotpotqa_train": "0c2cf189d80910571cbcffdeb17474110e505c52dc534d8ee448f318c34d0d20",
+  "hotpotqa_dev": "810332ac58d1f5862e20e25825e8b455e92df5965f7bf719878756f2ccd460f7",
+  "musique_train": "83a75b1e11e4e9bb8f8308e72ac40ca617ae4431b3a0d955b61cab259248490a",
+  "musique_dev": "15fa63794d18a94ce12411aca6e2327e65b6e83b0b1490efab3f1962e48abf3b"
+ },
+ "stats": {
+  "records": 120207,
+  "september_ids": 1679,
+  "september_ids_matched": 1679,
+  "excluded_families": 814,
+  "supply": {
+   "exam/musique": {
+    "wanted": 520,
+    "got": 520
+   },
+   "exam/hotpotqa": {
+    "wanted": 270,
+    "got": 270
+   },
+   "train/musique": {
+    "wanted": 440,
+    "got": 440
+   },
+   "train/hotpotqa": {
+    "wanted": 210,
+    "got": 210
+   }
+  },
+  "skipped": {
+   "exam": {
+    "excluded_family": 311,
+    "family_taken": 0,
+    "family_full": 783
+   },
+   "train": {
+    "excluded_family": 1617,
+    "family_taken": 19,
+    "family_full": 1450,
+    "shares_exam_title": 88
+   }
+  }
+ },
+ "counts": {
+  "train": {
+   "hotpotqa": 120,
+   "musique": 120
+  },
+  "exam": {
+   "hotpotqa": 126,
+   "musique": 126
+  }
+ },
+ "train": [
+  {
+   "dataset": "hotpotqa",
+   "id": "5a88443a55429938390d3f0f",
+   "source_split": "train",
+   "question_sha256": "a12c6b48aaf292c8c1da4c007aa57238a8051366d351e9a688fb67961f3ad1a6",
+   "source_record_sha256": "5b2f28e24e39621109faa944ea4dbabed7f72608b6e49199a3b09e1843f730d9",
+   "family_sha256": "0feccf87eb2371d1030a3aee25867beb8d2743a351ff17afb24073d66c461f50"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ab425e55542991751b4d69a",
+   "source_split": "train",
+   "question_sha256": "4ec3dbf29cf61252e40272722c0fb3393d733fe55d5b0121df04d8370c2976eb",
+   "source_record_sha256": "69963ec0a19e38e6ab2c78b06f6b70ab411d22096b2a335cbf806123df4a52df",
+   "family_sha256": "6ff91b7f32a08fc6326639c3bc68802edf8e57a98af081d1cb07a6e44b9c7445"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ac279f455429921a00aafa3",
+   "source_split": "train",
+   "question_sha256": "02dd509d95167559623cc16573e207e37bcd4f1efa4f8f86fa8edd82611becb0",
+   "source_record_sha256": "3ca82caf1b07b5b953cb2d10987051dbb38562d64e3f27011a60095a7989886d",
+   "family_sha256": "c79a6251ee586284ebf2ea6b493222df243103ffbc2b3f08769a0031078d99bb"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5add7fad5542992ae4cec58b",
+   "source_split": "train",
+   "question_sha256": "862bbf4643514432526120e58aa41844706a1a4455cb590011e7e44507d5dfb6",
+   "source_record_sha256": "d8815a6956983eb0d63b402047997e49b49a2d2f5ccc093102ae4f53ddee4847",
+   "family_sha256": "56e560a8f7935faf08e98936d40cf15fce4c61da1681c5a608d428a7829499ec"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ade4748554299728e26c6a5",
+   "source_split": "train",
+   "question_sha256": "8b59bd79ccd91b08ce9ce74a8220541d0b9f99f4dd6c16fd41924de85ac10878",
+   "source_record_sha256": "5e60ef6f31c05983e0a0dc5257f7a57bea3d94cadac0703f8ab49824061cc872",
+   "family_sha256": "6a73f19139d6673328a0107f1898db5f1d40269e9a7230a1076184a8d12f1403"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a8be6e05542997f31a41df1",
+   "source_split": "train",
+   "question_sha256": "56b283b9e55ef87200b21061415749a2344f3ddc3db4d5f5c83c9b935427ad12",
+   "source_record_sha256": "ea8967ca19293ac2ea4e6237bc2e0550e3adb56e59f624d0ec610dc13ff9505b",
+   "family_sha256": "4f369f0d1bf33d2a9cd4c5c64a35ba06bc4f83f33cea166ae2b96b8ede726ac9"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae14813554299422ee9965c",
+   "source_split": "train",
+   "question_sha256": "35bc82c0439d22e366700e0dbbd795c4ee75c89889411f5a4dca87815fb893ca",
+   "source_record_sha256": "d612deab9d880492cc14710cfa8ee70ea62739a877ed9e63a6060f177d3362fd",
+   "family_sha256": "72f5d8930fb24b42345ccf3175fb9be991146fef775b4b80edaab0abdb62dcfc"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5aba84e455429901930fa7f8",
+   "source_split": "train",
+   "question_sha256": "bba4fa4c20633fbe72f72ca74ddd0a4ccec7a04aa4af80175a734c87a4dbc50b",
+   "source_record_sha256": "216795180ece07bcd63146b6bf9b1ff96e7c09d675b2d931782406f565ea16f2",
+   "family_sha256": "84b9c5ceee9749ccbee7703c86ecc3b7096b06a87b3ed53e38f73975cf24a85c"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a80d86555429938b614220d",
+   "source_split": "train",
+   "question_sha256": "c2619760f1eb45c43289eda9e4cbf46298b67961142ffe5160ebaa8ab9b955f4",
+   "source_record_sha256": "677056a5c07e1e40d3cac0e1c6ced476d0f20da3d3a841633db50e408754f5ef",
+   "family_sha256": "e464266caa7dd622c8e1c6d595fc868ac1c5c6cdefc17a513d1ce95642c4090f"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ab44ab85542990594ba9bf9",
+   "source_split": "train",
+   "question_sha256": "884bc8861ddabf5591060e87770b906e6411d5df55a1a671f470b11199420aa5",
+   "source_record_sha256": "ab5328b25c8fa2a120bde29bffb79dd1a7b52aef797734a687e1d38a5b42ce62",
+   "family_sha256": "2706c58dabae7ab64dbc04247f604549f64786e33c85c43c5d2da7469e6a7b45"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae7d2775542993210983f5e",
+   "source_split": "train",
+   "question_sha256": "a4c5f20efef3ab8276a362fd541cc847125a7e38fe383c25865b3bedf686af8d",
+   "source_record_sha256": "8490a7b4aea0bebbeaf8d5f1e5daf7c8c2b31fdb2424f329bae10e08c7a99c49",
+   "family_sha256": "98a47cc06d07b0f8c5acab6fa52ef86d4f4ae7e96d52b1f908238ea1e2a2941f"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ab6e24a5542995eadef00dd",
+   "source_split": "train",
+   "question_sha256": "03d4bf8ccb59fc3c7cc01712524bf6a698220bff8a95e0aa752f0bcc81ce57df",
+   "source_record_sha256": "82377671146dafd98ef94c96ccf58a900b91b65a9ac94ae4a8d59b5b969cd4e3",
+   "family_sha256": "3ff874f7ce7ce5244b54a229635e39ccbad4c7cf01de357e16fa6da8e57a9384"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae7e66c5542993210983fb0",
+   "source_split": "train",
+   "question_sha256": "1bafeb6d8b631fde09d6f981dbda3265e4f86bb76e8985c395e642629fc235d3",
+   "source_record_sha256": "7849a81afa8668b6cd6b5809d84dc5bfdcdc8675563459537b82f49c1b6979f5",
+   "family_sha256": "c1f26b42c798396f49cffcd9fe68286a20ada3ee1603667e42907d312b2e9bfc"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a726d1f5542997f827839c5",
+   "source_split": "train",
+   "question_sha256": "6d0f353f2e30ddc2271fcb280115b72359dbf33bc942d254dce82766dd48a499",
+   "source_record_sha256": "4cd394fb43d90bedbbe7388688e8acacad3ccdf2aa7da091d4a686a0a116d2f1",
+   "family_sha256": "646d089f52a555e321c7800e563f9733486e148c562c9fa0261fc33d23315d01"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5abeb0045542994516f453ee",
+   "source_split": "train",
+   "question_sha256": "2bcbe11bdc7b60219f293f6c3d526372063ec25642725874f539ca49a28221e2",
+   "source_record_sha256": "87f5a6f9d61537c9deaa9df0de7046a63c4c63bf2527b7c56e2d2cbe35c87828",
+   "family_sha256": "2110764e4ff0a4c94a1c9f573522bbc2974b7c5f97c4419ea53efdaf30b15ecc"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a72ce0f5542991f9a20c59f",
+   "source_split": "train",
+   "question_sha256": "d8dc3ff94fa750ee459fcaa79c8eb7061ef3df553a1fe430a670599d9ff6a899",
+   "source_record_sha256": "735d435d57179a82deecbfba5ac78e3abfc2fd20eabbe9ebb55f377e79b53f2b",
+   "family_sha256": "0f8e15eac7b78a88d548081b83b3fc4c7dafc690c63bb2eb235ab95b3c0b1bad"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ab76c465542995dae37e91a",
+   "source_split": "train",
+   "question_sha256": "9b7c8b6f46f36d7d416ec3f557d673881b27342dbf04e4a471387808a0f53f72",
+   "source_record_sha256": "06b34a2075c1572fb1bee5ba15b972005749fb4e7a0d5df8b207e16a99625ef0",
+   "family_sha256": "11f60e29f8d83e4824444857fe0f7358c40c0c0ac12ed94aa6de27bcbef2d960"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a7f48955542994857a766dd",
+   "source_split": "train",
+   "question_sha256": "f33366c04a40e85ab8dcba4cdd204fe1bdca62401552dd30a39722df346dfd9f",
+   "source_record_sha256": "c72640fe8fb29dff5e39f50fe3bd54249fc1c38e12f2527b42fd5483e17b5509",
+   "family_sha256": "e698f250cb0745e0a2ad05961fe8b9796e92347d508169170aea1878ec543f97"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ac2ea85554299657fa290c2",
+   "source_split": "train",
+   "question_sha256": "e86a7609e907609a2aecc64ed8b87228cd1de04d754debb2334afcd4df6ca052",
+   "source_record_sha256": "2e9e10a2db17b9f4a2963cb50352a8497dac656920b209cfa42a0237d437712c",
+   "family_sha256": "d152f4cf0166f7e873ccefcbac0ad1ee25a12f64751c2c79faf12aebcf5ff370"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae340a15542990afbd1e0f6",
+   "source_split": "train",
+   "question_sha256": "67f4089404552702d37409a0c27a723e972f80feb179dcb2bd121d7a95a3de7f",
+   "source_record_sha256": "42764be1c3ddfcb67412eee2b280d48e2617779ffa8a5915f220bf2528d8c430",
+   "family_sha256": "f00b1da0253f58f258f7c06fde4473adc50e78ad95bf90d358e55bd34a8a158c"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae2a75d554299492dc91c3f",
+   "source_split": "train",
+   "question_sha256": "6ab159925dc93aed8b01bdc08f93c3a02bbe5807b565119da2cd97e1bf6d0ca6",
+   "source_record_sha256": "4594cace77155436446d71090c3f555f60b9da944fe3af5c97ac746a9e9b645c",
+   "family_sha256": "868a5404870a88b5ba7a7b2459ccf65f3eb271c261f6cc7a5f295b540c91d822"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a73176255429901807daf80",
+   "source_split": "train",
+   "question_sha256": "eee61465fb09c4e3e81151acc2b031c829f3e780f5c2f6569c122b07e00bc4af",
+   "source_record_sha256": "114f847fbb0e66078cc2b3475fd9179af211182c65572f8e57375659c5384929",
+   "family_sha256": "408b25de30ae24099924bcfd2a9ec9b9345c58de176e8c709fda99b8c360ba19"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a8f202555429924144829d8",
+   "source_split": "train",
+   "question_sha256": "2240d366c5167126a77aa44d30f517b9cf14bf6e89b0b05798ec5e986338a745",
+   "source_record_sha256": "50e18f817ad76dfad44b9efbef9413dc260b90d4e7674579d6c23af8b0719936",
+   "family_sha256": "d67bdf46d2761d3b635a749ff10d7295b7b9f95138ea39f2e17f890ded6c2172"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5add053b5542990d50227d99",
+   "source_split": "train",
+   "question_sha256": "03f513168c443d6b68e666a4820661366e40cc0d568e4fc7edb6025eccd5e6bd",
+   "source_record_sha256": "3e4a89692dce464f58838808d45c5a3092c5e31be9cc5df8aca1df7464900314",
+   "family_sha256": "509924c65e7800d0f1ef70b1a0cdea0b950db2a9363262b110915a11ff3245ae"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ab947de554299743d22eab6",
+   "source_split": "train",
+   "question_sha256": "f0114503d49d6e43d98d534de89b132c9bf80ec1d64f119ed9569da4ce8e4d41",
+   "source_record_sha256": "dc8001158d35b2334f0f39b264666d4d23c34f25a1a74b7d365c4217b1bef68d",
+   "family_sha256": "0a35efbc676ad2ac36634c2a53e77f2785e7f39b949ce3890d07e4b81957ff07"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5abafddf5542992ccd8e7e97",
+   "source_split": "train",
+   "question_sha256": "cba6282a27be1b6b68876be55c653db46573f1a6b0fc871fe4142c053daf2758",
+   "source_record_sha256": "01cd251606ed46722b027d7539ac8aca8dc493bdc5fdded89ae08635083ab41c",
+   "family_sha256": "735b9408e49076f0468e98a8145d94a42eab0c4646b4e52ec862fea1ceeb2465"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a879adf5542996e4f308880",
+   "source_split": "train",
+   "question_sha256": "db991f0cffcd21e44e6dc72a933ccff5e5ad6f78494a68ff6591b1821276d370",
+   "source_record_sha256": "0db2547d179737a9e066b84aefe02997ab14ced8b069310738a5558802de1676",
+   "family_sha256": "33d8fe4947985e922867f4a1e182e863bea2e5fb7e802a25cab689782f42ab06"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a7bfabc5542996dd594b879",
+   "source_split": "train",
+   "question_sha256": "4441194176ad142e417f574cf23d45239f8cf125391d989625bf4a21c5133b5d",
+   "source_record_sha256": "4b21cb6a3eb3209158a2416a158c715fd0cafab5f948fe4ae6f8b505180f19fc",
+   "family_sha256": "fedde03c48c2123459f7eb28047ef8e71cf4d95170cf874f48eee74a0050b67a"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a877a8a5542996e4f3087fb",
+   "source_split": "train",
+   "question_sha256": "3eb69fa36d8b42a318ffe791c62c42be79f5cf6e3383d17f739d011e44c1a6fa",
+   "source_record_sha256": "798b5b13b7b2b03e0e0da46830ee6623580629896665637a8738a7c2ef999c8c",
+   "family_sha256": "0dc0e0eb12ee79bf0f924e7f05ce4039ddf0a3bb72456bfaa210b3bf6a9e91de"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae684985542996d980e7bcd",
+   "source_split": "train",
+   "question_sha256": "3f679ae10d23812f1e111682bb51a9f129837749c940e9ec52e7e121eba116f6",
+   "source_record_sha256": "3c0daf5438231704e5662249ed78b4757aa867f5cf374b9c69ca487e9d4d5362",
+   "family_sha256": "f7695e3b89d21018d5e15f46221c5cd6ffd6f32f891b427048690ac986f13c08"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a84df715542997175ce1f24",
+   "source_split": "train",
+   "question_sha256": "f3b8928d4b6ddd9c1aad77366040b4057f5b3c60f54a084d1b6b841a3f804d8f",
+   "source_record_sha256": "ba99b927ee69454ecb971e23f107e79991bb720486f53e04a6b23bdbc52c7478",
+   "family_sha256": "b2280af70e4cfa1fe90e7663fd7efa41819e494e26fe9d5643ccc12106f094aa"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a75a2495542992db947368e",
+   "source_split": "train",
+   "question_sha256": "798fa3d12732f99a0c975a70082264cb40b10323d57063fdc0235171025c099f",
+   "source_record_sha256": "36c24242cceb65bbc889f40e50f7c03850da261d0c183ca975c3c992fffc2876",
+   "family_sha256": "3b7aba2a00e7f8caca6e7540886cb59ad0c0f4658438ff77b272666af5bb23aa"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae47bb05542996836b02cb6",
+   "source_split": "train",
+   "question_sha256": "f81d5bf5bb2ba2f9fc34c702a59ebef3ed27fdb08b63a110a3381e33b4ec661e",
+   "source_record_sha256": "ba6fd2103af1450b05529d3d66a79b946c8b037898618bcff694242bcaa1cd97",
+   "family_sha256": "973b20a0139389a1f304ad27c53b096a0ed33a6f96f672c321495b8fbbb6d4ea"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5add32f35542990dbb2f7dc1",
+   "source_split": "train",
+   "question_sha256": "96d993bddc0408d9a22c6bdb56b157a513583baee7d30193cd8bb5020b77c4f0",
+   "source_record_sha256": "87caccf6e60e1488a97b991bb9cf65c07833ada7e6191e18cfc2fbbadd72f5b6",
+   "family_sha256": "dd716f2378fab7257decafbfa9a31c76a5eb7219ae5b852fb0b1e0940e0400fb"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5abdec655542993f32c2a064",
+   "source_split": "train",
+   "question_sha256": "77cc3f336fee3dcfd093f9191e33cc62e9e87128ef2f8ad07032d75ccccb581e",
+   "source_record_sha256": "f1605d37672d846fa6fa611112df4be2948030a774e22867937f9e6417f7ba4e",
+   "family_sha256": "c547c8fc8839eb71033cd89cfb6826a17f7b95df4368a963796ed0d87e00ac34"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a88ad885542994846c1ceb5",
+   "source_split": "train",
+   "question_sha256": "1602f23e7fd21ca6da2078441a5102ea02d62252c6ace4b899a5da651daadf19",
+   "source_record_sha256": "dff2f07ae1927997026c4242680494d4a94293af442e53a09bbf42ca22b46ae1",
+   "family_sha256": "0dc396ad190a40d8d8e2ff5f65bec152ef318027c469e411af5d58eeced6e369"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a899eca554299669944a54c",
+   "source_split": "train",
+   "question_sha256": "b40b4e2d7d6083f47200bc456f47059a5422910ff77572496bc66f7f86e7d5e9",
+   "source_record_sha256": "92902cf18c33005879b72e60ec4d7c9c9c1eb245b30d6fcc9c50ce1f89ac90ea",
+   "family_sha256": "3d8deb46c0c6cbec98a62e52c49264d2e191b5f2a857d6bb74325b7b82365b42"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a7e0a3e5542995f4f4023bd",
+   "source_split": "train",
+   "question_sha256": "cc37921b2816dd622e6404696ad5eb16460c9890524a705f4b96b238def31011",
+   "source_record_sha256": "c5f0d02e13dac267bb17633c04f72ff38843bd6fed7c12006a5b2686fd032c3d",
+   "family_sha256": "a81638f056e95f5bc30d63cf7c13a7842d5d26f804caea57f329f0cd56305782"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a79e6bb5542990198eaefef",
+   "source_split": "train",
+   "question_sha256": "6cec9bf933f2e7d7911652ad0397e8cd347f8cca92662ff8bdfbcbda9f424bc4",
+   "source_record_sha256": "7149e7eb31f030f2a106e93a17f87663605509a50810656f6fd28b941b415235",
+   "family_sha256": "621bbef178095acb14be666c4e46fd039c6cab2168c6e25e4d3c463348a9ecd6"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae0f2fc5542997b2ef7d0a0",
+   "source_split": "train",
+   "question_sha256": "83a44500f9686c01a321d28d3cf1c9af99e88235eec8d05d634b319a3cce3e50",
+   "source_record_sha256": "43ba92e9210248887d73f76b5917a2ff21222f08689e5cd22cc73afcfa444186",
+   "family_sha256": "c4fb276bdb2d0ee35ae06048965235f46484641d35de076797545206472f848c"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a7b8b6d5542995eb53be95a",
+   "source_split": "train",
+   "question_sha256": "f630423041cd503dfcac4f213d9f6deeaa69a2f0bc8d2910605bed9578df9934",
+   "source_record_sha256": "9d60a9b78732066d4cf300b8e9039355d75bda2a92cea6d4e043da3b6a859537",
+   "family_sha256": "5538ede9daeb368d0919a94b248e8ef96342656fbae396af90afbd7cf2f9bcf2"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae646505542992ae0d162ad",
+   "source_split": "train",
+   "question_sha256": "e0d32000117f2ff32be61200f7b715a473c6b1320da03bf29affbadf620478fa",
+   "source_record_sha256": "6862e973be172dda521959f7ac9f6f76504513780a040cc78f48f2f41c87e560",
+   "family_sha256": "d027b9e91f78ba9fd58b023296b1fa872e910b7e0d36b82ea588591c46a6d732"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ab966335542996be20204c4",
+   "source_split": "train",
+   "question_sha256": "b7e668632b9fe758df76377da8e799eb765e075dd795a6060474978510d2f1a8",
+   "source_record_sha256": "b854cdc4bca01bc403f110decdc535f308524b481638a224279a600e506b6e51",
+   "family_sha256": "2c77c04a3261c73682c829491726253358d8aa9cbe8d66835b3e4aa4c174b9fe"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a835a91554299123d8c20fd",
+   "source_split": "train",
+   "question_sha256": "db041350fcc8e6d3c877bd8c4ae1567eaf2fc79316bdadd2816353384a54c2b4",
+   "source_record_sha256": "81c81f2781010ff9ffd3b62a0810f06ff4b53ab2cd59cba99316331bdcc452e2",
+   "family_sha256": "cff0b245765f2327373b96caadbd2260c03009000764cfd1e777788e30049c5b"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5adcde0055429947343537b8",
+   "source_split": "train",
+   "question_sha256": "c9800bb14d40f35d6c4c73e5f58942b6fa3c2fc830cada3617672f490e4d8b8e",
+   "source_record_sha256": "3b192e1165186706e1ff8dbf39e21373ca0e66213ccdffbce50063ec45190027",
+   "family_sha256": "dc442ed110321b8f01773f304adfbbecc5b9a61d529f40860b099074988a0f92"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ab3afea5542992ade7c6e31",
+   "source_split": "train",
+   "question_sha256": "ea3b1d32b5c4f76a89ff790ec0e67aa509cdf7e1f045f1e897a34746f7a68fd0",
+   "source_record_sha256": "d243e866f10656824bff4394c52d5474ebe9bea3a6747a0fa9859cdf96a9d1d1",
+   "family_sha256": "9a0ef57b8fe2cd91a6bbd7676bcb907daf649d601c80f3be9b73b6f308004214"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae217dc5542994d89d5b344",
+   "source_split": "train",
+   "question_sha256": "9b7c93c8b38eda9b7bab90deb8403ee069602c35a9b0e4b3ff6324ef26094583",
+   "source_record_sha256": "d2200b594ca90180030e1d63adc431e59b617e54aa68b09f26df4e4439db9089",
+   "family_sha256": "832feda64129f292ed8fc7e02f7f362d7bd47afb6718b362ebf54c47cd22794b"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ade07e85542997dc790712f",
+   "source_split": "train",
+   "question_sha256": "a811234a657115acf651358b1ea2cd5172e798fe0e223a2f455c32c5c4ecfe3a",
+   "source_record_sha256": "8d6d82ec25462049e96d90340dfced5b40130840562fc07842d7fb988f7266fe",
+   "family_sha256": "2979ce3b79f1dee00f4b388f4072aa7db98cb40336dcc8753f90671662499d59"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a8646de5542991e771815f1",
+   "source_split": "train",
+   "question_sha256": "808db6da3c682750b5dfc36b3f80377cc3b281e5b82c9111586fc929a1a10558",
+   "source_record_sha256": "aeb69067e59254ce82215e38bd5ee7ab67d10fe894743e934caa9fba37d9d926",
+   "family_sha256": "6fe72bb08953eba3fa9e48114ea4d11ec7fd63ea810d2cf667461b2815c6b47a"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a7ae30d5542992d025e6720",
+   "source_split": "train",
+   "question_sha256": "26eeb1a6df2245849d4e0c2673095a1284cabe983bdb60135ab63dcad4ba59ad",
+   "source_record_sha256": "9b56ce4e864cb06b63fbf9e219c15d4a5eebcc2067b3400e4cb5f377d6f4af14",
+   "family_sha256": "156ef52fd9ac5134d789abaffb9cf0d158c34f1c5a4204dc6439acc66525ab07"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5add01055542992c1e3a2509",
+   "source_split": "train",
+   "question_sha256": "9da6b8648528d3e2a85aaf8ab03587b223f7ad4e8e07dc790201f7cb84200906",
+   "source_record_sha256": "3f27f329962a1823673c33a24864fa14b571215018389be84d771404b8dd5fd6",
+   "family_sha256": "fcbd1156f74407f2422b64d052a7d9711096a529e23a4c8b80be75b0de44b3c5"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5abd0960554299700f9d7989",
+   "source_split": "train",
+   "question_sha256": "0b636269ecde4b8ec2afecf73ad24f4acc7fb2fcbd5a624473f33c2de0242d98",
+   "source_record_sha256": "43d32a507539ccec56fac5d6c2b558416f6da63e00a54a6b71078e7702dcf612",
+   "family_sha256": "40525f2d5af7988991aa4fbc4171a673ab5ba83973583f7f52d90496b9017eb9"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a7925a2554299029c4b5f0a",
+   "source_split": "train",
+   "question_sha256": "3d4dfb62c970afe6722f660bee1044fcf6d71681e021b4feb9951a1b5b5242ed",
+   "source_record_sha256": "392cb982dc36554649961ddadf9a93bc0f93e2925f8369c1d9e10e7d9e8b53df",
+   "family_sha256": "d80d1f81c30d27bce81e339bc5dc40e540d3790042a024a3123e3904ff5ab7f2"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5abe2cc25542991f661060f4",
+   "source_split": "train",
+   "question_sha256": "dc61747617f352338e94db4367a9257663d6cc323a8986b72336c97be0740500",
+   "source_record_sha256": "4282356fc929ca2a1e561f3cc98a87c17af9a52d9823edb876a336e614fbc8f4",
+   "family_sha256": "aa2ab3b0e82dfece49451e81d91d81d02367f6b26f06a54f099f7214e5276c39"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a7e9cca5542994959419a2e",
+   "source_split": "train",
+   "question_sha256": "f5ffd53e5126baf4d7ebcb344a2115a1d757bdeb1878041ce164bb589e2b7992",
+   "source_record_sha256": "084d0646413c5846038006e72897c5aaac7351165cb5c0cbade7404fdd8e73bd",
+   "family_sha256": "11a783bc74cd5e5253d09125675c108592f18b3a4e651ff1826b30f62f7a702a"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ab33e9555429969a97a810c",
+   "source_split": "train",
+   "question_sha256": "21663da18d6e6e8de73eeac9419551cf1224cd583242a0c0941f685a4975d9e9",
+   "source_record_sha256": "1d3112b61e8e1d34abe570473758df02a1a31cb168ad9cf1c0d7d86500374ccb",
+   "family_sha256": "2ee2bac7bb7934e2725a684557b5dc06e059c576524a08ecbbf2d6f1c0d57791"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5adce4275542992c1e3a246d",
+   "source_split": "train",
+   "question_sha256": "fb3b1dd3aca120d031c6b43622a60bc0dbd60a2e82bb95809d15b96f5493df02",
+   "source_record_sha256": "9e807ef475ce011bcd3c481f10ab31f0d0386ef1728fbd60b0ff50db16f0782d",
+   "family_sha256": "5aa1f32c60a21edee2c05dacf4370d6294a5d5c8cc228b733679488bc185bd1e"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5adf21785542993344016bf2",
+   "source_split": "train",
+   "question_sha256": "7eed76264b4f8038876b3d95141d9761a079a9252f91b4b8101b865b492dd5d3",
+   "source_record_sha256": "16d6fa65e6f3c5012940b296aa13fd111812257b85d7fc19bbe917de24f84c37",
+   "family_sha256": "ce2dc877b885008c412d5f057d14257784da909c61db2e9ad99b49ed3b2566e8"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ab6213355429953192ad263",
+   "source_split": "train",
+   "question_sha256": "5d0dd0f91275cf2cb2135393c07b50aa11f1bfb2900eea831f733026c4d1aa59",
+   "source_record_sha256": "dea9645345b743ea2063989e5b3c952545ce11efc5f53fc5d43f2fa270ea53f2",
+   "family_sha256": "e4e9eebc12260ac8e7bc9b50077ad40acda032ed5449a79729510acad467e5dc"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a75406c5542996c70cfaec8",
+   "source_split": "train",
+   "question_sha256": "b5edb207ada2315760418903280d914ba81574e75c57337e0e46b68ec6e8de88",
+   "source_record_sha256": "b4765d110b0b36fd34871de40903e856153a489ec5e0b399afc476740f26581a",
+   "family_sha256": "6b3dc0a1b67b7fd4beff851b8b45c6b1745658f69d29f5d9fc8ecbe13007caba"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a830bd855429966c78a6b10",
+   "source_split": "train",
+   "question_sha256": "7bcec14a46c4680560fe86aca845a1778dc449867e14c5c9ec84bfc7fb7cc25e",
+   "source_record_sha256": "a180c004394f701a42b7a6e1cbceedadce1f51a9b1c0924e986b80e649cbb2ce",
+   "family_sha256": "2adac203bd59fd76eb727542a7aab75db9ee9cfb071102d7efa39b0b0e696484"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5add845e5542995b365fab38",
+   "source_split": "train",
+   "question_sha256": "ae555af1e5f1e9fa53addde3fdceef17f1af4c101811068e6f29e45cf6a8a2dd",
+   "source_record_sha256": "f8fc2f817bf964871da14730d080bf2147998454bb79ae5a83a001c6470dfd37",
+   "family_sha256": "9e5405713053ec2782f5ff6b29442e7f73d974582fd07633d1e774ec5c145500"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae649755542992ae0d162b7",
+   "source_split": "train",
+   "question_sha256": "98c7977299b82a8e5f4ce371da7dfbaf7940c83aa0d13ba66b588e2c45c94950",
+   "source_record_sha256": "08a49ee76a3b68e24b8a15fe810c904f5b322ceb35131fd0221a7b316aa1b99f",
+   "family_sha256": "7f3e0a8e131920f13b30c1b83d2b2ac82944b9f4c91dedc41cc1561e70e9f085"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a760356554299109176e5ff",
+   "source_split": "train",
+   "question_sha256": "3ad37ed6c1de7ce9cd9a1b76e891181e50f2d25f74e0af50fc6754d4164891f5",
+   "source_record_sha256": "a07ea11d57ed8e00d7ea9d3a1f55e17a09f866757c2e8a5a4be4690d1ec0687b",
+   "family_sha256": "c52e0324f047a4d05bc9fb53a704621a5da18205475022bec740fd09626f42ea"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae214bf5542997283cd23c4",
+   "source_split": "train",
+   "question_sha256": "fe2f62942082bdaaeeed66b020a1561920fdf7acd6f9716d5932d2b7e9afb64f",
+   "source_record_sha256": "a9d1f6486caeb1054c1df62cef97ea3e6624b2b41c9682e591b773d406dfe237",
+   "family_sha256": "fe1a625e8db1b4d972bde8650aca57601eb385d8112a039e27240eede84afa7d"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a724ba05542990c210a40c6",
+   "source_split": "train",
+   "question_sha256": "5aeca4b7169c99367cd730dd2f460563e13eb91a44ae18c688633027b5376f40",
+   "source_record_sha256": "898baa4a74856a253763df35c9ecaa3ca9210a67fa0cd1ed84a6a43983ebb3ae",
+   "family_sha256": "1492724e19e6782a2958f0cf3e47778436d0fb16f288cb497bd2315117a3065e"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a77d4f05542997042120b4f",
+   "source_split": "train",
+   "question_sha256": "ad74d353e78e1dcee30bba32203bcbfebd3c85452cac80be1d3bfdd7168cc530",
+   "source_record_sha256": "eeb2577bdf55d0fe0fb2aeae6a02cbbc7851f3e2275ed65bc7e54868ee1a53d7",
+   "family_sha256": "966b0486847f3ecbb561f00c0225e850a97218268fa7fd785d3797f9da156266"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae830bb55429952e35eaa84",
+   "source_split": "train",
+   "question_sha256": "bac02f1e02471f82da60e10b25cac297a0e27014c1631b3e1906bb06a46667aa",
+   "source_record_sha256": "2deaebfa8efba32b0b358a9a6f4ab86226871c5bab3debc50be10b222d07fcf7",
+   "family_sha256": "ec41309ecc436f4873f811c079a65c4b8251591abee0e1ed13c00d6778fe98d1"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ab2aeb455429929539467e8",
+   "source_split": "train",
+   "question_sha256": "ad44cf2df7830f536fcd84ba9a50a83d90922705c6acfcfdce6cb32b893b02dc",
+   "source_record_sha256": "a972548e2b6f90a8c65765ff9fa43f2d3e49ba03e19a72e6222cca2b32365da8",
+   "family_sha256": "af91d6a9dfe71e23c1187d899c76c07cf94f2cce0e31cb2c398f260436aba4db"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a8ccacf554299441c6b9f06",
+   "source_split": "train",
+   "question_sha256": "5814f15f71b7a8b1e459d8efd66518fee7b5c5c7d96946a76ed4f0b9e40bf730",
+   "source_record_sha256": "3fbbd0e6d3d016f77bd8ac9fb128514c92c16dd3e6964b65ab03d47d9f22e91c",
+   "family_sha256": "2e66626bada3e9587a3e5cc2c90374cf9facaa443749a771e6ca18eb41267358"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a7416385542993a88ae2f01",
+   "source_split": "train",
+   "question_sha256": "83d67a47fe65dbdc10e9bfa3bd1f27647ded23734f5d32e0352f77ba8ce7bf06",
+   "source_record_sha256": "11e2c58fa193037e68b53359f9ada1768da9b0c88024fa5d8c7fba315f963b00",
+   "family_sha256": "c4fa8930ad2dd57055241ed22461091794155cf810909d4fe827229c9b8869f2"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a721fc955429971e9dc92a2",
+   "source_split": "train",
+   "question_sha256": "d7ccd4396545f00a3af35a468856936bc66d22577b63ac4ebbd29479160c022f",
+   "source_record_sha256": "ec910a856714a5c8dc635d1c8be7961baf97c3d7f7d589101bfd6be3edfa0090",
+   "family_sha256": "75745439b45a5778971cc98db469aa144bce051fbf48e51f4e12601ac41cd62a"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae62dcc5542992ae0d16266",
+   "source_split": "train",
+   "question_sha256": "f187d3b88275a4b37811c61db0ba064ab02e8c74e7f80b45415b7b681f7a0425",
+   "source_record_sha256": "f8e796302f927d66ff846782fcd99709cbc47d407b8fb53d6eca3b6dff91a8dd",
+   "family_sha256": "cc46d3c34f6059f4ca011fcd5c09da1da667d0ab8954b2ebc68041ae9b04896e"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5abb7ce6554299642a094a95",
+   "source_split": "train",
+   "question_sha256": "4b5e6197cf4d4edf4f196927de42f5a19fac2bb358914172b1788ca4d1fd0222",
+   "source_record_sha256": "82b2971f464c3f99d3bac137cc53f85f5e843cc0d2e98f0a3a01213b4fe9894f",
+   "family_sha256": "fdabbe96937395b1e57dca78a8f0c07a192c8e690e39b41902bc2afd9530438f"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a8ffa715542995651fb5090",
+   "source_split": "train",
+   "question_sha256": "3582f7316b5fc674eba6aa3e97b6085f919fcc7bd361f051357e13e9ca09a9da",
+   "source_record_sha256": "f769364c225862a1be95610e6c47b347453bdd755e1a537f2b340318c48481c3",
+   "family_sha256": "4c6c86821f0caaee7785d0f3133654e8626a4eb9bff6d4a59949df424a797714"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ac0dbba5542992a796deda5",
+   "source_split": "train",
+   "question_sha256": "5e953c88f88c227c1846e42f77656c6fa1d16ad32ebfa7e26c08befd0e8aa155",
+   "source_record_sha256": "038f4592cf85e4260efa29d28502cb8d8f4b7f49db09b5c741f9a8168a9d5dc1",
+   "family_sha256": "7976b8c2f1906601efc5147f137e92ce44bc8da819402b2b825964b016445c89"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a88d6c2554299206df2b376",
+   "source_split": "train",
+   "question_sha256": "1391ba6bf7b3a43706fdd9fac45417ae478162fe505cf0a7977b59b55737b948",
+   "source_record_sha256": "8f966240b9390d0384bb4f93dc5d9759fc295df36510aacd1445c0d97caa8358",
+   "family_sha256": "c0bcb1eea698f3f1ddfe72d03998b7ebf241a632162174b9d797c6ceba803693"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a7cc8ff55429909bec76806",
+   "source_split": "train",
+   "question_sha256": "4c8a59a1f7fb7c3b981f71b10eb516ab5ecb42fca5a7eee871239057f1556e25",
+   "source_record_sha256": "e347cced329a8a5d4cb4705dda1060ac09746ec2f8a5eace978c75c0f1cda68b",
+   "family_sha256": "bb7a4d35b292de3486d83689927b172712d2cbcdf167c1f66ff6d328af3afff6"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a8d25e55542994ba4e3dc12",
+   "source_split": "train",
+   "question_sha256": "f0b7e755659f58e1684818c87c5ec367da8237f8ef69db7f6755c0a3bba32b1b",
+   "source_record_sha256": "b88af152dba60eabc6723e808e9d439d25ea0f21a5acf6d1c47bea32455d6775",
+   "family_sha256": "3f6457630a37e432c419eac4ef4eb22e89ba3da4752ba7019e353b33cdb70c47"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5abce67b55429959677d6b2d",
+   "source_split": "train",
+   "question_sha256": "906f158532f8db36e487405efbd38964b0a5a69d5ee827c08abef9ad1dd4b781",
+   "source_record_sha256": "64f46a395841fcde1d4a4988998fad14eb3305f786e9a0e1b76015fc89fc5260",
+   "family_sha256": "d689e2a72a318425938189979971736e5cc21fa9bda2f3f4d0cdd5b139f4fc47"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a89f4c455429970aeb701ac",
+   "source_split": "train",
+   "question_sha256": "b9c4860a380cb2f9133b1de2b17ac27af549118f8cd5b156a9e53777417f551f",
+   "source_record_sha256": "d80e85f0ad6998675158b9a2abd354470af0563a6df895ce0c8c0e09596a8348",
+   "family_sha256": "fc8c7fceacab8936c5feb66d223cef5783ed00bfdb4c5170f3187483dc2f3bc9"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a7e57fa5542991319bc946b",
+   "source_split": "train",
+   "question_sha256": "ff2139214d06ce9367ddec7048185a8e966f79d1fa77303d76c2c3437b634aa9",
+   "source_record_sha256": "8941761ac663afec9112931ba8f2d12b86e5dce191610bf61ed7f43d06b1dbb3",
+   "family_sha256": "b52bbd738bf99855befba169ac47bc81b73dc5b739c8207c204f637d83c2c064"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae05ed45542993d6555eb0f",
+   "source_split": "train",
+   "question_sha256": "3336394aed2d73e0421c9ae518c0204d99bcd763747e388880e3f27eae1b89b8",
+   "source_record_sha256": "dc1caf131c03ca665254b9e95de211ed85300ab6dbe6446e6f80f3a5b362090a",
+   "family_sha256": "8dad4ac23efbfb42d36a7256ea2eddf231a2a368590be33641d32c03b01cc85c"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ab92aa0554299753720f767",
+   "source_split": "train",
+   "question_sha256": "183949b3d80b1f484c02dbec7784a9311b4d21568b8f2344d072fe6d1c84503f",
+   "source_record_sha256": "cfe0608ff1673576d4fe25ce9e3b08bfe6cd461a79bef528c00ed0782cee8aad",
+   "family_sha256": "7e32381f7cea340d73feb5b499e94a08a9f443a4361bee9ecaac9f8801f95de7"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a8055c15542996402f6a4dd",
+   "source_split": "train",
+   "question_sha256": "f92297956fbe01da9a9aac13e32fa0c2aa5eb2eed36ba8343b2e269710f52304",
+   "source_record_sha256": "59cb68167f4c807883c011d8460b74b55d3eb2a151bf27eb681df8e966720008",
+   "family_sha256": "10c467254f2ead294359cb4c90bc9ce875b7a4505eb0dcca7313d1b4dca6b095"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a75dcf155429976ec32bc46",
+   "source_split": "train",
+   "question_sha256": "25f7ec79d5794e82a341a0a282e15530e444ee1a725fe42a5dfba616ab488239",
+   "source_record_sha256": "36397b9cce2a502498df6eb93b49976159dea66092ec9705bb27677e97027625",
+   "family_sha256": "454233e1a726cf35710d576bf9aeb66a913cdade788ce3fa3e755e6305cbd787"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae437ef5542996836b02c51",
+   "source_split": "train",
+   "question_sha256": "e8bd1d470edeefcca67d099ea249fb0cbc6c83ae8b9067135958f77b8286a367",
+   "source_record_sha256": "47f3bd075c030ef6b0455844f4eb3dd654ca53abc909e41d784a068ded67a778",
+   "family_sha256": "dcb30e4bd7a3214507938d5ba7474b1436bd9fa725274f914676ce6a5d714e43"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5abfd72f5542997ec76fd459",
+   "source_split": "train",
+   "question_sha256": "fb04f6eeb4c6ed8bd756555bf6f121c79096da98d64df3d2890ec6021df905da",
+   "source_record_sha256": "15b368f7d735b7b73639c156f41163c3806b41b875e949b8fee7da739add9a20",
+   "family_sha256": "e75496dceaa15377ef9c841f9ff141a52f904d65700fe0dee970930f4c1f8e3a"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a8533075542997b5ce3ffbf",
+   "source_split": "train",
+   "question_sha256": "0261a9a6bc00d27424d2be491a24db64abda594f5003cccd07e6de8c1f774002",
+   "source_record_sha256": "fd3a3578eda4d56f18f38a57ff82e18a34442077216e721879f30ea9a3fff31c",
+   "family_sha256": "04f4e354e1474440716a141a73c06c2951574dcfd625f73f4d6e3f60ce71ccdf"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5abf222d5542997719eab671",
+   "source_split": "train",
+   "question_sha256": "890f84beba07a6195fcd3e37f10b14e2db2407e172c63b0a8afb90ffa8163773",
+   "source_record_sha256": "df2ba9b6a3b233a20fd70cd529c3fd9351d01c1b43be4f355607cfc1638d932e",
+   "family_sha256": "6e1bb20c7c846200abcf9d92e3de48904e2235bf445805514793ab487bc19326"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5adc233655429944faac2439",
+   "source_split": "train",
+   "question_sha256": "8d9754ea97cbd1e66077b922fe17ad67ef7cf92d31264f3bdbec405f91fbf8ba",
+   "source_record_sha256": "7422abbd868380c7a40fe9bec4fec805b7d3c0d8f6626a65143cb6ae2122f6fa",
+   "family_sha256": "c1c650c70a450cff8156c6e116b66a53d095eea1d6b00606f61aed5ce1ddc99b"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a8b634255429949d91db58b",
+   "source_split": "train",
+   "question_sha256": "572d8b4f9c94c86d2f6742a17ffb14cf17c8fb24e2b03df470b555b2a1fbd620",
+   "source_record_sha256": "cd20ea788fa4dd6dde87c54340442ac281062d847efa24bce4e84c364bef87c8",
+   "family_sha256": "be9a69b1ea6802f1e68a5ed316f38a143af1ceb90d505b794037727254d6bd53"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a713c5d5542994082a3e6c6",
+   "source_split": "train",
+   "question_sha256": "3831815875c3dcfa7a4d75e1538b7d578e77fb8645a454856f0ae6417b18aa83",
+   "source_record_sha256": "accdd1b97f939a0a3bf0a907f5773b4fae44af8f4935475215a8edd258a86678",
+   "family_sha256": "9c94f7cda768277af622bbe0c88be52c5566614255026876fd6636081e8a6576"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a79015355429970f5fffe18",
+   "source_split": "train",
+   "question_sha256": "b558694ea748a025ba3d7adc2eea89f9da5ea1f0afbbe0d277542a3749cb1616",
+   "source_record_sha256": "7d2c1c4677283e2ef6d09494ca2bb4b5ad64c4c4212efa0fb52d2083fc5cc2cc",
+   "family_sha256": "71c5d44ce3cb355b1614f3963cf734246c044f9cad7fc4bdd8ce3fcb59f2a816"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a8ca26e554299585d9e3703",
+   "source_split": "train",
+   "question_sha256": "af77721bf9703fae1ab93b71704bf7eb442b8db7205e153b173f4e80af25dc6b",
+   "source_record_sha256": "1f552e7bf4877f48bb04c2836e05b8e12de080cb08e48c22797727a4563fc845",
+   "family_sha256": "84ec81146d4529c05132943159cf4a24e5244e97fa64552f2cd5b06fb9411afc"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a713c305542994082a3e6c1",
+   "source_split": "train",
+   "question_sha256": "fc6272ce0e81488cc376ce4e0af009f44f94690174bcce35a70a5cdaf163c140",
+   "source_record_sha256": "2b6610e177fd8b69be45668db80fccaec3854a6af50bff0667dc98ef27363837",
+   "family_sha256": "58196418921a6bedc257dc1bf0a06d3b5635859e98e5cea2d49eb3c4d320820f"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5adebbf8554299728e26c796",
+   "source_split": "train",
+   "question_sha256": "98441cb66a65c55c78d6bdb3ed1eed01fcd50be650148a3ef02b5ed2b59a8bb6",
+   "source_record_sha256": "ca4542f4380a1fec5817e16b82c69f0fc8d9b7b839aefa77360258d176e8cb61",
+   "family_sha256": "2ea3c3da4e83bbb329fa076126df5a1b7575bb6c183ad8687e0151261c1080a3"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5aba8f6d5542994dbf019945",
+   "source_split": "train",
+   "question_sha256": "224a18edd74ea369b332a2c0e56efd01f25bbcd6cd6828d9ed51117402f1cd35",
+   "source_record_sha256": "bd3e50702fae079db9731994e755f68cf640acdaef162c9072a89845a9a4908e",
+   "family_sha256": "102380a3a0ed5bca2612a1cd22a10f9badff7faf2816ed7715b66a7fb9043d5e"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5abc327c55429959677d6a3d",
+   "source_split": "train",
+   "question_sha256": "075f623afc6b82308fc45d5daa5cd9d0611ca25bb5d088f30d48b0a19ef0a771",
+   "source_record_sha256": "a37ac708ec127a45ecb8fe5765b0a29dbd1a3c76cc167b8a82e7b7c5f934e102",
+   "family_sha256": "b15eed8e5348afae9f681dc9c476fccd734aa93177fb4133509a4ad28fe0e756"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a7df2bb5542995f4f402340",
+   "source_split": "train",
+   "question_sha256": "9a6029501d29be4afe9969fdce1caf3ebea5464b6a62e62bc7fd71f97e8cd2fe",
+   "source_record_sha256": "abd5d002fec10b05083cd6e0d3b7bd6ae5e0cb93781fcd69eaa9ef5b2dde0ac9",
+   "family_sha256": "c91abfffac650e67a0eabf95317d571bc2eac8855c228cc9b21d876de6f48033"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae27b6a5542996483e649b7",
+   "source_split": "train",
+   "question_sha256": "96c44380a6e9d0dabb52eeb8899f336148f82c966d6c841ce3ec7da9eaf90102",
+   "source_record_sha256": "e8f62eb0400020bbd3a86346019cb4f62fe49daf03f6212dbe0d06fffe4abc72",
+   "family_sha256": "39a7354e88acae698938f38cbdd73a9d85a281d8824d936db778015e59d0c988"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a7b1357554299042af8f6c6",
+   "source_split": "train",
+   "question_sha256": "9fcd36e7724cc901d9f1eee4cfa49ddcd32be4ae700771ff099ce1f09aacf0b3",
+   "source_record_sha256": "8752f19bb7785d8ddf2f088c853b13e95dd8d576e689ea570875b0d636cfcf84",
+   "family_sha256": "f95ff7778be0645cd08bf80ff2522e214ab892798b7b8261c7b3d199f49f2248"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a73685e5542991f29ee2dee",
+   "source_split": "train",
+   "question_sha256": "c7d6cd48ade996010dd50615b37f2323aa35367cb0f3b7956aac7aeb7489204f",
+   "source_record_sha256": "4420b1482673aae331f32da76961c6a4d033ca78004b8622973914d7e2847ef6",
+   "family_sha256": "51eb4867fc5b2e8e690abd87a954ebebede5df7a346640cce1f65f47a86f1be4"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ab96ea255429970cfb8eae4",
+   "source_split": "train",
+   "question_sha256": "712088163c24af538a91232b0880a6bb96d3649161708c16cdd64af5d62eb0d9",
+   "source_record_sha256": "c3635e4685f42f00887b403372cd68768ed75ed27325c3933b0d35c92c4cdf95",
+   "family_sha256": "0e82c09416c903ef7bcdb66405268b8f1ef648e6055ba19f903f481c32130abe"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5adf2e5a5542995ec70e8f88",
+   "source_split": "train",
+   "question_sha256": "7839c14444b663e329ff5589c4bbd23755a1654dd5bd626da8217c70b5d29c80",
+   "source_record_sha256": "ed004273a9c9c82a2d20e6618f0fc7d78c54b7591d2ac53bf3dafa73bef26902",
+   "family_sha256": "35660720a7daf151b35515441f33c6afe817de08ec20535d541e29d5d4a0598d"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a87bcb95542996432c57277",
+   "source_split": "train",
+   "question_sha256": "0b4999b9da27cc421dbf61dc81fe6f7f5b11a3d1d02f6526952d7e758a392e4b",
+   "source_record_sha256": "88677e701e61d0ab317958d05bcc502a02462f3ed9cf51778de5265826ba08f5",
+   "family_sha256": "f62f727e9b358b2ecafb363324e583466a547863fb3469f4bbaae0bb5f802baa"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5adcd0bd5542994d58a2f6e4",
+   "source_split": "train",
+   "question_sha256": "b07a09653e84c2bccd2e580af2efdab9f6c3201055cac9923fd8978afa082e10",
+   "source_record_sha256": "f0cdc86f59c6262bb5c286eff7de7f64f155a36cc2fd67b26514331b8a4cd5c8",
+   "family_sha256": "74e92f8b4787405353527ccd9ccc51d3fbc7735ac019acde23863d4e3c7519c5"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5abc0a1755429965836003fc",
+   "source_split": "train",
+   "question_sha256": "187d65831ea37f43181ef38293cb87b2106a827b9bce86f0ce4fed3c5c472328",
+   "source_record_sha256": "1055b606fc427295199787e351bfad6c3d7e991f222b5663fedc3ac3219e4193",
+   "family_sha256": "958965ed5c8bfd9806a8a74f248319891a1ae3dfa5bb646a16dcf8f0a602cf09"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a84aeee5542991dd0999d7b",
+   "source_split": "train",
+   "question_sha256": "9695ddeb5fde135aa43e662949ec9240c2a8fa95111aea4a7c179319e7736fc4",
+   "source_record_sha256": "726715b68251480396318c99adb50a25734de634244e9c869ca345f3bacdb786",
+   "family_sha256": "cf352b8646f82b1215cc59d4d63afb389eea88d52cd59bcdb7e66dd6b20aef24"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5adcfdc85542994ed6169c4d",
+   "source_split": "train",
+   "question_sha256": "83e37a472f484db90b5394804839eabf2cd1280f09666c7bbb3b2d32f48d75e6",
+   "source_record_sha256": "2ed35bfaf6c9f7fdde9beb4aadb67a51467c00f789e8803c3861c9bf0b7f9521",
+   "family_sha256": "4bf17b4df827cf67479d8a36ae53350e26348fb152b5cec537a67da1d86710a6"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5abf99765542994516f454cf",
+   "source_split": "train",
+   "question_sha256": "2d3d9c99f0442ab927c5fbc58a1a413de35c7350a8da8e109a671ae5ad7fb83f",
+   "source_record_sha256": "e6b3b40a938ddd3081df203900fdd8e17b7cb32b038b87b77ed9dc63ca392864",
+   "family_sha256": "6941ad8ce237ad18b4a4e60089c4bee9d93161a80c52a65ebd26c10260800a1b"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ab7c56655429928e1fe38cd",
+   "source_split": "train",
+   "question_sha256": "7bf63bf147157fa8d86f4204c1b7868e1b3d2c05c82b7e71b251ae7d6985fd17",
+   "source_record_sha256": "cd0fb3eedc037c126de13cfdcc3b4d505bce7cf797079dbed86a5ca54cc7f436",
+   "family_sha256": "455108ead3df2d9f08b18683cded50a0df14051f627d3dabdb3f773595f80314"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae620ee5542995703ce8b19",
+   "source_split": "train",
+   "question_sha256": "4d042de22c2bd68619bee0757521ccce7b1449a42ecd41f53d98a8d6a9ae90d8",
+   "source_record_sha256": "a87f2f38bd1a5df03240797d9b6c6bf514002237d6a23d75c84e7cefba213698",
+   "family_sha256": "629ee326f6c6a5f350bf29a7c608f884af6cb255a477c281404edd08cd9e1e40"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae69bc15542996d980e7c56",
+   "source_split": "train",
+   "question_sha256": "8ea56b69389dbb0bc002daea3c6361bae9007dad39e1953560d89dca763aa6e2",
+   "source_record_sha256": "e8fbebc360586a31796bbf26d99d96b73862a6f28fa409bf4942b6010a0b4049",
+   "family_sha256": "ed56268132d38081f080e171f40d752462a946a5498131adaed67a24694336a9"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a8c8eb35542996e8ac88aea",
+   "source_split": "train",
+   "question_sha256": "543ae5c8cbc96415fa12cbe7e6e845fe6a3c96b2997d86cc17a19ddd59c6fede",
+   "source_record_sha256": "3af7dfe3cf602fa504f74f6bf62bc37249fe2e9e2477e1f6d17d577529525368",
+   "family_sha256": "9e3eab176a557456dcd95d6dfde8c80773ed7a7fb9d68c514cd6b06e5e353f4a"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5abbf82655429931dba145ee",
+   "source_split": "train",
+   "question_sha256": "9e2f4f1de7903368c4c7d224ef0e6e5332daf02f172b301eecbd1a41bcd081e4",
+   "source_record_sha256": "5636d1364081b07b65c6d029f188a5b291d5e53006accbf2767f9ad7c7d355e9",
+   "family_sha256": "30dddd0e94b552ffc6886af14697022e871959e15b800bcefeecab9bf583450e"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5abbddca55429931dba145b7",
+   "source_split": "train",
+   "question_sha256": "f614153c658a3372c492981c53b9847796be038caa1b48ffa097e4c57b709e0a",
+   "source_record_sha256": "19d60f7e6d80e5bf3d77b4461a92354d5f183f10e4218c202824af3610d5f477",
+   "family_sha256": "72bf57afb0602322de7fe30f59e692d4f9fcdd8963d2dca55d3419a307dabcd0"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae07e3855429945ae95937f",
+   "source_split": "train",
+   "question_sha256": "59eeec18d7ef98a8cc8b132ca9e59049a4bc7a402fe88637abc099047a4fb31b",
+   "source_record_sha256": "ed10f18c551eeef8f816c8bd0842d51b70b51d8f476a286f43effc324ef6b4e7",
+   "family_sha256": "d33558eb4a2737f46fb682c7ae093813a464e22163c1395cef4f03817cc28eaf"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a80d26a55429938b61421fc",
+   "source_split": "train",
+   "question_sha256": "b49b33e1b64f0c2d6d167641be857d27b62e9ac959823086a3a1220f85f653c9",
+   "source_record_sha256": "42d5514184d62e231013846aa7e993e459fb44a3b1f6158c2b596c0708c350a6",
+   "family_sha256": "dc3458d4cede92d71f6f0a17b723e4b6fa7835bd7500874f732dc0de5c52b3bb"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5abeb75e5542994516f453fd",
+   "source_split": "train",
+   "question_sha256": "f1f36f5a3626150fe16320bf1006ce4fe309ddbf00c396376abdc3747cccb991",
+   "source_record_sha256": "2d59b10153d57fe5255008a451ead2623f8c4e60497f44da3471a84029c15d2f",
+   "family_sha256": "00c9046d4ed3fb0962ab0ad9908ecb794618e48c4b848bb922759b1850190c2c"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__621361_99808",
+   "source_split": "train",
+   "question_sha256": "7fd3561f1ec6859b73c70bf28126216ace997d388f74af09dad0c678d5a43763",
+   "source_record_sha256": "4ede4383d470acef506c33fecae5d547a9daf295688a2a36a021535c796b4eed",
+   "family_sha256": "a84632d0b1f995e7686dc42006224854e95296763186d492316378de008dfabd"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__167584_120035",
+   "source_split": "train",
+   "question_sha256": "3fb5b081a32cecc6862e741f32a9a3e887a8fcec07de0ec781e5d72afd067a46",
+   "source_record_sha256": "1fd00722d0fe4c66f135528a3b87b9d94696f269abc63f940d5c71af838c3e00",
+   "family_sha256": "ba3bc652580b1828585bfbea2d6787bff00383726b397e40c4242ff1ad91ad35"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__147059_829081",
+   "source_split": "train",
+   "question_sha256": "816b9ceed2f2f9e370adb335bb0985ffb8196d680eafb83f44b8ef6104ae1424",
+   "source_record_sha256": "f304c2112df9a9d3744713ee021f068cfd43e1c5c6041c66b134a442dd43353b",
+   "family_sha256": "5051893a1747ddc23169ac8a0501473a4c7afdc40b5a83f56226699b0822a627"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__239758_37939",
+   "source_split": "train",
+   "question_sha256": "2d876b0cee2b3c3497a029a2ee8356eade0b9f1d11bae698997adf4980ecfb33",
+   "source_record_sha256": "a78823ca043fa7561184309c1f8bd4a8ce8bf71aa2e9a8cca9f34b78b72d5952",
+   "family_sha256": "897dc1508fd9c462c8993d0f5eafd0c249076ac2716fc7e8d5d18cd7f206fb34"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__108871_62766",
+   "source_split": "train",
+   "question_sha256": "80b359a2a333c7602a05355712ed25de185fa15864a22aaa6eba833b7e63720e",
+   "source_record_sha256": "6a3b2b2b7e99d88dcae4f1d6bc52029e69bb2e4f15f67a2ac3df26e4dc457c26",
+   "family_sha256": "aa26a8f550e95315d92196692949a612d41ed4a3b6c76420401761851bd8c8cb"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__279822_126539",
+   "source_split": "train",
+   "question_sha256": "fbeca75f257ec12086ec4dd0bb3000d5fb1ddb11a723ab61796ee366d568022e",
+   "source_record_sha256": "267260212e3953f30db4db43e61afe7e58323ea7f3bcb758121d1aa5363ab23d",
+   "family_sha256": "162c669ae33d1bdb14095105d78bfb1bfa0c57b7aec96edf6b60754d0fdc0b81"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__843217_160798",
+   "source_split": "train",
+   "question_sha256": "c8f187635867b4bc5584e2e3a9ffb34caa3a275fc9a30b08de131e22004d4057",
+   "source_record_sha256": "3e2e2c421887b362b8d2de84d90f422a6529c06bc7d5117031d4a9cdaf0bf79c",
+   "family_sha256": "bc9e1bb5080b88cda74c12f5726128e28c8e15ff0be4db940e2efcef99d72dc1"
+  },
+  {
+   "dataset": "musique",
+   "id": "3hop1__241805_298775_622895",
+   "source_split": "train",
+   "question_sha256": "38596428596b75824ee7af7fc95900c31973585fa5e9bb5c76d4f3346067a6ad",
+   "source_record_sha256": "a44ccb5edd28af095e3933680119fe47131807097bf46aea762458c4ffdd5f76",
+   "family_sha256": "7d220e5d4379ba89efb525204819c2e253954674868b75f24530f64a77a58512"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__823717_382313",
+   "source_split": "train",
+   "question_sha256": "fae0e844e2ad267a7d70194e41333b3217ad21edcda9eb84afa982797f52e4da",
+   "source_record_sha256": "edf48a4c94d8507f429487baedc32f663225b5d30be09dfc8bfcaf59f108aa95",
+   "family_sha256": "deadf52b8b9ccb1a1307462f0d1325d7bd31ab077710d779767d7814976fbd31"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__545579_176951",
+   "source_split": "train",
+   "question_sha256": "976d9451afdaba3566e1880da3573f09c73566264ec1d8b8f8fb84c3e9581af9",
+   "source_record_sha256": "bb2fa44be0d48ebda22cb8cd9ec1312d1ea275b6a177603596106698669fec82",
+   "family_sha256": "6700f2f24b35d700b4fdfdef02fb0ee5024a63ba72dbee0990d83aaaa7bc7077"
+  },
+  {
+   "dataset": "musique",
+   "id": "3hop2__131346_360318_807056",
+   "source_split": "train",
+   "question_sha256": "0aa471ae85e15338260137399c27e31e626aebc7caba6bd34628538ffdf6cba5",
+   "source_record_sha256": "da4ee4ac15b18acf51fba4616156cd5dc16fc5d5d79fbc4d71b937748e7f31fe",
+   "family_sha256": "c21023c08e9443542bc53404e22e621d1b2cbffb319622da1e2184c0dc52f6bd"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__753907_56026",
+   "source_split": "train",
+   "question_sha256": "737f3faff6ebfab57b17541d79f769590bf7f591f3eb7e14ccc9b6e8a99cea88",
+   "source_record_sha256": "8aec29c9baea7dcc1fde4dc1fd71c8d05d8a59528eb58413ea6e92471f3ead1e",
+   "family_sha256": "ffa40ff56dc9e5df31276e2e613a78a5121f54cc04adaf39a6f6cf74ee87a995"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__388207_24352",
+   "source_split": "train",
+   "question_sha256": "7428212d94ba4c666f0e49bdb3f53d0fdc555fefb1df5251c4f2e2cb205a98d2",
+   "source_record_sha256": "c5851ba725d5e9b0468f50bf3e7cf2e8910a87017b95ec8d492b6daf02902265",
+   "family_sha256": "0f77508d09550a7fd94fd6dba554b7413c7d2b22183d8f40f93bd3c365638833"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__655233_21587",
+   "source_split": "train",
+   "question_sha256": "99fac0b1084e11148f3306401d235854a5acc9df404f529ad81eac7558e4a83d",
+   "source_record_sha256": "a7e87df09ceb08f16bd72a521bbbed479ea9f7baf02f3b19e1109c4efd1c99aa",
+   "family_sha256": "ea07376611c6b4f90f292d19c98512a42c8450f832787e445f9faf24baab579c"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__29504_58147",
+   "source_split": "train",
+   "question_sha256": "0d6c5695fd94b7dce44662495dca77a26e9ded6168d2883f28e5ec5b24b48890",
+   "source_record_sha256": "99c4ff1d6ea49451250083073ec0e1e49cf155cb09b2971a4e621386b8308eb7",
+   "family_sha256": "3f484da1a85d958e51f68380467e2ccc36d59e60a824c913128e9bb3d014df91"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__129019_11415",
+   "source_split": "train",
+   "question_sha256": "21aa587df6c517dc2c0b34137e533f1924c902e58eaca6852312ba5cf2f01a30",
+   "source_record_sha256": "96608fd85a0750b9289355811e1e2bb393d410b21606cc4f9be889676a8184e9",
+   "family_sha256": "95305c4c518fc13e0ea2bf1eac78fd10f9e975a621e084956117fcbcbe9a0300"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__331062_126711",
+   "source_split": "train",
+   "question_sha256": "9efb09a0e56ac1af78eb6964c1d588a772892a4e7b457628d67b8b2ad0578c8b",
+   "source_record_sha256": "c65cc12aaeb852480a615c80295ef80c82803ec28d2b4b224d4150a303885004",
+   "family_sha256": "7690af9dbf43237f58740ab4c5baf9fdfd47cbdd43eb1a9d49d64682dca430dc"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__152871_66442",
+   "source_split": "train",
+   "question_sha256": "132bc512c4d3a079ecd049caec0c5bf9cc8aee92beef5aeba4619029276ce915",
+   "source_record_sha256": "68b9f115e7d76c81af2a17dbc4f922a097444a377423203ea3a11abc5ab7511b",
+   "family_sha256": "1523974dfb6a568b0e9ff41d20477bb4a87da4799e497bf1499c033a188e6de0"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__223523_777968",
+   "source_split": "train",
+   "question_sha256": "15a26926020a961adaa67a09519320e2683bc90c244e094bab4da57a83d6082e",
+   "source_record_sha256": "8c4c50d311df60fc133529d552bd7073133c90cd82e97316cf3753113e338b1d",
+   "family_sha256": "34fa8f3953cb6da4bdd24e2b5b86351c967b8d5dfb4ccf59b0c4030f2ff9f9db"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__841190_208194",
+   "source_split": "train",
+   "question_sha256": "2d35f9455a41caa0afdb46fa137b4634de6157ab20b60e03a8118ed70dadb5e0",
+   "source_record_sha256": "00a634ec8ff47d5ef4366fa308fa7a2749fbf95a489c8cfb313d052cce700c8a",
+   "family_sha256": "9c50f581135d51919c145a22fa4d692c1191f011b97e3d07f243e37ab06e4edb"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__716486_134776",
+   "source_split": "train",
+   "question_sha256": "3fa2a3fe194dea12ce93acd9f7babbfa6bddee209f22bab5922e9724c01fb103",
+   "source_record_sha256": "f53e5fdf39f487cc39502257158b7b77db4c4a25801afc2ee07c1ea76595d47b",
+   "family_sha256": "008a6922e255cf0e1df51d2f8c3af2634c6512ed81513cf7f0d04a0ccff02c2e"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__106299_159597",
+   "source_split": "train",
+   "question_sha256": "9f2ee91b356b964ceea882738c1e2ba3365f7ecfc219fde07f20ecf51fcddd69",
+   "source_record_sha256": "9cf8d6995b58f20b0e90970dfd914f0f36732e906e53ae6c7fb2aac0054ad6ba",
+   "family_sha256": "e27926eef04833f7c978b7696bdfce901aaebdc127e4fd7e3c5ef83606dd885d"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__309539_85098",
+   "source_split": "train",
+   "question_sha256": "6bfc6aaf6a79889011af063698af70cb4135fc6f00d290674fe8b992bd3f94ea",
+   "source_record_sha256": "2401beedddf2f7fdd7fd02e2c35485b98e0c12a018608358575fe4817d4e856a",
+   "family_sha256": "93a8372000bae6b77343161da6da932a5d88c9287a298ae8a7a7bb6351553f79"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__91652_78168",
+   "source_split": "train",
+   "question_sha256": "d23d7403295bcf9bd1944e1ec532d0fe9b2678eaf970ea9e974c5d5aa2002c70",
+   "source_record_sha256": "7770973d78f576f2a15ef5130f8251cc85c7a6a05837768a616ade94eeafd64b",
+   "family_sha256": "c676af68c58d1b871c0021fbf605cc0ec893b244a7c55cb0fa6a6f56b05a5afc"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__160598_47295",
+   "source_split": "train",
+   "question_sha256": "a8d4f917665afedcd86366891327f69c3a033479d3b47ea6b6d19f949164e8e7",
+   "source_record_sha256": "cc83f84dae1a7ba7497db87d31a4b05c11d401845c810365127c06270ec520ca",
+   "family_sha256": "b23ec75271eef93aac4203a30a9dcb198cb74bf09c6a5072f1f7c620f37480cc"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__103170_82538",
+   "source_split": "train",
+   "question_sha256": "78bf172983bb85d4078b83bd5e16cdbeba6687893b733ba26d04094199ca4e17",
+   "source_record_sha256": "6d334a33076f5cd21af07f5174277b449084c5489e1f174bb22903154612a75d",
+   "family_sha256": "e4f2ad63b86c502c8d8f3d379dcbbb4ac5cd5d7612735dc5b96470292da64b20"
+  },
+  {
+   "dataset": "musique",
+   "id": "3hop1__116174_859552_846191",
+   "source_split": "train",
+   "question_sha256": "179c88190168be3f9a5416a073a32fdccabb8fe4673f59ae3f0f98df0a1fe24b",
+   "source_record_sha256": "1eb564b333fb84cfc6597765da4357868cfb4198533b85d610b50fd73564854c",
+   "family_sha256": "fe5f34122a2377149ef932a25f3e2dbd07182a8c256a66594212e0f132088f54"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__91205_758407",
+   "source_split": "train",
+   "question_sha256": "554f6fb8d111f142265f96bd1667db517cc8ee8ca84359ca463b1b7fc9370258",
+   "source_record_sha256": "40f4ed881f51a9f000db2c468ea0229c25b4ea0c4c4966f0f9b3f4cbc42aa593",
+   "family_sha256": "1dd03b317722bfe198f593301be8cb20616fa98863895c50209bc242c02c3131"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__352409_800712",
+   "source_split": "train",
+   "question_sha256": "12ef8c9b79cef556a2cc561cae3ec65b64b92c13b91db4a01cdb31ec711c8d19",
+   "source_record_sha256": "16416e7f44f94bc2d9d93c0c358aa6789de4f5d52ed47e3f3e901420fb95e405",
+   "family_sha256": "412ccc26e3050598a5c9446b0d114c474596258ac69f4041973eff0a293303ea"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__88520_20093",
+   "source_split": "train",
+   "question_sha256": "650f3b2fa4593fa6af52a3a6a0a8a4451c4c20087c8427ecce3b574edaad4601",
+   "source_record_sha256": "942b8f8fff6b5371579c2c5fde531ce9bcd4670a36b53b1eb897e56bc13a177a",
+   "family_sha256": "cf24e46e53dbccb7c46117774206e924a69a3cb0338cb874c1b2af3e408edee7"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__141781_472011",
+   "source_split": "train",
+   "question_sha256": "faaf618c59d0f1690834056e213cda827718ebdd7ec69f604b13c2c2a0124362",
+   "source_record_sha256": "e020d2307099b5683b593fc0601a19b7a9fd7c9c0a76af3a8f33325314681b6a",
+   "family_sha256": "97b312b97e51ddbb0983be1cd4b8970afff3923aa52c24738b40fb6dccf79b5a"
+  },
+  {
+   "dataset": "musique",
+   "id": "3hop2__29467_132066_73594",
+   "source_split": "train",
+   "question_sha256": "db6e0471c6bdaf9855877525c10b89d727b91aaff763cf905c949b6eca8b2bba",
+   "source_record_sha256": "ff252159f07b8e09eb1cce4015bb6cf463f48ffbfcf760ede1766535196dc16a",
+   "family_sha256": "eab0e33fb0591e55f9aaf258a84f16583f3995676554171e65ea25436248d7f7"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__86984_849321",
+   "source_split": "train",
+   "question_sha256": "5d9d4e8f571952cf1fc92bdb8f49fd9f121a7e229f69acc11b5fb0fc7a43ec85",
+   "source_record_sha256": "ad7c6d4f2415743dfdf0924c45c824f66f740154029fd2f7290b82e59ba89ec9",
+   "family_sha256": "f7268e987999b451ea543ad3cf4574ad4ec85f9fefa6ba2d8fc1b671244dfc10"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__107474_166568",
+   "source_split": "train",
+   "question_sha256": "11ccf2cafa6147420040da51a4589ba02236117db0a40fee3e0f96470b0864d9",
+   "source_record_sha256": "2a540fb7a76142e098c00a3840e0b5968c4050568c222d06b55b63cfd8802fe4",
+   "family_sha256": "b81ba1767368716db753ac01962fb5ad1f0dd7e3a903bb61e55c8849e20b1cfa"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__53030_79070",
+   "source_split": "train",
+   "question_sha256": "88c33ba7ea72c419e69ea9ded2a8de1ae91caa7aa5d6556f6225ed95ae04cf78",
+   "source_record_sha256": "e795461efc1714a52db71ffc899e0550e0a22fbe73056452f36af5a369b74228",
+   "family_sha256": "31bbfe2e60ff73260b58ec9cde881d6ef13afcf9c186b185bbce9ffe2e11943f"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__503099_25910",
+   "source_split": "train",
+   "question_sha256": "f77807100c161da2a5af6f17ecf4952b5b37deeaea074dbf64ecfe31f23fd85e",
+   "source_record_sha256": "88c75ba40e9599f76df398285319c201a4659bafd1c0a1c30d5815598dc8dcfd",
+   "family_sha256": "3885f654c1d23a2841ee50d510811838cad233d22d0558a0242c201af62f1345"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__411878_2702",
+   "source_split": "train",
+   "question_sha256": "c5a32f203ba644a109c3bd6c40b1bec21f1b60b6d0dfb0aed8a915db4d1ca194",
+   "source_record_sha256": "d8095b9b4a408842da159dbb1802f65c9a8492e2edaaf497fcb0ddd5d9fbd37d",
+   "family_sha256": "681ed65a6b5bef457e9e8cbd83bc5258cb5252eb3454bd854523008128563119"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__87357_65477",
+   "source_split": "train",
+   "question_sha256": "5d1e9d048887c57e7c848972323e144ad216b008d50e7ee58075528c069b8407",
+   "source_record_sha256": "b37ab04fcb7ac037365a6c0a69be3f8345dfdfff15ffe3063bcf7cc62686b0c5",
+   "family_sha256": "42fddce80e5f2ed1a96e4a32ad822ee8b7c13468aa1f3aa94eb01b45f7f08b2c"
+  },
+  {
+   "dataset": "musique",
+   "id": "3hop1__358273_619847_809504",
+   "source_split": "train",
+   "question_sha256": "23733b7f5125c1ceeedc3c5948d2ba2c9d0f1086aa902c74c35440fe2e6ad14d",
+   "source_record_sha256": "0432c8e150fcb225530333d0e908caf568fa00a8988e5e69bfd042fc1560487d",
+   "family_sha256": "944392478ba10aeca76a48b401a949905aa6c4d87707585cfe7194a955a621e7"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__142862_60047",
+   "source_split": "train",
+   "question_sha256": "7c598ddea9d7d305c5fccda72f328dbd804469d2dfdbb97a07df1b58a6c61ed4",
+   "source_record_sha256": "47caff3e6a31f3c8e2641b0fac1fbe59da42eea20fd19adcacb9e9e031d31750",
+   "family_sha256": "d4fd439b93cefbb2df38230c74be848a9e53c628780d938bdc5c238585f5c294"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__822795_121494",
+   "source_split": "train",
+   "question_sha256": "1ba21dd34b5081f3669e4366bf87eca38089a17b31a7ab1177c3a955ee26feea",
+   "source_record_sha256": "bdc7b64ba8680a1fa6177d2f68da6af1aafce8dfecf3ec9e1741d2e10bf4eaf9",
+   "family_sha256": "6a1b9a4577d22c5cce9a66b255eb8f2ae09d738705dff782512912beecc7e947"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__144575_377891",
+   "source_split": "train",
+   "question_sha256": "2904ccdadb9a767af28951cb9da344d864e38a896623230377a42d5d96bab202",
+   "source_record_sha256": "e571656894e74035e64e188476208ba731f2272d383b288e3cca73348437b439",
+   "family_sha256": "f95f1e958a7253e0660c096b815d76f3e0490c3ae60bf29e88b3a4f4b4299646"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__407370_22041",
+   "source_split": "train",
+   "question_sha256": "eb20c383f9c55a990fa2c71f5d53ed25f2a99a1e2aaf9537f311e2c572423e64",
+   "source_record_sha256": "b0405a775a86532a7510181b5e478bef92a50cd3b1f426a414e4eb1ace181b53",
+   "family_sha256": "0c6d4fb784984df397b2440dd6078c99f51802f45915381755fc5131b13447f3"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__713294_542971",
+   "source_split": "train",
+   "question_sha256": "050a7c8fc5ed7dab23e90b5360437a459282553f5f96fcffee91d530a7f128d8",
+   "source_record_sha256": "e645dbfd5543f017e474738902448c836cd154db9e8af20c402bd76d070bdccb",
+   "family_sha256": "ca7bebde7468a35ce13fb26904a7e05ab1e70f1230404efeebe2dbb7d4f69c27"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__548360_88957",
+   "source_split": "train",
+   "question_sha256": "cc80d3cb502470fdd54bffbfda46e179f1939a2a4be142765883bfdcef3e79f4",
+   "source_record_sha256": "bb2efbadba4a96701f23df93e2276db754f3b5989f1c6b822e3cead5c4a6317e",
+   "family_sha256": "b2ce38b660637975f2809cd5abea3a91126b82f641d54787daa2e87b0aa4f3fc"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__128674_655471",
+   "source_split": "train",
+   "question_sha256": "403c513abfd4f877c10fbdf0172c4cbc11a9f4e824dbaa770955802f63a66fe1",
+   "source_record_sha256": "854bb887a2c3a44361513f7611a85638a5a886b45e6b10d34519cedb744e0900",
+   "family_sha256": "bc3e8a4e9a9371935202138e402ceea54715f82740afb36ed96b322164c35d88"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__144209_784874",
+   "source_split": "train",
+   "question_sha256": "7af250ed1ffb621213a91081df87f8b97e4541818146d611917fa7efbf90cd5c",
+   "source_record_sha256": "cc3418b8208771ca2d68898dd639eaebfbfcd5502f18f44725cbbdf7c2b1b61f",
+   "family_sha256": "c9dd67c2cc86284ca649685f4545c8e87d757a61c9c1210fb54bdcb043c38884"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__123093_633817",
+   "source_split": "train",
+   "question_sha256": "dfb08ac562d660c3f22f483577a2aef5dc01be869da789b0d852e9dcc189ef3f",
+   "source_record_sha256": "6e81fe2a165de7bee58f5b7eb34cf23c47aae3fd5057e4b14d3653410a6133f0",
+   "family_sha256": "6fe1137062b0f681d3aff3f00f66898083e3b14f385060870883744f7d3c5ba3"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__131821_68117",
+   "source_split": "train",
+   "question_sha256": "ade36d2ef207a6c91c1e9e539ed07ff89fb37958a16d225f77cb120e6903e31a",
+   "source_record_sha256": "464e18c6d507ea83fa26aa62f73409eb256e25510c5164e1208d6122e28af9a6",
+   "family_sha256": "d26519fe919f1fc9f58aa657b0e1123f61147bd62e8cae8cb1c60b391b732d49"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__71072_351644",
+   "source_split": "train",
+   "question_sha256": "72593f07b9e29c68d3d10409683c1e3b438e2ea3061b4bbfa4fd44e0c8a76485",
+   "source_record_sha256": "bf38f08a6eaac858e108a748bf2b9a5b97b64388034e6739c3ab9f12590e0aa3",
+   "family_sha256": "ec5e5b8f2ab798ac73180b14933a796ad3c638e964956404e8d8551ca32771d8"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__416332_136211",
+   "source_split": "train",
+   "question_sha256": "e89db32a88161e2497ea962995d9141a05fe15dd63b59bfef3d0ded1f5c88a2a",
+   "source_record_sha256": "ff5143d562ddab92186114c647ae02715663815b7bf0acf6ab068d4a544a1b94",
+   "family_sha256": "3fb74294c629743182bf116b8cbf38d2808b69d6ac5893d135cf9b67d4fd4c77"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__765469_135710",
+   "source_split": "train",
+   "question_sha256": "44e0e32036f07e85469439b00c30f6b8e40042bb4994343ef5e74ef4cda40760",
+   "source_record_sha256": "22bbe832ce008ac762ce7c89bb19bd127b862acbbd98dfe19698a1b2b6cb65fa",
+   "family_sha256": "ebdc31de646439314de5cd185dd457914a10772ab18bad4c1825709147be9c70"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__106409_161232",
+   "source_split": "train",
+   "question_sha256": "02b3fa0963c2473ad654e31e35153a00423caf11e076e1feb82021480dd87bb5",
+   "source_record_sha256": "fa442f4d4e1666ce2923a77aec9fce0a1d30dc06f455c6a0fbb92c185176e372",
+   "family_sha256": "8475e2d1668d0da5161e974fd94900f76da30c676112f87e57e5acc699e7f841"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__123401_516437",
+   "source_split": "train",
+   "question_sha256": "2f45e95d01f18dcd8bd230a96ff5ce989a8045ec6a63a2dfe4a0b8bf8c196b4e",
+   "source_record_sha256": "9901db7779e0473b91d0d421c3eaf7417d5733eb8887683461fc775dbad7157a",
+   "family_sha256": "76af97ab936345134e6da4d34cfe81f8ee378483234c2717005a7eb8e15ce52e"
+  },
+  {
+   "dataset": "musique",
+   "id": "3hop1__57679_587553_527472",
+   "source_split": "train",
+   "question_sha256": "d01c29159001ceb0ba9c3eef9603dac94cbfd0417893d2eda824cf1e3f9c1757",
+   "source_record_sha256": "3387fb95a7c4b9cc74104a043b7b1336b4766c91e2a76ed13cd04e08e32f6e62",
+   "family_sha256": "9542908a9ac533ac8fbda02fba294467ca28e6f3825a30c10abdd49885949003"
+  },
+  {
+   "dataset": "musique",
+   "id": "3hop1__124492_811837_203329",
+   "source_split": "train",
+   "question_sha256": "52d497869a84bd29d87d4eb92c092c02725d44c0e13772b3cc82e7bdcf75a929",
+   "source_record_sha256": "4f41a79006f1437a1bd62f60105706418d97c03205e8d59ea7d984e7bb42da49",
+   "family_sha256": "b9d65363166d7a5c100a1e9db8a56795f27f883f3148fbe0af9e704fbaf34ff0"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__3451_2999",
+   "source_split": "train",
+   "question_sha256": "40d73fae756c7fe27550ff557a526b2c827bb5d42e3dd43fb897373f3f49223c",
+   "source_record_sha256": "03661672bc88f2adb62a295edbacebd0b17f3edc2a72c8890c84e2e3dd7361a6",
+   "family_sha256": "0897cf0da5a0bed2eb05f640d229b796a49fc2cae57f9fa7fa3c94767997e60e"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__137975_50751",
+   "source_split": "train",
+   "question_sha256": "1305cb3e7617c6cfeb985c14dd0123890c05e96f7cc1aeed3d8297d93b8dfff8",
+   "source_record_sha256": "957c9de1b5a9b179097bf185e3d96fb5c89cdbba8dec6300cb00a3cb29802e26",
+   "family_sha256": "8df8ca8868e6dbf052e7a0a5df1b7f2d1d0f049010231cef2c3859bc8692e0af"
+  },
+  {
+   "dataset": "musique",
+   "id": "3hop1__730980_87737_336408",
+   "source_split": "train",
+   "question_sha256": "37b11ed22ae8d8eab31342d5077a4221f2ac24cf66264f8febbdd981598a3331",
+   "source_record_sha256": "5f6dc5b3d97419d410762ed0d11bec6da3aa03f3651a55f3c2869f0126e2bed1",
+   "family_sha256": "7387086264939c42753bb17bdc4c4542fbd4359d040fc290373640e58c703ebb"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__108914_235015",
+   "source_split": "train",
+   "question_sha256": "754af006027fd18ff32cf3a69e642e25eeaed0d9b2005a59c3159113259ed4e9",
+   "source_record_sha256": "8d8ebcdcfabe069e065e28a7042543c04d9c1fb212ad9ae0c5bda15aeaad37b7",
+   "family_sha256": "fc14c18f5613a51e922b48aff34f20a6e2bb95e2f79536f84a1dfe5f7a0df0ad"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__108897_440021",
+   "source_split": "train",
+   "question_sha256": "24f48b3f919d9bf84fc3b6daa0f67e7961920f11818e910375d500b761929263",
+   "source_record_sha256": "ea1ca15ddc8a6deef2cf288a1e83dea43e380ae73c136ff5ded8169d9000a04c",
+   "family_sha256": "47d10a3f1c270b4ac48cea2b8f851e4b6ba27b252a381b9f63af30cc67afc7fe"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__132076_91253",
+   "source_split": "train",
+   "question_sha256": "180c1c1a88470be4ab23bbd52713209379f5aa09b1e4c76f4458b412b7e39183",
+   "source_record_sha256": "f38b78f6bdbcfc051b72a87d60048058c016fd0f3a78b9ec1d2d507eb1370290",
+   "family_sha256": "c04bf0feac00afcb40075293c6ea2139be095d21b2ae90550752a229dc2b67b6"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__118108_661666",
+   "source_split": "train",
+   "question_sha256": "90b5f8d0d7015ef67cc3a0b243c164a7da24063991c229484c86adc2dc809fa5",
+   "source_record_sha256": "e9c9490fa67e098698401dff2d3174983de4ed6294225872b7bb752d14658957",
+   "family_sha256": "66071a921120577e7971b1181bc3a85c022ff9d432e2686f2002d1503b26070f"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__531797_14904",
+   "source_split": "train",
+   "question_sha256": "96fb16a7c378492c986a6db32a69b33afad60b7480245cae0cf35c70ca7d497c",
+   "source_record_sha256": "1c078e7121d94bafb5ef05b58aa2c0c55803940cb03901f863de03105b7e55ba",
+   "family_sha256": "8023709897b0761143628afe99b3bc27b7121632411bfa5ec82375a6ba940153"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__836245_51682",
+   "source_split": "train",
+   "question_sha256": "9b0eab1b8c2522af79a76f11230bd1315cbbf606ced59a51e7577be69f93dc66",
+   "source_record_sha256": "fadfe7bc575e7912e2936dbee706d8d916e931352567fa75d4184654c93047eb",
+   "family_sha256": "dedf9f706debf5b791f84dd70b54a9650664c9320d14f1a584b32069414a19dd"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__845599_492916",
+   "source_split": "train",
+   "question_sha256": "e096029e3c83fd8050adbce85d8e4b989dd45a651b488cb7e354eac11610916b",
+   "source_record_sha256": "3bd6baa4d58462955196e7547b766d54b14e7d125e76173ba6ba90d95993caa8",
+   "family_sha256": "47ed49452ef7ceeb09ca29cb789a84dbd81c0b36149cf823bf3af820a190af33"
+  },
+  {
+   "dataset": "musique",
+   "id": "3hop1__592131_593059_76293",
+   "source_split": "train",
+   "question_sha256": "8b71bfc34929d1723c534fe38817a144cf4b67631ce24e2e4c46e582485cfa21",
+   "source_record_sha256": "865bdb44c131186ea9e97bd3e1ffa1932cd3eae589d783441a59cefcf0627012",
+   "family_sha256": "7a723cf4831e182b03be3af0b7800f4f30ceee29785e45e4fb3e3db331e0ac1d"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__775243_126906",
+   "source_split": "train",
+   "question_sha256": "9d57f552b4d2bf4e8c81234fb7359dd5c3d47150778ccfc6478318c54f3b3537",
+   "source_record_sha256": "3c66e57aa1b7a7ad157dfaf5c1fb2bf04726a71dcce30eb6c23518dad0ef11d9",
+   "family_sha256": "2f153ff342d860d5949d343d5672cb12c8e2d79ad9b95b98df0c4e653cb07fa8"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__627333_7051",
+   "source_split": "train",
+   "question_sha256": "8cee3bb9073e270c471f4982b129a59f65f1aea932d3ca5e2bd7f95acfb6e013",
+   "source_record_sha256": "7151fe2780105774050a875e0fee0fa1156d093c325c77fdab72c88bb24bc25c",
+   "family_sha256": "f17e63508d56364e640fc0a60b31ba256b5ef6bc358eba3325c0fd978dac106a"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__633925_526735",
+   "source_split": "train",
+   "question_sha256": "9349e6dfcd4b9124831f373553124b7e68e0f7bd5cc39cc497a787c9d189b38f",
+   "source_record_sha256": "00d1a5f6b16204874018bee2fcd0786f3ef257a925fd862e127840fa00c6b952",
+   "family_sha256": "d753244a046277487c0a40ccbf40491ac311d3ed964089ce6e3a55f67a281b48"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__28573_28514",
+   "source_split": "train",
+   "question_sha256": "681d27fbe02db8da8b00d84a5b1953d2c025f5038414c7acd90951ce5bf6955f",
+   "source_record_sha256": "ca5084ef777adaf535338303d2180ff8bccea487175e82676ec79ed5b492c7c6",
+   "family_sha256": "875f2243a9e78d5d77d6f9999f9d61cb1574c464e3b5dd730cdcf25a72331f18"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__431059_720696",
+   "source_split": "train",
+   "question_sha256": "eb382e1ccc032e1ccff059d62ca6160d22904ec52cf47bd0a495250ba64a30e1",
+   "source_record_sha256": "afb2a6045873eee8350699c08c090e59ae5c1eda016e7d9fade9ac3bee9c34fa",
+   "family_sha256": "1d681a18f6b1069fd8e6c64d0d640279d24c8244a9fad1ef5b0855d8612fd50b"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__767791_86395",
+   "source_split": "train",
+   "question_sha256": "7795122c7f15411e531fa3749aae127f3fb6b2c87cb41c417bd8886efcb6baa0",
+   "source_record_sha256": "a31c70ca81cd4d513f7986061eb0cb42cbf8ce5424122b40b8d98c9a5e0290c6",
+   "family_sha256": "41ed6273f96d2937656ac4a2626dea41d1e384f861f4193cc8ace1a48b9db256"
+  },
+  {
+   "dataset": "musique",
+   "id": "3hop1__60406_72477_196273",
+   "source_split": "train",
+   "question_sha256": "af01e5c79ddd9cdb43b03ed85cb508312b473bb06c230811c53fcd4dded2d8a6",
+   "source_record_sha256": "51d05d3c87972be39cb60c2b2347b0d0b323e3a8f8d573e1891ccab8f5e4029f",
+   "family_sha256": "27a1ab58ad722f97dfef5fc7b504d6d6553ccdf0c1d95f1f438a001a34c8de45"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__96657_94210",
+   "source_split": "train",
+   "question_sha256": "0e16b6615b042454f59ee4d85a54295e62b5b8220e3352f7d40f54637254e927",
+   "source_record_sha256": "e708a55fd28b4530604dd4b3ee58a0ee40a15424461732a4297c07cf29b8b707",
+   "family_sha256": "2c4fafed2a3d465a76c61c36d7bd534c7f163134f338855653604e24d612bf1b"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__87287_83906",
+   "source_split": "train",
+   "question_sha256": "dfa412ccd74f32e0bca53a8a93560eed3d2afcfd6b0b0f659143fa64b25c3d57",
+   "source_record_sha256": "6041bb508c137689ada90db90b3fc2b22324693f51c5c86ae3211dff305b0c68",
+   "family_sha256": "19a5ec7462ae403a82478741112f412013fcd572d89d60a7ffab7623b8b0314d"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__116525_409504",
+   "source_split": "train",
+   "question_sha256": "c79153ea50e8b23bce7069ba52f49c7e25a59a508e33b3ba66b451fd229e8f41",
+   "source_record_sha256": "a3e660d68e20a76b8a2d87b194ed609003d1b2f63900e9997516b86967830add",
+   "family_sha256": "eb9b63e9fb45867f2bea2f5170eb310b4651c85867c570ea63ac3cd55546e143"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__702595_247099",
+   "source_split": "train",
+   "question_sha256": "acaebffc036628814df2a45218e4dd14658421a3630d3688356668acbda01f01",
+   "source_record_sha256": "1c11a619eb1638305379f5ba494f3a56dbdb4f82124b0c924df4509561cf7a33",
+   "family_sha256": "bee7f675d295e1b0cc168d8eacebc99791a6983298fbdc4ed79c68425e67fde7"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__405192_77980",
+   "source_split": "train",
+   "question_sha256": "2f733f0d92edda0abddb7a3411f74908f2ffb41f709cb30dd60fc33d6802cf1a",
+   "source_record_sha256": "461eb8edbea3d192447b83f0ae709dbcc572d67ecd9f1ec5e44f25b11d59ec17",
+   "family_sha256": "6c0a4818aa7be1a7e8c0ef987a53a54654e732370d3e5430b402374c3795b5c0"
+  },
+  {
+   "dataset": "musique",
+   "id": "3hop1__548676_833680_784866",
+   "source_split": "train",
+   "question_sha256": "019efffc2f9f002461eceb244419bb31e09127d54d8a59802db3ff88b6a9d55b",
+   "source_record_sha256": "e6fbfcc5229db1b88a7efbe0ed997a36cf73be41dd4f204ad1f02e6aeb5bb416",
+   "family_sha256": "07897aec422f3c5674c31c5f4af41310e2738db423c2b855eeb154a3db4a096b"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__500350_166009",
+   "source_split": "train",
+   "question_sha256": "ca3990e8300219e6413f9296d1c9f83462ff8ba078a7e09145bb24830c7fefd5",
+   "source_record_sha256": "ecdd576d889252161adc4cfb648cf8c06443dc4cd96a8b51d5426db5c949f286",
+   "family_sha256": "f320993daf8158862e4100a60423c02bc5bfe6b78ddfb9a6c58b57d53be1fa99"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__144972_704711",
+   "source_split": "train",
+   "question_sha256": "0ebfcd09998c01e6f0b6cd1a21400e9d50c82e86f8a496d9bb455538a2f31f9e",
+   "source_record_sha256": "b550254c08ad899ab7eda512976b87a072f4359764828d3c6b54797b39f65233",
+   "family_sha256": "bcc955c55f48a9d1a20bdebf18e11c314a4914bf591a4de1dfc4a73d2234a5fb"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__810269_554270",
+   "source_split": "train",
+   "question_sha256": "ac318588d6b3a487b1ad47887d48b260253cf4e29df0d49593d3888ad0476766",
+   "source_record_sha256": "86a454979680ef1caabfbb140cc97f339bed6913976edda29489a04864a829de",
+   "family_sha256": "93a6dc9e500a03222d598b71cdcb9f21fc5adf4fda06dbe8a1e4e343e599edaf"
+  },
+  {
+   "dataset": "musique",
+   "id": "3hop1__153086_701863_54326",
+   "source_split": "train",
+   "question_sha256": "6e00738dea44f8a98fe084a9cf8b8e09056bf8f8ac9b59e0593d17f18c57c5e8",
+   "source_record_sha256": "d3a0bff3bc443b1f292dd97473c1a225dd8c6282fec31c5007884e04afac2428",
+   "family_sha256": "a0be7b005f749d2caadf62f5940c21ef7e1a15554616d6b4c149d7a65908ca32"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__545810_754472",
+   "source_split": "train",
+   "question_sha256": "f0f1a0ca97f353fcb7b2ad28591f373136f1c5f8ef6c1632dfe6e36187b40708",
+   "source_record_sha256": "e0368d98d7d372ce90e34c6839495396bb63e0fbcdfadbdab71a1d629d04b37e",
+   "family_sha256": "480efe98908eb196b3bff3bc3ed585ea5cbacda61fbfd88b1ff8b260279681a3"
+  },
+  {
+   "dataset": "musique",
+   "id": "3hop1__479877_65665_490716",
+   "source_split": "train",
+   "question_sha256": "212b0bd27ddc2dd5872cd1be73170047b202d70fdbeaad9edce4815a33af2a6b",
+   "source_record_sha256": "93c91253b7dd4e6a5168c07efc631e8ed84a6b148f8c22959f78a443f49b0bf1",
+   "family_sha256": "7f8b4ec8348adf064f5c691ca83f4f8f7996be216cd7c7a1642ee3bf107b2e34"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__865735_135581",
+   "source_split": "train",
+   "question_sha256": "538d3a5984c074ef3566f9078853be44f115c95f03e7388d8871d8f77012ba0e",
+   "source_record_sha256": "233ce9b01b7b5ac630ea8927bf7fc73e6cff4381df90ee23899a4f718664ec7c",
+   "family_sha256": "b6fe8dfe535ee606e5864a131cb01d68f6c9f823f612bc8593ff77361d59e440"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__542524_5228",
+   "source_split": "train",
+   "question_sha256": "ef37f2fbf58136c501add2ab3c7e3b2d366ba6e4c82b1a8d6246ceda5baefb5d",
+   "source_record_sha256": "92c2aba96693acb63cf7085616c71be2b0057d05562d11c838fde8ea7cde3830",
+   "family_sha256": "5383973798b94392b4c7b13346c6d19e5922f12656e3024b9a9f15a5d882087c"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__481837_558469",
+   "source_split": "train",
+   "question_sha256": "2d4a578cc708abd442925a1487d359367190509c50191ab1c2c9a24f2ad3536c",
+   "source_record_sha256": "bd168b6549e7688c2e6545a3ae179b61bb5585a36a404ee5ceeb6ca7aa2edee7",
+   "family_sha256": "47d03b41e2f677a7ce5c1070cd3838ce10bd62aa1ab7c7217c9ec7df99ad99a9"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__486510_99421",
+   "source_split": "train",
+   "question_sha256": "09d4138d996bf5b1a4c494bdcfd1e92903eaa81cfa2371948d6ebe50c2fb1c43",
+   "source_record_sha256": "af9ab03201526b148c440b06f55cf92aac5b96eae799faed74edf03fec4f4394",
+   "family_sha256": "012dca9f6a6d87f25dee496af569d9194ef1c1debf398e062c09dc6f99a06d26"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__663903_565529",
+   "source_split": "train",
+   "question_sha256": "2b6d1e3a26dd0ecdc526f488ccfc7ec10eb52d6cde61cb80747f032fd905d0f2",
+   "source_record_sha256": "a94c5cbeeeb5c82b184892c5f18576cd8303fd7bc0f08c41142f9964a66e309f",
+   "family_sha256": "8b0942f5dffea3740bd651d9ec31d7f740f90aa1faac6a08fc3e1807cf04ec00"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__630207_432198",
+   "source_split": "train",
+   "question_sha256": "9cccee669aad422e52c97e38ea2aeda2dce568db14057ecc371dd748a30448a5",
+   "source_record_sha256": "5be7c57dd864dc02f8f32b84788cbd3929b0ec39b3fa61bd6071234ad0952e9f",
+   "family_sha256": "692ac45c5956ea7a02e3b51b7b5e9bf86a8d5e653decc2fff65dbd568364c329"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__799927_53752",
+   "source_split": "train",
+   "question_sha256": "6b1fe8707755362c81b0552c409964f826215525ada79569dd9dfb90030a16ab",
+   "source_record_sha256": "5d7e81fd3eadea10fef4a91ebd74283b3c1cf62dcac135f81f1529401f9bdfbf",
+   "family_sha256": "1f7ee654a369ba7ebbcfd347e42cc2531cf8bd2d79608a05c1d56546d0add672"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__396031_47353",
+   "source_split": "train",
+   "question_sha256": "721f0fcc2c532af3ddd3d04a0a11f192b25e39bb60e057d470a737d74919ecf3",
+   "source_record_sha256": "0fb713a2b7ef52da37942f36e7959af6004341ce444ac6d8bad0681d77ebf982",
+   "family_sha256": "c92f46ce1acea8510ecd81b3f5f9a70e95425467e16c8c4f4fbb37d2087f4844"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__121341_834952",
+   "source_split": "train",
+   "question_sha256": "09a6a38466aa4f067608f005755f41314830142a1a27fb9fe1fee5abafb456b0",
+   "source_record_sha256": "a7fdf485acbbc3f28c57e12a39482571f990847f5b6b7a5845985e5f037b694a",
+   "family_sha256": "f4fb2e78d182db8b23c531d45d4c8839cd3002be19bf4780ecd66f7b44d0ccce"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__144260_744542",
+   "source_split": "train",
+   "question_sha256": "1e1ad4426e257f616f6a2934f3ee13489a956cb08b871db0f1c7ac923c4ede27",
+   "source_record_sha256": "7152bb0c25e24182b156e43645204e70f73a084b21f41b3fb74ed54a49229d6f",
+   "family_sha256": "fe79f0e713ba943de91ef9ca494ab15294806dcd81841f902fa653585380b1ea"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__425022_86598",
+   "source_split": "train",
+   "question_sha256": "5b577aa2918323634154d2ce7cf77267ef9ebbe68b61b5b0c30370df2d21c880",
+   "source_record_sha256": "a1656168bf090d054b9bbe4e229da0d6156ed8696dee3e3eb5b751f6305d3cf1",
+   "family_sha256": "3c7f49335031fc5718fccdb627aae7df8f785ce01d8c449127f646f3f62a7a84"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__108202_37364",
+   "source_split": "train",
+   "question_sha256": "4138af9586a86a4be60bff0a923e0c7d6ff80404156316f3052dcdbcad755fbc",
+   "source_record_sha256": "968b2a9d82e535ec6f552ffdb7d4a0c2f3874a0f97a17147fd31a7fa87c9577d",
+   "family_sha256": "d32a1752205853d2a39fa1fc87ce1301d036a17434f81f2c47d29ea8e9c7330d"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__209733_851569",
+   "source_split": "train",
+   "question_sha256": "c547b599da6e1ad504860268b121dcbc68aa483cc25208b5474393134bf0a5ff",
+   "source_record_sha256": "9b8fb638e135b9bed8cb6117f3f19ef0aa06f165e55659ca87bac4dc1467ebce",
+   "family_sha256": "44ba80304b99e2810d669f5770f7ce2ae14076e4d7728ae5677bf654c9f294d9"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__749986_680902",
+   "source_split": "train",
+   "question_sha256": "d156c4589b50296b08d1cce8fafbb93065955869d71156d587504ef9961a7044",
+   "source_record_sha256": "9537ea59e9c43c191b11d8135b030a6f08b07124a0bbb46a29f199b64e0650f0",
+   "family_sha256": "29f8e37d372bfad51cbca78c87ce2b47161279ed392faee612e0a3822d4c53b9"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__72582_545063",
+   "source_split": "train",
+   "question_sha256": "841b55a84ba4f4ed3c2ff43e64e40d10ee6ff357c2f18a5229adaa0502f048f9",
+   "source_record_sha256": "13f13030bc6fb5f43fcdad0bfbd3aaabde0e6f62e44d60b0557a7bf8127e755c",
+   "family_sha256": "c9f7dc20befc81d4c133fda960bf87cb4d3ffdb6c1c483dfd4044bb30b3d69ed"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__704076_119680",
+   "source_split": "train",
+   "question_sha256": "0e084895895fd8be5c4db3555cdb600b1a617f322e71ddc2ed8375c2ccc9acab",
+   "source_record_sha256": "cd71e7e9494c9eaeb61039a1e9a40c2e342db28e64b2abaeef19f2339f6245c2",
+   "family_sha256": "f5469144162d51257fb0a8cb90e7abe8b0e059f187e10290c4212f513dbf1f1f"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__75049_85807",
+   "source_split": "train",
+   "question_sha256": "226034dd759dce45d000ea9dd3cd1288275e88d57c5585e1e1a9c1d76cbc9ba2",
+   "source_record_sha256": "f04e2fd1528819f92da19b5553df27313f9e9733072e39854972dd52ef083bad",
+   "family_sha256": "aa5cd8727ebf070eeff31ddf304bfb84a1fe79e4078f8de606275670f640efdf"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__218781_2741",
+   "source_split": "train",
+   "question_sha256": "52e124b8b9924824c66b781e200019bc08dd349d5acb217a5d262a302cffc08a",
+   "source_record_sha256": "14a34f16bcbda7f1d82fa6fae9ba5c18e54de6127cb11ad1266f8608d5951555",
+   "family_sha256": "c57444c3c0afddb90c78eabf650ef31f3b02e3d38ceffc37ccdfe1bf2e1a4cdf"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__94658_84692",
+   "source_split": "train",
+   "question_sha256": "d0e3c8ed95a3b625541e77fa8334dcf463da5535ecfa1b998eecb18e8a082058",
+   "source_record_sha256": "246c2cf7c448132c1dfd153506087e00693f1c0e032f12593546dcdf41b755f3",
+   "family_sha256": "273f1d7b47a9f35b2c8565e454991ba74e6464f51703db818838ddb115ff7755"
+  },
+  {
+   "dataset": "musique",
+   "id": "3hop1__656459_848839_275064",
+   "source_split": "train",
+   "question_sha256": "5c885c473ae3450e7597cf0a297b2b9dd1ebacbd17f01054767e4903035f3dd8",
+   "source_record_sha256": "e37869df34771b7cd833b590f1777cf9c51d837bfa18ba612092232f5d121924",
+   "family_sha256": "75239decb569fc2be02d70fd232cddff1de9e507b8666edf298f69e48fa3da95"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__119410_793868",
+   "source_split": "train",
+   "question_sha256": "c02ad60b20c56fa1bdaff22570bcb3ce2ef7ab2dc58486896270f6d956248acf",
+   "source_record_sha256": "86c289f69ab5972573aa234ed9c19138a0d743148fe278a8a425078272c089f6",
+   "family_sha256": "ad657cc69324b86b96c9cee1cfe0191e985bc61f238a14dbd46a53f5fb96632f"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__154229_727337",
+   "source_split": "train",
+   "question_sha256": "f8dfa746d1c4a7a75ce7ba0e74d7706fc54e99e8feb63fc9baa130b318bc318d",
+   "source_record_sha256": "e59d4751a8c0b229be0ba4ebd66574f5064f9f9712dafd670540f59bc7e6f326",
+   "family_sha256": "06590abe7c3b34c05aec4b62017f88c97a256e4411aa19cbca58b935918bdb35"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__55488_506296",
+   "source_split": "train",
+   "question_sha256": "0632a60717af770d4d2817886e92e666032a359c1f602289023afe0a6b8fbff9",
+   "source_record_sha256": "2300a3ac948351dd826c242b0613a81bdb46a7e3e256e541664556dbb632ba18",
+   "family_sha256": "71e54a501548c1b348753a55d43ea060a9033d361241850faf4b063e650334eb"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__481859_89154",
+   "source_split": "train",
+   "question_sha256": "a9f177d98e3b7174e8a855027e33bf596e23d970304e6fea71ae973cc9ac089e",
+   "source_record_sha256": "eff2698ce9b32bbb7fcf1f3b439464057200f952f5eb8ae243553961af466f0d",
+   "family_sha256": "650eab61485bd44358170d49d2aae2ea85a1532a1df83282a3643a36c3a046fd"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__145405_180874",
+   "source_split": "train",
+   "question_sha256": "e4771a4f4f79d46455386efdf0cfd9d201c8c0cfb227ae60f45b9ce823adcb5b",
+   "source_record_sha256": "be44c703e9bd828ba8223b7b531b7e7ee9923346a118ce076a0283798a7db5f1",
+   "family_sha256": "68adf8678156fe38a9da8dc4103de39d95a8d1571de293efd3c09ebeac79bf5d"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__94119_657305",
+   "source_split": "train",
+   "question_sha256": "5996f0cc8ed74cbf5f4023a6fffd7cf6a86370de4d6fadc7db0ed52c08bcdbb7",
+   "source_record_sha256": "4bf6776b2269c94abf5f9142962c40b1dabba95ad4b1e160d5201a2ccc207695",
+   "family_sha256": "a64bb1c9a7bc2da9d7141536f8f9b2242276a24b4e881e36ee928171fe087f57"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__734425_42696",
+   "source_split": "train",
+   "question_sha256": "957f0c0c510cbfd9196a3518bf40b9ca0dd6aec282209856455f915189d81f2b",
+   "source_record_sha256": "d69528d9371edec9405a70f957cd85472e0d44d8eaab7ab70dbdb53162a35436",
+   "family_sha256": "65f6a3c71612f2dc605902ff8a121706583f6a85904262e364bc630893203fbb"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__121505_630117",
+   "source_split": "train",
+   "question_sha256": "21c58cfb54f45e0a85cb085b1eb8a143c7eb4c7ad7584e562533e0fae7efc6cc",
+   "source_record_sha256": "32611e35aa0cb9e8a654f91a79bd313ee4feac0c962351ec40a6c1338242ba06",
+   "family_sha256": "71e862e1578cfb27b56ea9829df4beea889b7210c6452e440eee1d2b0e584f49"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__348101_99329",
+   "source_split": "train",
+   "question_sha256": "84eeaf664df7ae467bbff7d08bcda83cde53d4445925efb97c36745db14cd7c4",
+   "source_record_sha256": "c206784986f956d10a3d7c6fa4f72d9983aa6d90029af953b4746dd29a2bd4f6",
+   "family_sha256": "43997b844d61bf825372abb678f92c109f16eabb7ee376eb56d52e1a433ea4d7"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__80262_77732",
+   "source_split": "train",
+   "question_sha256": "ab9d058d9550cf4b4b007900446c110f60b4b2601053c0cbca2964484827efff",
+   "source_record_sha256": "6816a7454ae90141cdd5b2375e60e2ec7faeec5058b14800e201d912d72a87a7",
+   "family_sha256": "5bed9aad395ed93641667c247392afa838b89eff38888506a4c40616d08c4ca3"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__118995_825694",
+   "source_split": "train",
+   "question_sha256": "b4340e6f8b79579975dfcfa20677be1b1796e473374c953e015471e40c56c194",
+   "source_record_sha256": "c0da28b12853e2a28dd71efe7306eb165f362bd0ae62b10e0c6717836bf3113b",
+   "family_sha256": "385352de22b33010dab454fd297303f4e0e6eb6437e41703deb7c1a42f0aec01"
+  },
+  {
+   "dataset": "musique",
+   "id": "3hop1__125670_490579_579944",
+   "source_split": "train",
+   "question_sha256": "91e2023445bd0cfae364a9e2f012371c1c0642e6b9ef49c102cd9ad3defe106c",
+   "source_record_sha256": "a6fb27e61daac90993d60d67582b59b8305675be46ce1626c0210e7ae791eb3a",
+   "family_sha256": "bf381d6361f511579e2318f7c1b2a29e5b47cbb2a333e07b12a948cd2541e262"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__672634_285802",
+   "source_split": "train",
+   "question_sha256": "f51bdd140b7bc3b60e8bcf0a3f4e81df733978cee176268ad066dc0bec305bc4",
+   "source_record_sha256": "0f9b070ba23ac22a133941cc78e6a2919b46107b3729e5aa3f88d29f2e5c5a40",
+   "family_sha256": "ed59f77c049aa89c52d7038a8c1354971f7a5c4438ec24fa5a403d9e9dc20404"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__51024_92033",
+   "source_split": "train",
+   "question_sha256": "bf7b7a7efe2ff75575cf85642767323f95eeae4547d6735192db1fe285cb5085",
+   "source_record_sha256": "66e67a35f3262ee79802008c43dc904022202a16ef96d37d48352d3c1794da33",
+   "family_sha256": "4c0002e3ef8d12a8b5b83680cc346ed624b6e79a6fb82cd3595ed494d400b87f"
+  }
+ ],
+ "exam": [
+  {
+   "dataset": "hotpotqa",
+   "id": "5a85d4395542996432c570f5",
+   "source_split": "dev",
+   "question_sha256": "5964e880d6d140899c3d53e683fe53bafdb712165c8a895883f23306fc7eb34f",
+   "source_record_sha256": "86bcc719d00dc6d5ec107081b32767c9086a7caa282baabdb39be523e256cf6f",
+   "family_sha256": "02cabc94b4c69d2544c3e3a7057afa6d4fd84a7b2c6610be94abc9473ecd08d1"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a8197905542995ce29dcc10",
+   "source_split": "dev",
+   "question_sha256": "43da735ccbcb9a487c5ae160fc935cf8f918fbe9a3892e2969eb607c35e8efdc",
+   "source_record_sha256": "f3b67f6f05a01e9dab1538aa2f3f1d6abd76f9ea0d2cac801d5a486605d400fd",
+   "family_sha256": "b368d4a0b0b7779077124898dee9b6d6f3b1bef011dd8af0e39411f94a656a67"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a8b349a55429971feec466b",
+   "source_split": "dev",
+   "question_sha256": "33dfeecfee3324d5108ab823574a125082c97120a5fa42c31396df2e2925789e",
+   "source_record_sha256": "4f3651921a1d6fd03d23d27b819670ffd95c0991d72988da05dc6ca14bf3405d",
+   "family_sha256": "e80fdd7e9494b0650efaff9bbd30d0e4f6422c82274473275cf1c2d87979a8ea"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ab43b8a5542991779162c22",
+   "source_split": "dev",
+   "question_sha256": "fa0ab868f4643001e21f0143e6551b7e4322a4cd3541e10fbbcd1ea6632a348f",
+   "source_record_sha256": "c0519002d9bcd0f97404a86b5087357047abede047bca01a30da0950f1a95a6e",
+   "family_sha256": "b5c459ba87d027e180184b6cd66f87287873a3ea5be734a4ccacae187c650b66"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae6793e5542991bbc9760e2",
+   "source_split": "dev",
+   "question_sha256": "2dc2a8d516d042fba44c84c307369ff8204063c2d45428c326507ff5b2cf0524",
+   "source_record_sha256": "986080228e03be36185a4281b56d62298e938958db089938dc2897eecb71b09d",
+   "family_sha256": "a07b4799bd32b4d7d2abd9760c91d7067808f9b47995b5931c586751b4360e89"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae69fa755429908198fa66c",
+   "source_split": "dev",
+   "question_sha256": "a5010bb5f71e8de0662841c7a319d8385c5b34ed4eec97e297a2f5dd8d095f60",
+   "source_record_sha256": "4f0854a738bc49615c73bec40b3ccd09a799558639c4d6b36a0216d9eec9a926",
+   "family_sha256": "2de8494ee2e177d15939f8dda36a096b35c265d127424cbaa7f69e16ebe6b71c"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ab3acc9554299753aec5985",
+   "source_split": "dev",
+   "question_sha256": "cd175f56167fbf321000ce26fa6d3ad53fbaa6ca60d9198edf4d31157038bad2",
+   "source_record_sha256": "d2f5d3f3e20244473d996fe9c4c714a8b3810212e7fe570f8ce2e42b7c703297",
+   "family_sha256": "276af66d7df030b8baa90ec3cfb235bf182d614bcfbaf0604f447978032b7e6b"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a7e05635542995f4f40238f",
+   "source_split": "dev",
+   "question_sha256": "a0061b77978c5ce715fd649240ad1a6be81b5e0da64580440fcc5f8f0a0412f0",
+   "source_record_sha256": "7591351893be35ec14ca4b7a490a2c759ebbb4bf1f82551039ada2a6abda7d97",
+   "family_sha256": "f00e031e5020690ca2f12cda2ca96b5938a2d729be366a32ff813086e9339a2c"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a81711455429938b614233e",
+   "source_split": "dev",
+   "question_sha256": "38f55141cfc744064032f1cec05a51e06e77e91694d59acc1f0422ef01e1e176",
+   "source_record_sha256": "bda267f20ac3b197742ae2d71cddbbbabdde41b4ac0edd7bca3316f9a504518c",
+   "family_sha256": "3d8b8dc298f549df00ba5802ffa971e80925a0c39c8a941a15c24c1117fb51bb"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae14cf05542990adbacf742",
+   "source_split": "dev",
+   "question_sha256": "59d5d37db7e9e3c6c07813681f385ca08ac2a271a5c4651a202a26eccdc47130",
+   "source_record_sha256": "11b94199f9f3a1a092b2033066e28e25c1ede3333c4770e985b0489b006a3de9",
+   "family_sha256": "5603fe76b91b78a5116c2c9c7d6aabe902308a17e16e9f64e27e8c2515cfe805"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae444b55542996836b02c63",
+   "source_split": "dev",
+   "question_sha256": "64a6c485ed6246311556b1c14693e91a8920f5353b8f25b120218197c854844c",
+   "source_record_sha256": "9143388a4773f9921b8ae3e2574550f9a5158e46c7da392a448db79b302578d3",
+   "family_sha256": "37e9d1835e4d56d6a7b4cf15bffeed5fe1efc0b7e603c9b87449e3a0b4a726a3"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ab25004554299722f9b4cd7",
+   "source_split": "dev",
+   "question_sha256": "f992b2a347d8c48607d5006ae8838407240f2883d7a38adec8c929dcb5ba9899",
+   "source_record_sha256": "14aca6db8f1fb0471d1dd3f1e37481b1f96647a8547497b796f28c1fff1e9ffa",
+   "family_sha256": "06330e2449fc05cc4e8b6098847d76039a31c2712b2b929ded6de575eb6c9870"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a869e845542991e7718166f",
+   "source_split": "dev",
+   "question_sha256": "ea2ac0e13bbe3a859402f91be45e77bc5f7738b9d0bf125d0a990db0cd3204d6",
+   "source_record_sha256": "087c12a94c06750b2cd8bde5b9a04ac6ca213f1d9be8bef2bb014b11827d670b",
+   "family_sha256": "4d5f8547906596615276f9dab1bf4369ffd142fcea600ad3a08ca9c3a44c1a97"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a745a6055429974ef308be4",
+   "source_split": "dev",
+   "question_sha256": "09d58aac014f8f8a69f4f7d06cfbd66e0ccc7debc20e965a079ee91b0a556bf9",
+   "source_record_sha256": "0b2f576d5da168cf58e007ba80d3683052c50bebe4c8cf020c22a445140d2d93",
+   "family_sha256": "24f2493e860cbd29c67df6fc3a2fa25ad7a3dc8ff0701215b1e41aef75d8bd6a"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae1412a55429920d523434c",
+   "source_split": "dev",
+   "question_sha256": "40a405293b6deb74fd6a887b804d5193346006089ea3af6a2b6e6ae56416f78b",
+   "source_record_sha256": "16f31480e808f8ba5326cd9b47e208c87eb8eb4107e4107c8dfb77742b8841ad",
+   "family_sha256": "780c00ff75b5fc1a0d4d436e165888c7e56d13d3ac9ee97e478616d5c2abd8ec"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5add7ce55542992ae4cec585",
+   "source_split": "dev",
+   "question_sha256": "fa4c12497ab15c1cc6c2b92befff0ffac809b6b62e63266e7e0f23d3f5f9a19e",
+   "source_record_sha256": "bb9857b588da7ffa286ab219ab59bcb446b1da1f69e1300c2359aa1752a24577",
+   "family_sha256": "d54e51d49859b34ab8d826d7d365d7ee40b76830cefbdd3944c1e292f47964c0"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5adc93a4554299438c868e01",
+   "source_split": "dev",
+   "question_sha256": "00c49ce55293398efd9b0101727d00426c5da13c4148cf18331bd35f47b35196",
+   "source_record_sha256": "e3b5836f3d4623e7ef5dab4a70a9529d4a788ea5566fee7cf48e833a225fd6d7",
+   "family_sha256": "4473b1fec2011ac4d75f8951cbc52b90f9e49f4c0507b6b274b3147ad996c7d7"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ab412da5542996a3a969f15",
+   "source_split": "dev",
+   "question_sha256": "54c342a3060aa3fa3286ac4e8db4dbecf514dee7b2823020d297de10b3cb5e84",
+   "source_record_sha256": "fdc66eddd323d2ab0d7239dd80763249a38825b081c81a871a2707521c4fc1f4",
+   "family_sha256": "76da4643a05c63b45f79b464cdc51564fcef22ac33ed9f42a3a04a8760049395"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a89cc99554299669944a5ae",
+   "source_split": "dev",
+   "question_sha256": "d3848630050b70e5eb64f170bb017720634971c5cf5824b846e26240090b8eef",
+   "source_record_sha256": "a8e9310a582b59c5ad111e5f8dbe3a71280d68bf1170c9a4399e87234e1d002b",
+   "family_sha256": "8ee699642fcf1d13c0aa9a02e78621ab4a2398dcce5a2cfaa26322d5f76726ea"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a8393665542990548d0b1ea",
+   "source_split": "dev",
+   "question_sha256": "96c6152d8063926a50b1f0836f0b1de9010d1647559bf2df3c7f05863d74be29",
+   "source_record_sha256": "74427f619cb25c6fbca9afd565c8ab5870da9aaaf3b12a12400e7f9afcf5a2a5",
+   "family_sha256": "e9bb94b36e12e6eb6e0045327f49a6c09585d5b698252b88c8d7837cff861e3b"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5abd9c2355429924427fd06c",
+   "source_split": "dev",
+   "question_sha256": "b1aa6c923543eb3a1d221df3770c464121c0fc04e8d69af0969fd6fd5bd69198",
+   "source_record_sha256": "fe1ef93f9cc9a7ed2c031c4eb3a4a9c4b980d691c3590adefd55b05218c1bcf7",
+   "family_sha256": "ab41027de8f601d4acfb6d52a76f19b6a23d65c5fb4546f2d69b220822df0175"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a81ee385542995ce29dcc88",
+   "source_split": "dev",
+   "question_sha256": "d1b9a74bc7b83cc591cb44e521a1f912cfadf461e824c1beaa66862b298af289",
+   "source_record_sha256": "28ef6d534e18077e000eafaa11e50d1679edd7c8cecf6869cad276276c82491c",
+   "family_sha256": "7d7474fe82afd12893f555123ddfc352be5fea718dcf3ba67f7a71b81fcab0d0"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae4627d5542991a06ce9a4d",
+   "source_split": "dev",
+   "question_sha256": "5f64ca4bab2a67b6042eb3ff5fdc0896dc5359b590bcd4857d3d27810d08e8d7",
+   "source_record_sha256": "8b72288fe3babc3b238624bb2ef4142017e6d196c2dba3695021b372b91e1e4a",
+   "family_sha256": "14ab3018e9ca39a928a565e18d7b49864b778649d500f3954f1d2f787415e54b"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a8b036d55429971feec45fe",
+   "source_split": "dev",
+   "question_sha256": "73db0970eac155eec0d4e170c61d8fab2bb01ac3e8577a346c83731a1d2038a4",
+   "source_record_sha256": "15c12bce180ce75c5ffba124fb4f8780912f27c522c674c6d9f64a292e5c58e3",
+   "family_sha256": "607f3793a88accc385c1fa0401238f67b951eca9e5499b0aa61dd7408d2fd193"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5add39e75542997545bbbcc4",
+   "source_split": "dev",
+   "question_sha256": "458cce11802a350769f5957544bf21d63541fd107e4f256fcdad510a6b22d175",
+   "source_record_sha256": "dba63030d809990a72fa14c0f084abee84154775156aa7e7cd95300ec2414b4b",
+   "family_sha256": "6e209ab3933aa13a59753371c06a997ee7dec0ab08e3aa4d60b167a5bd2b9a8f"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a77731955429972597f1541",
+   "source_split": "dev",
+   "question_sha256": "d31d771858047f1814d621064e2b915583d18f636298fbc6139493453d6bbe66",
+   "source_record_sha256": "46069b2f648d06b421bd0ca35721e47f7f6268a2354c46e6c6afa5deff393719",
+   "family_sha256": "4562fa7162f72dd04504844896760068ae6c5e2d62b6e094e09b84d744d53395"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a81adfc55429903bc27b9a4",
+   "source_split": "dev",
+   "question_sha256": "844528e0666933d7bc6daf9376d0c733de18523774058c666b631769470566c7",
+   "source_record_sha256": "aab422301c4788d4e3e464e410ca32165f6f6d3ed8c5be75a4ca1b68f3f8f17f",
+   "family_sha256": "6be91c70e273d1cac369dee4dae3581006f71df8445963e7734061874527316e"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a77452155429972597f14e1",
+   "source_split": "dev",
+   "question_sha256": "d1c68a3820071a4406c4ec32ea29f47918e20017f57212abc919f42fab79673b",
+   "source_record_sha256": "3f256b7e6973e0d254668c4609700603008a676fdb4c550d08383c1951db6ec7",
+   "family_sha256": "30b8a2205121c5e58642c79d3e4ce26f80e5af5c236be132a0211fe209db5105"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5abbb0655542992ccd8e7f72",
+   "source_split": "dev",
+   "question_sha256": "c5ed772eca96c2074c67440d414a2a60bd6dae26a930705c71fab12dad3a0d4d",
+   "source_record_sha256": "9a134cb0c8fad5630f1fa99ea9e8a204d3d3e1ebb767bfc1231e14fb36fac3e6",
+   "family_sha256": "64740f6e17e40a2ca97facf28131a56b5806838232df29b569047b81da00b997"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae3c71f5542991a06ce9a22",
+   "source_split": "dev",
+   "question_sha256": "29c34c64d26732240e38100c5842996e8a288cf7678f7f78ab47922261c1b5e5",
+   "source_record_sha256": "3232ea3888924c8236babdf0771c73a69bdea453307ee239f02a526c75eb324d",
+   "family_sha256": "acf41044a278819a6eedcf5bdab69d9cffcfec46dac58eca1d954f2f1f195eab"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a7577785542992d0ec05fa0",
+   "source_split": "dev",
+   "question_sha256": "2224f25b73318bf74b68c1fae6f49637e679173885db180e91d5ca549f41c2bd",
+   "source_record_sha256": "be981c3c33aff18b75e00207f180a2563801d858b764e97356805d8f2343c286",
+   "family_sha256": "b27eb72bb616cfe5b4ff04753721f12e7b1535d4018bd39233b5b23a8e912bcb"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a90af865542990a9849369c",
+   "source_split": "dev",
+   "question_sha256": "fd4a0a29ddf1d423111759ed308f1e20643bc8bd5345d31fa0b66a5df90813c2",
+   "source_record_sha256": "b54d2bb44b8d43223a49b2a408aea355b9c4d198301131209fead0630c34cd7f",
+   "family_sha256": "bb1201e0509231f79be1da0ec6035e0f1636271423bdac0908340d180317a4b9"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ac44629554299194317395d",
+   "source_split": "dev",
+   "question_sha256": "4bda6410b09eea3e71f66189a70085fad9820518d654d9da58d73b572afbdfb3",
+   "source_record_sha256": "dbcaf4f17dbb2f38e933e115a0abe9d34f45b059e8a2c167fdef640ccea038af",
+   "family_sha256": "87a9c2b643a92513a370b0b6176e784bcd3be549e0260fe781d521d202fb677e"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5adcc7395542990d50227d13",
+   "source_split": "dev",
+   "question_sha256": "59c0c9206022afd4fd144e84e7ef861a6bafd738c17a03ace124955e41fb30b5",
+   "source_record_sha256": "e07bbcfdb9817e96554e30ebf09a40ef81271a2c99d812f2a4490e8a4da4fbec",
+   "family_sha256": "f339b6c89ece64b89efbdac07678ed54049fbe540ea90a5f04b1c97a7c7edf70"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ac1b6845542994d76dccecb",
+   "source_split": "dev",
+   "question_sha256": "3ec3ca76e986a1f2576557ebd9736327f826787ee3f704f7a105d9616dab5c4c",
+   "source_record_sha256": "a28a483895b755a673b165b1c1a6cfa5ce742ba251d5031eb5ffeac47d29cec7",
+   "family_sha256": "b3bd91bbb21b75e2c4d957730c247af3618de8217372472b0a8b75478081d55f"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a7def0d5542990b8f503af9",
+   "source_split": "dev",
+   "question_sha256": "bcef11ee589ad3ba36a7a21419cfc005a37c87984ad30966098ec5e31800cb4b",
+   "source_record_sha256": "5b0d4367d557f52defdb9fba1a1b00c3aee567a43e508409d2753ab8e4b10750",
+   "family_sha256": "5e866f9cb17a85ebecb8c410601d89d00e21bc61b6105e0a299d9560dfa3fa47"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a7f3c8f55429930675136c9",
+   "source_split": "dev",
+   "question_sha256": "031ea5d173a5e66d8ff34c952f6f217a1da3cb6798e4bde19b85c09f6481e6f8",
+   "source_record_sha256": "42ab402a3ac5b61d99af79b9c8f91d26e7f2031ffe321752ac43b70c25e1736f",
+   "family_sha256": "3bcca561bc472ca7d98a0d71a549d9711a3fe1f1c4d47fb5ea9e16997bb8229e"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a8baf775542996e8ac889c8",
+   "source_split": "dev",
+   "question_sha256": "0dcd86928d2a65795392c2ab313fd931ae7fed1ca456ca7ca0547dffb8dc35bf",
+   "source_record_sha256": "b8eb403a0f034118995b3263108816bc472437c827dac35dae1f2742d135673a",
+   "family_sha256": "5b2b8320fa8f6e5ff82eb5cee278f0c11465ad80bf3ee0555e226af384f115ea"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ab2d15e554299545a2cfaa6",
+   "source_split": "dev",
+   "question_sha256": "eb6bd119aed0e5fae2b17752fa3b5e5304b013b3a24ac26c89fde74ef8bb2c09",
+   "source_record_sha256": "5641528a80b2de4785f6055e2d01042198d3fb2c584152500055f6173b33f9c1",
+   "family_sha256": "9ee890cc37cae96e521bcda001f02df4c33f890b6dccc4abd6810ef90e615c60"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a77a7695542997042120ac4",
+   "source_split": "dev",
+   "question_sha256": "a84af580b8331336609c5ad4e1b2d17a9595ba819242501e899f43e47a27f7b2",
+   "source_record_sha256": "41fdd2c30436842bf358e2d6889bcba988395dcc5595ce5f461b9940fac66dac",
+   "family_sha256": "bafdebcd25911e09391005f91a6d5348c1e8db665573fdce5875bfca4a3459f5"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a8e5f1f5542995a26add4d6",
+   "source_split": "dev",
+   "question_sha256": "18c583bc9c6275eac8d44e35bb84e9a92e3a2a47388e090a6792cc6bf469ebf5",
+   "source_record_sha256": "c1f9ab8240d0e7d86d50d566156ed0ccacc59246c766f22609359faf521d5edb",
+   "family_sha256": "5ca664388a51df056cb020c8bc1b3e019d06b5a0c3d79bc6f3137fd4cc8e5ba1"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a8edb5c55429917b4a5bde9",
+   "source_split": "dev",
+   "question_sha256": "a06d4025cbb9308eee8d3305cc2554745f7638024e2b46ef75c6979fb15a518a",
+   "source_record_sha256": "e0fb23ef0d3c1165d7358e4829cb157ed0367885276b19ab4b57066ad50f33db",
+   "family_sha256": "0525ac691d4ebf5a1d7719d95a294c8030209c55ef0944ee17d7014fee0abec3"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ab3cc395542992ade7c6e9f",
+   "source_split": "dev",
+   "question_sha256": "f487ea5faea8489bce25a8b63985cf7e41f2abf3f8029450f829f0e81c5940e6",
+   "source_record_sha256": "7db6ccfce96f0f68c955253b371e850d353cd91e7c22027c79cab7cfd6274ffc",
+   "family_sha256": "763e8494b29f3039fb327cf7b21a07619d71aa1838e705b234b39383eb527a4b"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae533535542993aec5ec173",
+   "source_split": "dev",
+   "question_sha256": "b153485dc920362a2f2375bf98bfa3b2d1f41ff6e1fc4b34c239e3989a441714",
+   "source_record_sha256": "47d63896809c6bae9329302b1dca75545570104b992dd54a40b36f64da3137e4",
+   "family_sha256": "f7e443fb9d8e39e8e6e928ec446c117a9eccaee821e648f106b3f89ce7be6861"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a8501915542997175ce1f5a",
+   "source_split": "dev",
+   "question_sha256": "049721e7d9d949530d4608ce94317e1882fe3322cca468042d6e9940b9296842",
+   "source_record_sha256": "6e12d24be345f39d8a76895fc0e1f59b9b66c051ba6feebff8a8e5c7939473c1",
+   "family_sha256": "ddcb6048730a256f40b0b310d0f7637402a37f551a90233296e47bbdc96167ad"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a736f7c5542991f29ee2e18",
+   "source_split": "dev",
+   "question_sha256": "a186f2cb53eff61573015fd6ab69fce3e4206f5e21c9ba0f0098d6dcc6678117",
+   "source_record_sha256": "1073cfdcdb08a6bf435e1be7946cc9f914ad3b72af48924b2ca3f815f3256697",
+   "family_sha256": "60e21d41884ce38edc6bd2aa140f51753fd4c951898993aabfb5c7c803858f94"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ab341f755429969a97a8114",
+   "source_split": "dev",
+   "question_sha256": "b9482cb99931543943ca43a0c2cf863d05a44a99824d01edd1b6397d9806ebc7",
+   "source_record_sha256": "731badb773d5c67ba9dff4d5fdccbba4c86b249872415889145813c13698b59b",
+   "family_sha256": "39334ace36e6648ee60a8e48c7c2a91104e357a7d5d3c2146678349fc5131a6a"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae1bc7b554299234fd042df",
+   "source_split": "dev",
+   "question_sha256": "ad17a4ed92f91ab26bb75ae4147057bf50058a490a0685aec8e06582813803e3",
+   "source_record_sha256": "7488ebb134824c1f5832113415bfcb473e24f9455367f40dbadbc80221c164fa",
+   "family_sha256": "fbef48d149c49e6cb0fd9c794df7090ff29caa33c721f90bbb71af8e4142a37a"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a89da93554299669944a5cc",
+   "source_split": "dev",
+   "question_sha256": "89130a8ff210ff5316d37df7b4925480f64e1c5b45c8a3db7bd79b79d0abb7d8",
+   "source_record_sha256": "e64b7eef72d40e77d5a8cce447d32c8f16b829afe8dcced5c6cf09d791f9a5b8",
+   "family_sha256": "29b5cca042244626890441e31c7c8a14a0c9689ebc482b8c3bed64c236e32f57"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae3dfb05542992e3233c490",
+   "source_split": "dev",
+   "question_sha256": "89011e5e7b25952443b39b03685cec8e8783c17948ea14899f170e9a47edd635",
+   "source_record_sha256": "e2291c1c72076e68424a0c2744f95d456fb3e5aee33340f6a8d05c60e1fbf8b1",
+   "family_sha256": "d4524775506ced0a18c5d146416810a40d9c2c27e493a88a16fd25f9f6d42a24"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ab5062f55429942dd415fd1",
+   "source_split": "dev",
+   "question_sha256": "d00c4e6bbe3606c0e4fa2b32c6e972613247c08a4c3a0355ddbe1d5ac3868c8c",
+   "source_record_sha256": "763b24838c96f691d141e5bc55979d7349aa31f403451a262918a4d56e23a050",
+   "family_sha256": "e23261e1536bd4562b41386e28e9437e4571d6139142f359d71b9c98487038f4"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ac235e355429951e9e684a2",
+   "source_split": "dev",
+   "question_sha256": "0fb37799a8af5b98cfa584149fc51996d21a44689e70e857c77eb34e4d6f25de",
+   "source_record_sha256": "077b3eeacc29facaa64a309af3ae021f221befb051bc0777c2f4e7ae22dab1c3",
+   "family_sha256": "533b96172625dff1ca6d5a4d2da12ebec65fc6637a5a1fd91b540ccaed77364c"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a8e3e9b5542995085b37402",
+   "source_split": "dev",
+   "question_sha256": "5b535f45a05d161194e989bb12dc3f7b5c90c84ccc1d1fcfbbca0c1dfe8c500d",
+   "source_record_sha256": "397f873ceeba71bf209fc9f30dc7a037615bbf3e1067a1f487643745eb827a8f",
+   "family_sha256": "3960ce202bbbe41fa7709e6a50d948c1a24c60d6684ba6e823e44f3fac6e0e20"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae3376455429928c4239688",
+   "source_split": "dev",
+   "question_sha256": "da0c6bf67080b9fdb7c9d01a03bdd20560d90ca6f116b63de30883087756c76a",
+   "source_record_sha256": "633378409dd0042fcd41aef27eb249341eb216f2782123cc2b9fdadba19fc5a6",
+   "family_sha256": "152bc46c6dd65a8e0ce79b450d1b134c1e137c6772d22853e6b5f4da7dfd9683"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5abd0296554299114383a1d1",
+   "source_split": "dev",
+   "question_sha256": "02aba4f6154b2554bc1c8c7a49f93212df1b164c93a3d868d3780e98b541ebcf",
+   "source_record_sha256": "e994abea1a0635bdbe8abc9e9f14d540e2c5b7da83b3abe89a160605de0967d3",
+   "family_sha256": "b881031419cb618239a486b013ab7eaed0cc2d3c262bad78168266b5ab893777"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ab6238e554299710c8d1e6d",
+   "source_split": "dev",
+   "question_sha256": "fb8176cad8985b5fa902cdf148d6b233a5d7f17224c20240469a3fb970cc5864",
+   "source_record_sha256": "a38824cba68212f209eac4f16fad7cf86599c981ce87f0c477e798d0da09e41f",
+   "family_sha256": "115d19e722be7e2123634ea7591714934f579dbf3860226c08cd9cc726101ae4"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a90997b5542995651fb51af",
+   "source_split": "dev",
+   "question_sha256": "9517909fb7f3555c14f9b11bf7f7c04a45ce349e6bf4e743cb2b04e296564eca",
+   "source_record_sha256": "e5b1386cecb89f5ca0813800dbeebc87febcf8126f91ba9bf781011e23a566be",
+   "family_sha256": "a3aef9401d30bfcc89007b1fff09aac01c07ee42e42ddf6f38bac276610a6a9b"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae3d2715542990afbd1e1e9",
+   "source_split": "dev",
+   "question_sha256": "329eca6e4a6b1e810951bb324ef07c986e997033c1a6fa30791efc0555bf4136",
+   "source_record_sha256": "33ce4d50d0204d4d66ecd6a651c81b35abaaa365accaf88e8d6dcb5e0f91cbd7",
+   "family_sha256": "c60b40f343fb03f702f7fb7ec4cb271b9605fee08514aec484d76afcf3a8d036"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a8dd9d25542995a26add420",
+   "source_split": "dev",
+   "question_sha256": "246430ff97bf349ea5d1933469e4b998c54fed30eca4040584b59911225c8893",
+   "source_record_sha256": "bf0df0e75ccaf7a8f125066fd610e17583402f79e205a2fec4048c9489f33e11",
+   "family_sha256": "c34d16f326bcadce3abf3575e5562bc8ac4bca829ef9aac7e2d45358375c5f06"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a7c8e7955429935c91b521a",
+   "source_split": "dev",
+   "question_sha256": "f5814fb9ecc1cb04b7963bf27adc431d8c07b4082a3e6384f0fb1c0092519164",
+   "source_record_sha256": "ae86276095b7b5adb1b62210bad06aa19fd7f5d307488430438f44352c84baca",
+   "family_sha256": "17d0cfa71ae91d866870aaadc20a0bd45b969a4dc8d1a9ea465e544305555551"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ab6c63755429953192ad38b",
+   "source_split": "dev",
+   "question_sha256": "51046cd94a89de4a5641dc1dbb9ff3c11337508bb5e6432576ee545e3daac304",
+   "source_record_sha256": "1ca2bbd269687232feeabae3037ade9498be7ca0ca6a4fba1b22d1ae76483cce",
+   "family_sha256": "5eddc2df6b4e2cdea626bac780d47987508a1809bd2a653b25f57cc50304fa1a"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae4d9985542990ba0bbb175",
+   "source_split": "dev",
+   "question_sha256": "d75a8353767e75644a973a719230310de05c3834eb4da1f8fc77823cd99e0184",
+   "source_record_sha256": "81dd452f4cf4a0954e01e9e3b6cf85fc23798a1bfd5566e6050be317d61930b6",
+   "family_sha256": "00e5889164ed64e687e8dc8fe240eeea23e4538cac0017843beb3d4f78ce9e34"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5adcfbf45542990d50227d86",
+   "source_split": "dev",
+   "question_sha256": "f69bd743c1ab22c2258c286d1e6271f629ea474001ef73eee1195d5ef816df95",
+   "source_record_sha256": "81eea3c5c4e8e308f6f7939a773ab5d0c04c7c5f22050987a64cc1a4f6d98e6e",
+   "family_sha256": "073e00df7d6267d7870579b8bef961cb79d135cad495df20f96eb6aae10ccead"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a7df6e65542995f4f402353",
+   "source_split": "dev",
+   "question_sha256": "dfd022dff976039b6fa3d092432ebfaaeab4ad3b31a83a3ac3447e117e6875fc",
+   "source_record_sha256": "39155d794beed280ac0c476fe7bec4a6de32a42258ea56fa99c746a34d8a35af",
+   "family_sha256": "63e6534db36cf0cc5384a4504757a36d00b6876e6152330d4523abb7eafcf385"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a70f4695542994082a3e435",
+   "source_split": "dev",
+   "question_sha256": "4819531efab9ba5522ad3b00b29e76640adf5960bb0e0299807b7016f14e4440",
+   "source_record_sha256": "f32bf79bcef0d4b3a5c5cafc2cc7438532cfdc3c8ea799654c92c75ae7d739a0",
+   "family_sha256": "82c9e3f59078a443651c0be36a88c48be9d135726b9c9cff7349dcde217653fd"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a8a39b355429930ff3c0d13",
+   "source_split": "dev",
+   "question_sha256": "e26f566661f94e837b2b2cc3b3f68066a8872e5b983f9c0f3d8df1c8b49dc6de",
+   "source_record_sha256": "319aaf06af6b1e2a9cd94e399443264b4ba84a42b1cdf91a96a2cdd56c85bc36",
+   "family_sha256": "ea7cb6fde755b680147b7fcbd26af31edb48a77f09cb461da9137f26f91cfb80"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a8aa1685542992d82986f32",
+   "source_split": "dev",
+   "question_sha256": "439c2be8d2b407182ea1d4615ebb24c50ff150cd1a3de34a525d1de2ff58a2ed",
+   "source_record_sha256": "b93036e35d36563ab237e2606114422e50b706b98771f10b925f42ac30a62a79",
+   "family_sha256": "7ff25449cf13767408f8a04dbbc0f74a46f40a34a670de4ab67ab1e509817cd6"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a8781b65542993e715abf8f",
+   "source_split": "dev",
+   "question_sha256": "f375ead06918a3fb85da1666dcdcdf4982b89cfabf6d2e45087705089634354d",
+   "source_record_sha256": "aadc97f9932e1819eb416c770244e41412fd72af509ff26814595aca2e01f8ba",
+   "family_sha256": "900468a8c4ffdd42ed8576ee08d0f2b4b85048833d5f73e9b564319ea16a3f4b"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae0a59a55429945ae9593e2",
+   "source_split": "dev",
+   "question_sha256": "27c418217dd3920728f2cdf3a2c1073055abba98f5eff4828b679c6ff420c061",
+   "source_record_sha256": "69e5ca4a4738dc45560f9c262451f94f025d7da3eb011d07eed2d3cae5b36272",
+   "family_sha256": "4356b694fe372d14497c3101cb0c7db2c688646be9b4c3568f1c3a07606e4754"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a8ed87955429917b4a5bdd2",
+   "source_split": "dev",
+   "question_sha256": "08b68715de84df8a2e44dac92e0c598a5a3222b2939dce72c39c472683ebcb50",
+   "source_record_sha256": "90423cb237c27d47dc2e3767b949c12ae6013d139822c430594d9fdacaf33881",
+   "family_sha256": "8049e3fd13ec530db1e708d0873a4900f0baec313ebe2377b6af802c14f18a2d"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae256435542992decbdccc3",
+   "source_split": "dev",
+   "question_sha256": "011b949070e83003fca81532e9609b89d0c6d7d78a8d90900bafe895f5cb49be",
+   "source_record_sha256": "8203736d580082884d9e87cc5397c23e798688075e52c18c705e6fdebdbde1cf",
+   "family_sha256": "3e180d5958067bc0b79d6449f87f71acc3484db75e47554f03a07501209f15d7"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a817f6655429938b6142349",
+   "source_split": "dev",
+   "question_sha256": "43d338c349676112fd35418d8fe6688e354bcd02de0bcf5bbe1c1c332887d4da",
+   "source_record_sha256": "f21c166431c988ded8e58cb92204575910c6a117079847bbb4d4e28a02bf132b",
+   "family_sha256": "a9d07a880240af65c5b83084a9c3550eba1fde452f7c613dbd7bbe2f310e4d4b"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a7ce100554299683c1c63b5",
+   "source_split": "dev",
+   "question_sha256": "6bc328a0ebedb3bfb4cbe3359dcd81927c55de2ea2ba2887ddf4a38497b598b7",
+   "source_record_sha256": "69d6342f5b4ec00c405bb223a93ca52b5a3321f483cf0dc3f978b276161e9544",
+   "family_sha256": "264a9a676ee3885b686c8eb0e730056f3c3c63211bb6c49bebec442f8465984c"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5abd420f55429933744ab75c",
+   "source_split": "dev",
+   "question_sha256": "bfa333d9ec75531cc5731c4048751cbecef9765146461ba8914e52aaba361d9d",
+   "source_record_sha256": "fd7cce8eb0624a1d9a2eeedb72dbb733fe4645f851ab992bfccb9d394502fba3",
+   "family_sha256": "d3a6855e8edbe432a600caa3630cd737a0d534b5579ac7ba2478c956ace6ca99"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a90cb205542995651fb51fe",
+   "source_split": "dev",
+   "question_sha256": "d8dde1e0d46e6711ba7be0afc3e27a010a0afa1a1c6b295ebe1327e2d23c00b7",
+   "source_record_sha256": "3bac84a8a446c83a14530285ddf58effa2ba17175d8f22d89c936459952aba74",
+   "family_sha256": "3cf787f5893610d3928444f87fcce27894e63cdc84cc261c651bcf1b463d285b"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a70f39c5542994082a3e429",
+   "source_split": "dev",
+   "question_sha256": "2a94fb19612a0b978ae29a7c97076d284404c08a96c3dab1f2220973a99c8f16",
+   "source_record_sha256": "2aefeab60c5cc78bac8150163d478a6e75b5dd88dcb00a835a32e0fc82381c38",
+   "family_sha256": "90b352710af47b44a53ca15c22f32ceac1a9e21ffe8a7239326470e242885440"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a87868c5542996e4f308828",
+   "source_split": "dev",
+   "question_sha256": "1d4b9b82e299e9ed95cbb2aaaa2956264c53bac7f366a584447fe512c466d96c",
+   "source_record_sha256": "f6102df22d3de0a8b3c2ae78f19ff725f0d2270c6b13b52d29222032606b1917",
+   "family_sha256": "99a5fec0ca36b7a5a89eb00f2f7da085b31645b9afde65f671ccb58b32937697"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5adea62e55429975fa854f3b",
+   "source_split": "dev",
+   "question_sha256": "8352b978cbf353e9d33df09293e1103350b163e8a920777cccb22696634c34ec",
+   "source_record_sha256": "9eee19ac54ac2178c350b71c98480a71431076a290c0f8b70f8e4053d99874c1",
+   "family_sha256": "7687b32bec4353569ec1e833aa00ea7e53c7b33b5a19f9ab887594c9ceaf47e0"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae39fb85542990afbd1e197",
+   "source_split": "dev",
+   "question_sha256": "24b0c5053659b8a04982f27185b203beccb1117be1e21eafde251607c93581c8",
+   "source_record_sha256": "55fad4808a363dd250806d5319007351984fc250956fd6cb084fe3ad7eb45a70",
+   "family_sha256": "70dd4dabec88af3abf49103149c1a92fa80f76ff83bd9c3e277ce7c9946b2988"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae0e0125542993d6555ec79",
+   "source_split": "dev",
+   "question_sha256": "09b9b9dabe23ce98f278da378107ffa6407e5594ea56e5803f3facd5baf7ddc9",
+   "source_record_sha256": "f7956ab1b6642763356ac343aa1a7bf9775303dd713782d8f4d4424f52c19b42",
+   "family_sha256": "567f795cde3e3f0dd82018505e38afb1acc889df0b277caac8cb0ff711e7b52e"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ac44b47554299194317396c",
+   "source_split": "dev",
+   "question_sha256": "c8da2855d5189f8a4df6662ba462994f5ab0f9bb851614b24d18d257de29bc57",
+   "source_record_sha256": "42fa2c1c1249a44cf1041ece4cbb50e314c82880cf908f332a2d199c5fbc78fa",
+   "family_sha256": "db44cc65709b26dfcde8000e2da0eb6c1b42d5f16fc1433804187f5cc3e3d0b5"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a9068a95542990a98493621",
+   "source_split": "dev",
+   "question_sha256": "e00a77fd329b6453c26bfb104eb220745fe5c8b3c546e186a02b1e7bdcdfaff4",
+   "source_record_sha256": "9ef3de9cefd054709f832a2cd89f78e4c0c658ff7bc6c9f7e8fbce9324940c99",
+   "family_sha256": "fd68ee02dab84732241381d20147e89111a7323d1399751311d4865700d9986f"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a72aec45542994cef4bc3d7",
+   "source_split": "dev",
+   "question_sha256": "0c54076d032fef043e6747ca2da6776a204c2224fb02bd330155c483f55a1ffa",
+   "source_record_sha256": "0aced9089be151bf486f413b2362672794cd86a06a6c35089105c76fe22c34c9",
+   "family_sha256": "fde3d9fcb5fec07118d4b4ce879ad9fe32c088027fc64ba24b679478bbb56bd9"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a7b9fac554299294a54aa2f",
+   "source_split": "dev",
+   "question_sha256": "16c87b7317cef6c1aa58db81cce36f3756338f19c61aa4f59b9a4a6ecb37e847",
+   "source_record_sha256": "13d728e44d8143d74a8cbcc7a30ca1e4845f70cf925582dc56160753a063b290",
+   "family_sha256": "6af6b70a171f67e81b0eb12893b5b8ce3bdafa9f9891f1db61a25ca5c8fe039f"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ab499a55542996a3a969f9f",
+   "source_split": "dev",
+   "question_sha256": "3adef9be10ed397a37dd043eb32e2e7ef209084f6510b28c97a3c0b5f0a9dfa8",
+   "source_record_sha256": "5ca8f684a1c3e8cdec2c9c1f40de6adc7c6f45f30cbb44db41ef26da874e3ec4",
+   "family_sha256": "34b0b58f8c49e024d663a43d7910404f992f6131a591281312671e3cb715e906"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae48a2b55429913cc204494",
+   "source_split": "dev",
+   "question_sha256": "e1450091217c16a66b6b341523b15fa741de85850ef9600683d11462d7958944",
+   "source_record_sha256": "fb5e3ad24429fe6a65f655ff9b7bf9a35ecaa5c864a79420180629041163553c",
+   "family_sha256": "36a715134e94c49b73f5246404231734c47a52f03d4953bd67d9e194f0ce4917"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5add00775542992c1e3a2503",
+   "source_split": "dev",
+   "question_sha256": "5a44d57bdde69fddafba0e0a8604759d71b06ff99e0e44187c8f93b6e4a99857",
+   "source_record_sha256": "a9e1379da9d5b7019b711bbdbfb902eaff89f2512d0b2b0cc875d7463f0ae7be",
+   "family_sha256": "27209c42d6aa41e089ddb78b5d6745f518b4e85eeba7df85eb2d0eef500c7f62"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ab4e3065542990594ba9cb4",
+   "source_split": "dev",
+   "question_sha256": "7457f8ec76dd6ef361f2b3a288760fb00cc703109384274ca59d2e4a51b4b312",
+   "source_record_sha256": "c835a1d6fbd71eeb3b93d227fa5bdc29f4c0d63a6733b21a4eb7223ab14183b0",
+   "family_sha256": "d82a6e52ef10326246274f60e715578c784a16ee0e0339a1290c3fe4515f3151"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ab9b4a555429970cfb8eb75",
+   "source_split": "dev",
+   "question_sha256": "b111a93c97b1464967c1d9901d4f229418c27a2c77a8b166115dc4bec32fb674",
+   "source_record_sha256": "f10e4d3ca9fbf980c5623012a653b80d86028d459c4bbcd89b56653a5e7ec3fd",
+   "family_sha256": "3f0689dfae4c560b928ae2d4c9d2a202dbe25d7658b756da686c6413172fb028"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae3249555429928c423962f",
+   "source_split": "dev",
+   "question_sha256": "4f10a08cdf36cd7d5274029fbd86cf6c92c9456598cb0b2a7b6d45be2714aa46",
+   "source_record_sha256": "ec696b71071143475efad3e3a2c9c1fd184bce57f6bedf563ce6e2320fd900a9",
+   "family_sha256": "d11914a929da23754e19cb0f24be236cce98e60a507b375863fa7f64f82e70de"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a7a99db55429941d65f26ea",
+   "source_split": "dev",
+   "question_sha256": "9d86f75fa35eca1f0e0d5704701ca73106f05f01906fd50103a9312e10aa5d67",
+   "source_record_sha256": "a46f74b63c51cc35e5ca94440376d9e491ad771a9437740ad69ba39f76d08d9c",
+   "family_sha256": "85aecd633899735512ef6f060e925993d35e8f2dbb34a090e96ddda062e7ed7b"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a8b63fa55429950cd6afcd7",
+   "source_split": "dev",
+   "question_sha256": "ee77d7c319c73fd623ca5a683dda181d7be1eff35141c6900c50499bb95f2a02",
+   "source_record_sha256": "649d51127be51d83fd21e1318f7a2e6f4d9ec17055384da1a1cc21d962405aef",
+   "family_sha256": "c4de2294c09e3de2f1d6899bdf167850089d4489ccffaffbbc2aac2f19b0d769"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5adbe447554299438c868ccd",
+   "source_split": "dev",
+   "question_sha256": "1172f827d383a4163eb5e505da6644ce9fe91ed35e206c066fb67be61c542712",
+   "source_record_sha256": "4975b57f6c930689b6e3b6c540279175c321ac09e47b726ee12e1c162e435ac0",
+   "family_sha256": "487afa194c10afa240ded5a70d5c69e07fc8277fa02782cf0bfe306a19c7e680"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a8e03375542995a26add458",
+   "source_split": "dev",
+   "question_sha256": "bf4cf28c1bd8ce75e96eedaf7c32ae9afe651ba59423f595652f5c59c8887712",
+   "source_record_sha256": "44b5be7a8f80047fdde6f32f0316d3ca4a9cedb9534fc50943c29f805b5a00ae",
+   "family_sha256": "8cab13b03ae33b0275af06210a721922c26505acddb78289e0eeba15f41c4e19"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a8c66db554299585d9e3683",
+   "source_split": "dev",
+   "question_sha256": "27c847eb0b4b8512e65e104d86ec4750a9a28f876c34efa0f846336fc7562688",
+   "source_record_sha256": "355145eda1d21f50728963d8d0317a6fa18d49c44efd7de07c77430db77b0e01",
+   "family_sha256": "c5d7a97801c885cd6ef98ef9a45a9fd389f0cb68a856b946239d380d2647ae33"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a7d147955429909bec76942",
+   "source_split": "dev",
+   "question_sha256": "2f9e00df19d39ae4985a9d184715c32923f1eaeb93b0514dd1e6c071ba24303b",
+   "source_record_sha256": "0bea1af3eb95eadf8627f12b4b950799ad2221e2c1f13d074ff6917c261baec1",
+   "family_sha256": "e36c8c5cfc84b502f7dd84b267abea40f9da3659bac19e035cefc959b485bb2c"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ab96d405542996be20204de",
+   "source_split": "dev",
+   "question_sha256": "8c763ea09dd42f77c36bd6e83f970c50a5eec33ef8be5eb4e97014324ac6afdd",
+   "source_record_sha256": "fd1c9ac1c5548dba93743b256956e9f0da10106d007947440777b59b1c2f366d",
+   "family_sha256": "6bbe807adb7716826f5b2d82314724f1f679237efeda07b29e2f86620c97c066"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae00b9f554299025d62a3c3",
+   "source_split": "dev",
+   "question_sha256": "92cebe85a26a9c1e3aeb7f39dbabfd54699cb29af89e9bb36f9c7eb84ec1ce83",
+   "source_record_sha256": "f09960ee90a40516e3d6e4516b8fde7c122b2e6b0ad36ae15a822e79883076b5",
+   "family_sha256": "190bbfdc241f2e3a922ada29747fda5776c6ca9855817423aa80507afae7cc17"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a8e32d35542995a26add480",
+   "source_split": "dev",
+   "question_sha256": "e31fc447642dae014dcee3f13558ded68712efeb27a4a6a98270d2ac042750cd",
+   "source_record_sha256": "2d56edacc091bc1cc1fe95f0349a176b3e4071e6293db101c103a82e01b7f690",
+   "family_sha256": "f9c927315f0c934656a818bc141ed1bef0cc0d0dd84657a05dc5a7787b4689b2"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5adf75e35542993344016c98",
+   "source_split": "dev",
+   "question_sha256": "1a6762c465852271aca92baecfefeb545b0187ccc50997df887f22c4d08da4e4",
+   "source_record_sha256": "a44f0bff1479e90f43749b9acc5df1f97893b4b1fc60f1f6dcf493cc8d6129a2",
+   "family_sha256": "cfc966dddec00e8eebb64ac33cd4830789d34c2cd1bea761fc2d32ddfd9bb42e"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ab6aa4c55429953192ad359",
+   "source_split": "dev",
+   "question_sha256": "d65001e49e9a2baaccca96293f14b2b630dbd7b7fc6ecaee69d8751b49e092a4",
+   "source_record_sha256": "eef29b66d2e320d24aac4b038b058d98178f366f1fd47e58ce3256eb6cd12185",
+   "family_sha256": "02b84543ed170caba387b7a8ca1b0cf57bf46674b997a5e1595eb05c5ffa6e8c"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a7fc6645542992e7d278d6e",
+   "source_split": "dev",
+   "question_sha256": "9c9a9f4b98fae979c922ad2298b57e4ce367a3d6d23f74cf965784ec64308333",
+   "source_record_sha256": "9e064daaa719081819b749f714fd8e9807f41ba7d62264b9a1c6dcd2ae772cdf",
+   "family_sha256": "40aab74b6ccd5e93c3d70809217ab3fe5c599de9966b5decd973a8f1f4bd45d7"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5adddce05542992200553b70",
+   "source_split": "dev",
+   "question_sha256": "eed07c0d371f2043698b913cfc1b4209cc1f7594c395137900bea78ed8a8f995",
+   "source_record_sha256": "b7d73ea615787b9ab5a9840b5c3ebca4271eb0f0e4ab48f8843a70c276eaf92f",
+   "family_sha256": "abc9b113e01bece7744e2900d0b3cf389b3b830272c38665aedeeaca01866342"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a77c0c05542995d831812a1",
+   "source_split": "dev",
+   "question_sha256": "39374138793ae065c807e199fac4d2bd65af28b21a1d56872b48485d7a0e5057",
+   "source_record_sha256": "59c6c4d29d1b8566affd4ca1ee3c12ab9ce5a0cad3829646f7721884c46a478c",
+   "family_sha256": "f83616649a2c30f12dfd1552c333973b3dcc50105fd0590bea483db6950fb276"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a8b027e55429950cd6afc45",
+   "source_split": "dev",
+   "question_sha256": "734155e98e81ee9caaee49a1977ae33d642bc3a81022fbfc67b29af01010896c",
+   "source_record_sha256": "b8cb48401af8f1421c3149829b13d197a4702d7ad92bc7a6ed7a924e2e93cea2",
+   "family_sha256": "6918e1191f62b4ebce5cfc35d3342824a3078317c73cb5ddf14149f34354e9a3"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5abb61c0554299642a094a86",
+   "source_split": "dev",
+   "question_sha256": "f3e5a64d1d21128b0fbccfd4e6f63a6c7b1d2a7b7f796c7ee64f6995460219b0",
+   "source_record_sha256": "5264e4d1f44f285db3bcedf3ff8b2a4662dc903bb61e261469415fb64dc513c6",
+   "family_sha256": "1f7e583e23bbcaf8d4579fa3b7735515fbdfafe2babe798a9044fc27e5630000"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a88a4245542997e5c09a668",
+   "source_split": "dev",
+   "question_sha256": "bb2bbbd17a8654455d93ec0bbb02bf6d38d9ccd4815530e732b6dd776da48345",
+   "source_record_sha256": "2ae807c382bb73ee6709881b0660b102f91ff466d6cab1f7c7a49125ce41679f",
+   "family_sha256": "88700efda528df18ee96edd40862accb929ea33e2b8912739e43bd9124010f38"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a74106b55429979e288289e",
+   "source_split": "dev",
+   "question_sha256": "99bdeaf1bacc78be446da27377eeaf3580e6d70c83f6c1b629920283dcb5bc61",
+   "source_record_sha256": "d1697bf0df9bea0b1e846af494e74a622df3a9404debdcab9f68c8fe4e0e4b97",
+   "family_sha256": "a8d79fdf2d8669c274d51b1e9caeeeeb7ab25011aeb9742d50371ec444b11456"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5abb7d8b5542996cc5e4a006",
+   "source_split": "dev",
+   "question_sha256": "4d8111bb20a8de94444ad1f204e9552c22fd8bcbd490777bd394cd7b70ade704",
+   "source_record_sha256": "8c01c76470d2ccd47dda78df47a1611ea3a9b573765a8952c23294056b633177",
+   "family_sha256": "1dc62cf93fc13fde69b56ed0df886fdcef11c2c34f12def0f56775c626f8c0a8"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a89f5815542993b751ca9c5",
+   "source_split": "dev",
+   "question_sha256": "df14854666f7c705dd08c28d68d0cca5cf0fcf1c1160c4e11bbb530f54943833",
+   "source_record_sha256": "7a849075044c2df3d16c5d6c17e2543d301370d88b958ba725f0bcf81f22e415",
+   "family_sha256": "ea43c6d4a5676c17b6d3e774d5da7c2eacc3431639737a3017072b7edb5dc90c"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae712fa554299572ea546b9",
+   "source_split": "dev",
+   "question_sha256": "1179597d0a5b807158f75792aa5b27da59209fb81946381e74bd560dad752bce",
+   "source_record_sha256": "bcec6a8108e4f4eb650b9a6713c5bdfa631d4b75d644ca6f871420744bf15578",
+   "family_sha256": "379bda945f9918fa1a071a3e7629a8e280df9ef633bacb63586e7d91fefe00bd"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5abefbc15542990832d3a117",
+   "source_split": "dev",
+   "question_sha256": "ad52766d17396cbccfebca10216d2d2a59488609f3892068924014711c8b0a7e",
+   "source_record_sha256": "33f52352030f1e955ff7c7f4050eaa626e79451e3d47a838eccf35d6f1bb0d98",
+   "family_sha256": "6ca2673a74fa23cd06f1410cc380d93776ab91a5cbfae5bcc021a6ff82fc2af2"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a887771554299206df2b294",
+   "source_split": "dev",
+   "question_sha256": "c55beeffa41bd39d4f4a072c678876de4dc97f3a694b5e8c65bc5a1de946ba04",
+   "source_record_sha256": "7b1764e913c580fab7671e6df743e9a28875cc20afdd34cfa2451b313c5c2671",
+   "family_sha256": "ff2a3bddb2c81f00ef0c7ea45d6b378960b7e57966ac43af235008252e0e9673"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5adf227a5542992d7e9f92a6",
+   "source_split": "dev",
+   "question_sha256": "3bc8b29e8692caabe32db1a484149df9e01b6e457e14343a78c14a0b4a7bfcfe",
+   "source_record_sha256": "df04515b368968e9d75ea94936ca34cfc62893e20b73f3183f589afc7351b446",
+   "family_sha256": "3f804a830643c5b94f7d604f64b8ca3f7b9b8ed7b1c9bbf4e328a24b83186a8a"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a874f20554299211dda2bd6",
+   "source_split": "dev",
+   "question_sha256": "c16e84fc583019070ea555dc414b5c357aa96f13e6d4862d613631b7c350d64c",
+   "source_record_sha256": "ab0e4563456ddcc9d801fe6b09e91be2c7fcde5ed39e7833fa87f499d5e5a4cd",
+   "family_sha256": "680d025bb9a3d3a9c81812ce88904657ea55e3578e0991ae6fcba34c7d4298dc"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5abea98d5542990832d3a07d",
+   "source_split": "dev",
+   "question_sha256": "aa8368fe7ed8dcaac084e7f099b915ded860e69065af844926c354b4d4a38e66",
+   "source_record_sha256": "0b249002cf019d222183605afac52a258be67d3f76e5b53f676b2361e5a5c323",
+   "family_sha256": "0db3b7f8a1b4e7352eed8d8fadfa907dd582cb9a6ab5d196b2167973e413ff53"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae7d0675542994a481bbdf2",
+   "source_split": "dev",
+   "question_sha256": "2c61c4745ad2a08a97ba6435d39a061f670838eba56c3f7966bd7144fe76577a",
+   "source_record_sha256": "fc057ff12625b6378503b6315a1b4c4859fbaa634fb87acadeedc6ff254bbf10",
+   "family_sha256": "cc462d2be08c9baa14c417e1f17dba702761e404a92f9d982677981e22d3d9d9"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ac2f34455429921a00ab0b6",
+   "source_split": "dev",
+   "question_sha256": "9a0c705563f9dc64487bda518e895d06099164072139f246973563258fecd488",
+   "source_record_sha256": "965f2d83a104f1c3a7eea19a31e9baf403c5e0dbc7835c554a30351130a5f3c1",
+   "family_sha256": "dcde6d4b59e83aeebf2d258c34b771c768f9dffa91dab4e9c7a594efb270da53"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a8f51185542992414482a3d",
+   "source_split": "dev",
+   "question_sha256": "336a70dd2f9d061c552ec9b46f94676d6fbe86c03230334837a022f02d8bb529",
+   "source_record_sha256": "ab6a0128633fda725fa5e97fc1aeb3c4a5a92404f8bf5d19f2b8e13c1796717e",
+   "family_sha256": "6c3ae36b924e331ad6cd7ec07fb7dc0410a20ad2f9324ce54fd4608cdb2127e9"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ae72c1e554299572ea54754",
+   "source_split": "dev",
+   "question_sha256": "4607633936f31af30ed1bdedd0c6f676c5b8dc74ef725da284c657b0a064d562",
+   "source_record_sha256": "520396e3a2878b9bc57accff85674bc16b272a04b919c8d5c913e8cfcf255036",
+   "family_sha256": "e2677223fcad2e4d94924a355f02acecd1e0831e84baa9fb1a485cc64027842e"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5ab446d455429942dd415f07",
+   "source_split": "dev",
+   "question_sha256": "3916cc039efc78ed9f1034751fb75d73ae73c1d738781a8bb2d7498d1c303d2d",
+   "source_record_sha256": "4c50c22f5e09e786c7ff66e8a5cad5b7413d457c32fad0e0ac0f17b3f2ba5082",
+   "family_sha256": "5c0964a68efb3c21c77393fd56ec2dde6ac3956fba6123c7b584d2f1082d1189"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a804f01554299485f5985bf",
+   "source_split": "dev",
+   "question_sha256": "cddd01be1e20c0c930aee2117ffa1b26a91e0853e14b9fdc169a8040b7a3ad4e",
+   "source_record_sha256": "1dcf0b52d8e4c804b3c88677fe174a0f186d533ae206b7bee18e31fccda60ea3",
+   "family_sha256": "00c07cf07cf9f49739771b1532c165350dbd159bf043955c8882e98a055bcc39"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a8a547d55429970aeb70293",
+   "source_split": "dev",
+   "question_sha256": "cbabf9ffdd50d8d2e7b6ee4eecdf364292b03610d646ff3b5efc24855186a3be",
+   "source_record_sha256": "dd47566787dc34ff40817991a4e27662c8d4146b254b0bc7f81d2bde28578beb",
+   "family_sha256": "8d8b5018c20e9150a3ebedf559a2820d9b7d403c0193a28a86ab8392c5856f0a"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a7b8749554299294a54a9db",
+   "source_split": "dev",
+   "question_sha256": "9a4e4536e8155868466608cabc1e51c563be0435bd1b7e26a3185509d6148372",
+   "source_record_sha256": "19e05701dffded044c3bd33cc60cf9de11e67c5551cc247f46f46302c50b8f3c",
+   "family_sha256": "a30e13028ebb3d5c7f375873d0f5359dfd8a8e42c171f1d5a22d30a10719c68a"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5a7a37b85542996c55b2dd3f",
+   "source_split": "dev",
+   "question_sha256": "5fe0acfa5ffdbc5058b99fcbe60d4dcc2b7c9c47c58ddf8992cd53fb07b0f884",
+   "source_record_sha256": "b1904008eeddec8389fc4d4fa2507e105a89e4d6e80673f2054fd5374da58243",
+   "family_sha256": "0ef1914e6e9923dc86ed5f9de113f17dc3346a5e331e8558a61046d37fa87077"
+  },
+  {
+   "dataset": "hotpotqa",
+   "id": "5adf8dea5542995534e8c7e4",
+   "source_split": "dev",
+   "question_sha256": "77b39646b44b24caf560ed193737bed532360b6e0eabe809f8c8cf04223fc812",
+   "source_record_sha256": "5fd7f0c19f39411b9a450b33c5dfad1ddce6a4d852acadf975531208c86d42ec",
+   "family_sha256": "0d18ff33cc4f27375616c6aa9c16728678a4a5231d2e6489f0c85fcb12d54ece"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__80860_510545",
+   "source_split": "dev",
+   "question_sha256": "38bd32c33378233ab16a5487a4263372a2a6d757ab7b772c69266c6ab39aa297",
+   "source_record_sha256": "db14840d389718005fc9f0f305d52b2600ca95bb77d532033fd0db12b21998d5",
+   "family_sha256": "97aabeb62e837d4d7d3252668513d51f583edee67c5f0394f3a111c08b0c6018"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__28287_89399",
+   "source_split": "dev",
+   "question_sha256": "987f9bc5d847e5e36e029483ad4b408958b1765c4f9889baec7ab088159fba34",
+   "source_record_sha256": "8a3a3ac57c7a71400f3014e48cf94eb2c0a32e5bca042719d0175d2efbee91c1",
+   "family_sha256": "ebb7f08a04e63a47d35c5df95d106575df37652d047a422259a1c3893315230f"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__132969_417697",
+   "source_split": "dev",
+   "question_sha256": "19daeaeb6e1acdc8959128978b5085b42535516dbbf9eba3a74d2ea7b6b35b3b",
+   "source_record_sha256": "833457ea19a424c757510d2f5ac12d8ae179c3c83a27403e62499914f4e4454f",
+   "family_sha256": "143fd1b50bde9e134edd78fc2ddaa20e68d85c42e46d6ee3b618e7582c3241e1"
+  },
+  {
+   "dataset": "musique",
+   "id": "4hop1__525129_315334_131926_89261",
+   "source_split": "dev",
+   "question_sha256": "45ad2966ce16aa5a9b3a86fc8bc9c2b925383cd0a70c94e84d6f2f0504952288",
+   "source_record_sha256": "66bee312ed8554cd0fc3ffb7491a2522b3f063869b9a330cce02af055ed8e1c2",
+   "family_sha256": "76b0acfb627bcaa4ba33e9481731d01f50c8b20b05740ef36092ff8b6f541025"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__556426_9237",
+   "source_split": "dev",
+   "question_sha256": "cc87c689f0e316dd2e5a449ce7e739e7557be12108dd99ff377e59f172b6eaaf",
+   "source_record_sha256": "4e10ecb894d5dad165bcdd43bb5be54fb127f7362fe1994ede7995f0bbb6688d",
+   "family_sha256": "426e692222ce44460de2b1d06daebe82ba91a11b375da072e9eba09bd9083c71"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__766973_770570",
+   "source_split": "dev",
+   "question_sha256": "9faa38427501bde614d9e8a861665e4a0dceb829cc6188c5bf600637842a46ac",
+   "source_record_sha256": "f4720579b9bd7d0b62d18e66070c298e98042aa727bc3703d5a9cb7bf984cc41",
+   "family_sha256": "6ad3a7bd289499041c9372168dc340bac6308dbcf2c17da21e1a124c0a4e1ffa"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__763380_74735",
+   "source_split": "dev",
+   "question_sha256": "844ded08276b154f07bf95de3bf046072d61e5871373ed4f4bb86b2e913a3d27",
+   "source_record_sha256": "737278ffcb5ae752f10ed4d11ef01391fd1450c1c69d69ae93cf761aeffac59d",
+   "family_sha256": "a8c7822bad098b8f4890f3ed7b66b7f347e24c3c7752832b19b70027e75dc1f6"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__142699_67465",
+   "source_split": "dev",
+   "question_sha256": "55115dd2fcb905535eaf60ed1ed81c9cb475c298e675f4f5e84e3c2ff15844c0",
+   "source_record_sha256": "1219843b1c20916802d1d2c75db3cb0d514b7b1632d6d07f62d8c76b4521547a",
+   "family_sha256": "a492a3e77dbd9934280e72220b1cc8b93e4b798540240e62d182671c8b1a47fe"
+  },
+  {
+   "dataset": "musique",
+   "id": "3hop1__131820_59747_43101",
+   "source_split": "dev",
+   "question_sha256": "07682e87c1de2a443a04d89c711bfefd691da0046b3ac817a5e055c64e8e5854",
+   "source_record_sha256": "7a9d4cf263544b3d8ffbc9024abfb5fab740e81fe38debd37dc37f5c4bc33aa6",
+   "family_sha256": "17b0d480b9b498bd1e9fd66471d24c919e474fb96000f6dcd195e0209d81e7c7"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__748615_123956",
+   "source_split": "dev",
+   "question_sha256": "d57726b593a90686b50301b77a24e49b32305e0993e5a7b8a3094c1f68c4557e",
+   "source_record_sha256": "afced5b938a9d80a5eb54f07daf1b358edcd9338e02ca8e0b8f386e13218ef02",
+   "family_sha256": "c722d0a5a4080f52ba31908199ab1eee0dd46e245b527d10a8ed80686bd9e6f9"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__29191_80144",
+   "source_split": "dev",
+   "question_sha256": "8585403661b52c20e0d534cc5348394b2a2c0e502f2f414fa8d3fd811c7d76a4",
+   "source_record_sha256": "f917bd8cd2e10db556f0fac635f3992ea84663df0e8c494d1a84641f6f585c31",
+   "family_sha256": "48105978090b9ab54e30b72831ba0a6a1275b4814bec56a9082eda6d12f5c73a"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__142842_68489",
+   "source_split": "dev",
+   "question_sha256": "3481f2f35d741df169e3f08141c17a8d22548901da921e140c1de22c840c6b6d",
+   "source_record_sha256": "2486d45d25f8e9b9f572b52cc1185b420694c25e74d7cdd896bb7ffa3864c9ac",
+   "family_sha256": "b7faedcf475793678940854f401eb5bf1c01369b7db8ae6b79b92cbcee3c2204"
+  },
+  {
+   "dataset": "musique",
+   "id": "3hop2__90098_76623_10557",
+   "source_split": "dev",
+   "question_sha256": "e4578085a977fe1485e45d040d55d419225fa298732c80ee92186534248ec144",
+   "source_record_sha256": "b69ea28539d7da373416efbdd7591b02b21183510b2d2bca7d835d2e6086d9eb",
+   "family_sha256": "cbbeba770cd204d47df9517050efef75021fddab656c8afb359b202dd1d5982d"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__250030_7298",
+   "source_split": "dev",
+   "question_sha256": "ae6c3b79069b653ee62396a9a6e1898be72cf4c8d36d9ec7df37027a6ebe60e4",
+   "source_record_sha256": "36bdd03475d9d7187808614630da23ee9660d2399eb29052a0aae9a726a3e6d0",
+   "family_sha256": "dff99b1bc253eee245025efcdb7202d96d56cf4784d0632d6622db25e1fb6eab"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__56851_343058",
+   "source_split": "dev",
+   "question_sha256": "c7fd8e2bda10ef0e1a43c6c69cafd94aa1eaf294d62562d36ce63f9bf5e46a1d",
+   "source_record_sha256": "27ed3a14ebc58e966de0dac483d27a0e157bde1228244e7489201d00296e4b4e",
+   "family_sha256": "cb5ec7ed5a6079a25ff770cc5f3473c82dac6897003c6ffb3ec823e03ae695cb"
+  },
+  {
+   "dataset": "musique",
+   "id": "3hop1__672543_503371_21711",
+   "source_split": "dev",
+   "question_sha256": "3b7a2a3f405e06c54e4d1f1272de3c1f1db8c0a0b56822d5f464b65972fac47e",
+   "source_record_sha256": "da920a04c1fc68baa58b8fd817d25c9726b74fb69c4865dbf34978894800f8a8",
+   "family_sha256": "47047fc46018dc75889788c88cd629435f1a439e1cf06825a3dc811b45a05726"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__80834_148696",
+   "source_split": "dev",
+   "question_sha256": "cc2aadcd7ac6ec3f692336ac9763038814a89abeef38faac432106bdfc19ac63",
+   "source_record_sha256": "d9de91447e023afe2b79f478a16cb9c8fd58a74d8b31906d01d689a837888fc4",
+   "family_sha256": "4808b60caf323eb34c5808daa7cbe67d0833a29da0a726af38b66f481b427413"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__655505_110949",
+   "source_split": "dev",
+   "question_sha256": "0ddd48a8482668e57f1aff41a5949baf42c2ea9d50f0da6529bbb87b79f30092",
+   "source_record_sha256": "b462b2415dd4567068e6ca951fe4f0bd697104bf02812e8881a441164832b974",
+   "family_sha256": "b8aa520b27ae2445f230cff2c2c9721356db88d338eb3e6acbec2726f2fd872b"
+  },
+  {
+   "dataset": "musique",
+   "id": "3hop1__389955_132457_51423",
+   "source_split": "dev",
+   "question_sha256": "3a40bded0689d183717e2ef02ad726f90091d2ec5fecbd930e6e5d80351db0bb",
+   "source_record_sha256": "a2ecf368be500c29a46b28a143acdeac91b86c71e5bbdfe0acab8d48031eca78",
+   "family_sha256": "2a3f84e98b1201aee27f90e7c1b67a47eeb6af23ae5bfcd80b7a9d44dbe8511b"
+  },
+  {
+   "dataset": "musique",
+   "id": "3hop1__609479_503371_21711",
+   "source_split": "dev",
+   "question_sha256": "1f054233dd2d7153c3ea3e0e9255ddcfc2f7cff76cd5c29c903309d06cddace5",
+   "source_record_sha256": "7ff35df5cf39f9213e1fc1c7cf54dc8b32009060f603f381737504ccd0bec4b5",
+   "family_sha256": "47047fc46018dc75889788c88cd629435f1a439e1cf06825a3dc811b45a05726"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__42578_55840",
+   "source_split": "dev",
+   "question_sha256": "73241342d1302585707392a43975141907c95cdd50d655a089e888499126d41d",
+   "source_record_sha256": "5cbf669bd7b5c7d9d1736333bc35226d11572dd7ddaf34d9057227fe33488e6f",
+   "family_sha256": "8520ba531f4f70f97e6b703baa6682bb15811830056486bd6c22276c3c014b92"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__864101_135373",
+   "source_split": "dev",
+   "question_sha256": "e91d60a8c77b23c7f30ee14ad9dc7efab4a101731fe15a1276ed98159b465fbb",
+   "source_record_sha256": "703362c977bb2a524e180c40b0ea6b9ec39219fa3b0e486d1b971370b7b02947",
+   "family_sha256": "fe188393763e72481545b4825c31722ba87aa721d458a80f48ee798a6924354a"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__559076_55984",
+   "source_split": "dev",
+   "question_sha256": "54f15e6f39e313d97570134c3732a8afc943b6378d0817e143579f8d9904c55a",
+   "source_record_sha256": "4741a5487096ca05b288a52ee96fc1550be680bb6b32b57ca4337a6dc9492a97",
+   "family_sha256": "a9df9126059924192585f9056cd7598ec0deb55397f07d6730228d38d5c3b405"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__135029_712629",
+   "source_split": "dev",
+   "question_sha256": "5814ea01ce1c4df4270fc66d2211ba535a889c09c12ef35cbebbb6c43c74715f",
+   "source_record_sha256": "49e892db04ceec5c8bd9e4d47cc64ea9f79e092d04fe5b45cc51a93a13f84add",
+   "family_sha256": "6b73dc418d79e83b2403f7a7103db21a91454d6bc109f620946872d9136b2ca2"
+  },
+  {
+   "dataset": "musique",
+   "id": "3hop1__786632_831637_91775",
+   "source_split": "dev",
+   "question_sha256": "94835f8fa19e7f8e944dc3a8f7102d18ac4d99264ab60dc4110b8472619c2ef6",
+   "source_record_sha256": "82749ee4e85e0ff0cd5e46fe40ea98550380ab7e8137c60ab02e8826c7e7af02",
+   "family_sha256": "8a6732ec3652367fd837e427467e2fdc6086e0c743f4433fdb3da33334d88c5a"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__499577_617190",
+   "source_split": "dev",
+   "question_sha256": "03610d45239a41f918ed4d44e5dda4878d30b09fd6086c07a99d24a1f05319e9",
+   "source_record_sha256": "2af4891a5c7368365d504fd5681c1d1ef70ef3422d3350715b40ea7be163686d",
+   "family_sha256": "171b0e9d81c42b730b8c7c7edca73c6f4be57cb863a0c0fcd15eb976bbe5289a"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__852657_155922",
+   "source_split": "dev",
+   "question_sha256": "d35e567402380363bb1426472f9a5f54fde37687f60899639cbee6719d2e759d",
+   "source_record_sha256": "8bdb8d86da7114b1686ba5b8a78143cf73ed7820b7541200801ed2616620d511",
+   "family_sha256": "34e0978fafc8102363cf188fb6cbe3867f783775af666b985f85e1053babb9f7"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__734582_74481",
+   "source_split": "dev",
+   "question_sha256": "1a449c7a18cb595e3c3e2084bede3bba57558b67dafdbe712a8db6b278d621bd",
+   "source_record_sha256": "9bfbd09e49b69c3a5263db936aacb407cb2aeb76929d183b9dd1a566c49ac63a",
+   "family_sha256": "b9e2ccace1a4e1bbba5eb591bd51701fc9672293f0f43dd449e6ed3ca772aa9d"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__520033_123956",
+   "source_split": "dev",
+   "question_sha256": "8176bfd2c1da1b858bf638293853bdd4b6d028d0efd3931602a8baf8e8793068",
+   "source_record_sha256": "ea976458a812995a292dc96d6906015c153baf7c591de8e948a36e104da2b5e0",
+   "family_sha256": "c722d0a5a4080f52ba31908199ab1eee0dd46e245b527d10a8ed80686bd9e6f9"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__567588_67465",
+   "source_split": "dev",
+   "question_sha256": "6a2e216363620892ec072f380d1ff4c33da091d354a690b9c4cf3d09139679cb",
+   "source_record_sha256": "0e48957fc7bc0fbfa4451d77232082976c29929b5ee14e4819f43814b63d5234",
+   "family_sha256": "a492a3e77dbd9934280e72220b1cc8b93e4b798540240e62d182671c8b1a47fe"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__258940_135844",
+   "source_split": "dev",
+   "question_sha256": "f8249ec0181a8384e669cea45b3e18dc1904bbacac2e309d1e422f72a30c553a",
+   "source_record_sha256": "8363a71ba99a8b2a67d28fdd19293fbafe67e9f8dbfc58ba370fefb84e89dcd0",
+   "family_sha256": "985f9451f5e1cfeddbd463d223f0886148a84587b10cdab7c5538b1edc7ff768"
+  },
+  {
+   "dataset": "musique",
+   "id": "3hop1__158848_66089_86107",
+   "source_split": "dev",
+   "question_sha256": "63f5171a169e26511022890d859273664fc597f2698f15b346a3ded9847871fd",
+   "source_record_sha256": "55d027da260e7f66f5b2bcae263369349b87c9d4af50c6d03aae6fb5071c8ab9",
+   "family_sha256": "ea74b3fbb0fc810cafda0e4bcf144d330e3ae99ee2dc8dc5ccb9a933a9d91c22"
+  },
+  {
+   "dataset": "musique",
+   "id": "4hop1__341156_49925_13759_736921",
+   "source_split": "dev",
+   "question_sha256": "b44eaa028a79b8305a5de61f1d948656b96b3e41139bdde66779d3d48a707586",
+   "source_record_sha256": "2d64705ab0c45d322bff9cf5cc10d9715477c6494df6badd6bff9a4fbd40bd32",
+   "family_sha256": "7c39a7089d2f9884b1ecb80b8143208f4849692a38fcfad6bbdb96e110aeeb91"
+  },
+  {
+   "dataset": "musique",
+   "id": "3hop2__569322_467331_162182",
+   "source_split": "dev",
+   "question_sha256": "01cf8747a542223345d549af1da2dc06893f0581c44c7f636d3ae57ab5f1e016",
+   "source_record_sha256": "ad6c4f2e86cf925d7f0d09a0a34d4944b569d66114a16b11e807bf94d52d5fc2",
+   "family_sha256": "7b5e3a3ffb2bf38211e8c23bd7ba355798a5bf181bdd03fd6e66d914a2bbf522"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__31085_23241",
+   "source_split": "dev",
+   "question_sha256": "b012c6c318dbaf016225ad5afc138c5da50425788dd5cdf14fef3efa6449c4c4",
+   "source_record_sha256": "1583714816a2521596124d12673fe27be3db54ff7a3c2d19180d184fd7a62c48",
+   "family_sha256": "283e6d5ba28f558bf0227c059efe9d82f76ab7c955ef0072246d8f82564486ab"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__21103_16254",
+   "source_split": "dev",
+   "question_sha256": "345812bcabb2a05df77d4879cfcc5f8d33b0e76cd34cddc8fb13cdf3b812ae04",
+   "source_record_sha256": "e5f395243e28c2336f21242565a6b3b463c93139b5f84be2c8c2fea57214c064",
+   "family_sha256": "f79717242325c7c0482eb67b8316890fcc32dc5f5633e5548e5ad6b222322d78"
+  },
+  {
+   "dataset": "musique",
+   "id": "3hop2__57233_105140_56883",
+   "source_split": "dev",
+   "question_sha256": "e6140b37c43f96c02fa36338f22a8004cceb36c62c95bb0ec2f8395caa8e328b",
+   "source_record_sha256": "22afa2472a8f05ac877e313a083b63bebbed867c13d51cb237f1db8c7674d9f9",
+   "family_sha256": "bd1c8ad401f48e175d291742ef5cbca6b7c378d3dafb374d74eae7359c0e7c52"
+  },
+  {
+   "dataset": "musique",
+   "id": "3hop2__104979_23308_28343",
+   "source_split": "dev",
+   "question_sha256": "45f474c441fa8eb82d3de71fa3cb3bfdfadee2322f670ae477315210509256a0",
+   "source_record_sha256": "bd33f27bb2814106b84c9c0a5996406a8f26e24dfe3f54707e35ff335a99079e",
+   "family_sha256": "4f1dfd44be9b4dd68908398a03ff9c4810bcb38ddb6b43464dca59a9d582f91e"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__83938_5666",
+   "source_split": "dev",
+   "question_sha256": "dca1d9f4e40ce0181cec8ed1b145ebea22f81e63f3cc6b3157e9573156aa6d7b",
+   "source_record_sha256": "6b49d5ddca1f549cd82fa8161eff06ff5e9589c7a0a4cb7fb377e0e6e2e53ace",
+   "family_sha256": "0f9716c4411e0d349e027a9e6b7f0a37183f0aaa49274d86b6c3e3609078dd59"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__75207_53316",
+   "source_split": "dev",
+   "question_sha256": "f6bc2f2d359084a5500d7cf035e6d4819acfd4708d2c3c7f227e852c1e403d8a",
+   "source_record_sha256": "c112de741dc8ae9f3ff8f5d5ae48e39ed5199dc97cfca4b16553aeacd9cd7453",
+   "family_sha256": "56a6795efc003152a3d86b9ca03e04b08aff99ccb4cf1862200051988b9e5e2d"
+  },
+  {
+   "dataset": "musique",
+   "id": "4hop1__636860_49925_13759_736921",
+   "source_split": "dev",
+   "question_sha256": "a41b6d73f888ebd87a891cf6a6747ab6f991a2ceb74bdd83336bd84a630c046e",
+   "source_record_sha256": "15cead512dee8bf94f3f04c212476f4825a131a639cffe62a8f33bad3f79dc6a",
+   "family_sha256": "7c39a7089d2f9884b1ecb80b8143208f4849692a38fcfad6bbdb96e110aeeb91"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__75207_46837",
+   "source_split": "dev",
+   "question_sha256": "972ba77e33b6d6017a436844e0e09c00c69c231cfb59e14ce1790a7e586d41cf",
+   "source_record_sha256": "ece33edc17d0a6100be5db91060e53589e5ede68528ab72d43d58457d24bd1ec",
+   "family_sha256": "56a6795efc003152a3d86b9ca03e04b08aff99ccb4cf1862200051988b9e5e2d"
+  },
+  {
+   "dataset": "musique",
+   "id": "3hop1__88707_91850_685675",
+   "source_split": "dev",
+   "question_sha256": "047f26d37f9f60c80a6f1344bafb8f5faa26ad2c91b2ed1e28c53b3e7c122c9e",
+   "source_record_sha256": "773a69e52cb5b47bbcedf3a2a5ef7963b4707b18c9a091d1c67afbe8e5caa7c9",
+   "family_sha256": "29c0afd8f5f207ba6b9a6950b0200ebac1979fdbabdc4ba1737ba70672381a44"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__200391_44187",
+   "source_split": "dev",
+   "question_sha256": "4c6b983226bf9f837126746c43f1ec4d7326d1a6b89f3b5e718eb9096531ddda",
+   "source_record_sha256": "d938caf18341472f6e19006d658dce0f5c1767ae8a56b9319af1d6e0e88b7cea",
+   "family_sha256": "6fe51d7bd8cb206505ac7d25bc85f966b5a756480876f88e668751a711e36d00"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__61714_52026",
+   "source_split": "dev",
+   "question_sha256": "03b3221362842c887d96157959efbb7296a8dc850423797e44bfd374697cefc0",
+   "source_record_sha256": "e0c7c8441388486bf0ae2c1eb7996991865f5c7f4a1fba6d8580f9a3da601b8f",
+   "family_sha256": "e3f7fc9a35f96112b5abcc67185671e90d33f7093ace804ffd9d65d5e22fb369"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__702496_430061",
+   "source_split": "dev",
+   "question_sha256": "ee675ec24954ba6b2510c5eddf13a36eed754b30c236f51ae7278f8965e274f7",
+   "source_record_sha256": "fcf0b5c77fd3d1e4dc59fd0032f98254387230ec84df36510d9a611a861882ae",
+   "family_sha256": "69e94fa7b76b31d0c4b856acac490453e03d95efc3f1c4086b174f3d93b82f7a"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__864201_80026",
+   "source_split": "dev",
+   "question_sha256": "99a52f86f08ea7747b66fa7728f92f4e9898a1689674832325a81e8dc4bed2fa",
+   "source_record_sha256": "f757f7f663fe66f8b33a98344a4b5071d9d765475755acf45ff32aa62e34ebba",
+   "family_sha256": "0dd9998083f743df6ffc0aedca7c0c4ef24af72fb79c5b4f045affc274afa5fd"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__803903_78606",
+   "source_split": "dev",
+   "question_sha256": "19e5bb86598114fb1e3a4e14d3e97d5b96c0b8b6bb5ffdb22da6c4da5f737945",
+   "source_record_sha256": "3c06ed67b6823ebe3b66c7f119f7cc2a76d576bd19d0ce3336a40dc6d8641447",
+   "family_sha256": "af6dcb6ceeeae84fd7d3485107bacd3d918d4678ca910e3456cd3ba12440bff7"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__446324_620302",
+   "source_split": "dev",
+   "question_sha256": "1a00b5f4fa7fa1f02104425fe02e96d5cffd61ce7756940dd2e9ea3ed05d7b51",
+   "source_record_sha256": "4b39c6c713f90dc26cd0be8dcbde4b70fa2c9cd9946ef932f7d75c5330224f91",
+   "family_sha256": "53dfbc54551849d23a957f3018f4528ee08273902e3aff57382047aaa1c0002c"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__166820_52835",
+   "source_split": "dev",
+   "question_sha256": "b3c36f45de72de6f2f356ce63fb12634f38aea8f620f91cbf9c0d63ee33cbcdb",
+   "source_record_sha256": "6d8f20ab8f309c4b18222f63da2349d4f6651db2f06c45eed44becdaa1319895",
+   "family_sha256": "9f9739ef09ddce07efc97c0f17375521514ec6c841cf73ae60b908e60d12fc71"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__685280_510757",
+   "source_split": "dev",
+   "question_sha256": "0257cdc803b2d602458aed35d4f9d8c802f00624462701f5677baa2b5e420a5f",
+   "source_record_sha256": "c37686817d210d3fc4cb5d68dd9820e71d905477fa60dddf43ea5ec7808ce2b7",
+   "family_sha256": "36b8fecd5a0bff08b34019e3b76ea5d097e5cfd328c8abee48902b5c50d678d3"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__135963_486257",
+   "source_split": "dev",
+   "question_sha256": "f2c9efc55b8f18bc6ef1c48fe5ac1bfc9fb956a04d4224e7b40936ce5ea6443c",
+   "source_record_sha256": "cbb0d0473cc49b284280c74f48642edd4470438489a03805266065b1e4f5cfd8",
+   "family_sha256": "7c85e70ccd8cd778b0905d6b157ca7c35afe0851a0ec3e3b6ce397736db4ae9c"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__85931_108632",
+   "source_split": "dev",
+   "question_sha256": "024bb8a5524f32455120f40eb9968a000cde6e36290c27538ea44029294d22d5",
+   "source_record_sha256": "6cd5bcbe4f789fc8204cc190f3e0089cf4eecaafe32df21ddbd2b3e2e64c4faf",
+   "family_sha256": "ece1a0a6a5937fc971e368980827568549f972beca48bc5b5b02afcce136ab80"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__194532_57594",
+   "source_split": "dev",
+   "question_sha256": "5e55a6e1a484888ca6def509d445334ae1be8861f02c3dfad1127bec3e67470e",
+   "source_record_sha256": "f644538347b7d5c3ac0d237179ad643cae4364c8611e3d06ea27671ec7826ba7",
+   "family_sha256": "b9ee2f0d7ed3349b549f42cf473cd10b13ca688192c92baa772ed71c3961393e"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__799936_20273",
+   "source_split": "dev",
+   "question_sha256": "f8d95d6be9522b05b278071d49ec07bd522461b4e92e4af8e2936b0c17a60a52",
+   "source_record_sha256": "a9e4ef57d0c0a6dcbbeaefd944bd21e94c376511692911b19bb5b10ce3da3563",
+   "family_sha256": "924897488e225c63c1e86ccd90d013f285ecc7b07cfd6d4ca1bc567741333617"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__51261_87295",
+   "source_split": "dev",
+   "question_sha256": "a473a27696f2795dcc7cd294bb5ead4a67ac37ad8adb9fd760df0687fa0b9416",
+   "source_record_sha256": "dcb6529a1865e706e59cee025da68e42c40683bed448ee88e397a20069b29d35",
+   "family_sha256": "272be673edc88aa93d823d58117fd54d3c7a3034dc8f30ff21c7429a06d3c270"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__109131_343058",
+   "source_split": "dev",
+   "question_sha256": "05e107870fb418bfc616c833c7dbd7ad4d41ee9e280d7f643fb5d4a01eeee391",
+   "source_record_sha256": "c505b7e242f71a0181b1cbefffdeddf6c599a929c34a032057477a5dae886f6a",
+   "family_sha256": "cb5ec7ed5a6079a25ff770cc5f3473c82dac6897003c6ffb3ec823e03ae695cb"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__79875_84469",
+   "source_split": "dev",
+   "question_sha256": "02a8d7ab6f2cf6bb32268ddbef139dedbf2923691caa358090ee5fe8fb20f2f9",
+   "source_record_sha256": "558ad4c55ea1b6a646ecf1469d03508ddc4d6beb979db796335d85ed0ce3b62b",
+   "family_sha256": "a3fa11740b8c804e629415aeb01d60708e6082e95f0635e2e8aa4330703522c4"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__142881_127399",
+   "source_split": "dev",
+   "question_sha256": "87ed4bb9fd4635fc1d4ec815a6f7a8f35715b1e66989069e6b8ac9760af3ccf5",
+   "source_record_sha256": "e98b1678e237fa6aa4a36534b26e11f6468fda1af71f828a27bc1b39529c0c61",
+   "family_sha256": "1c81f77be215ec72457aa41d5c41cfca561326c35e2f5aa952b195e0fa9e52fb"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__151705_141308",
+   "source_split": "dev",
+   "question_sha256": "a9466d7da76e596b861c0c132f26118d587883298c6b389935e592f9d0c50aff",
+   "source_record_sha256": "6d9e60f9b412d3136d175a37e3a7b2e2fc05fac2e0523edca32c2837e2446619",
+   "family_sha256": "ae2a412aa2f3db01e0bfb7cc4495a4a1064c2a6fdfe76fcd6acbaaf1094c1a7b"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__107905_110222",
+   "source_split": "dev",
+   "question_sha256": "2c72666f5483a98ab47b329aa82b131b8df667a9462b443c4d27ac09b83eb1e3",
+   "source_record_sha256": "ba8c22ef51cce461a187d5d03bdc5dc774971ce823f7b757a59d3bb7cf377268",
+   "family_sha256": "3851c1d255adceafd0042bdf5b5c1897d0a0169837777dbe8858618e68de80d2"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__736167_74735",
+   "source_split": "dev",
+   "question_sha256": "8d66b2be931b1f2bed836701cd125c82857afdb2b3fa3fa7a4c0c2cee8be9a58",
+   "source_record_sha256": "928025ba517bf81f279d096aed64643d2e3ff516a1a467b4642a6f2b874c2437",
+   "family_sha256": "a8c7822bad098b8f4890f3ed7b66b7f347e24c3c7752832b19b70027e75dc1f6"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__500379_126537",
+   "source_split": "dev",
+   "question_sha256": "d68cbdb7df042cc8200f4eed02f29eabc19c93524e4cd9e3a629e84892b93779",
+   "source_record_sha256": "02f7de61aca74139521fe1fe99f692d1fd0dd540b3095ddd00b609a812bca5f7",
+   "family_sha256": "6e9b47f253059fb7a69fe81cd192a94104d68538a3a07338036adc4481c05dbb"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__107238_64918",
+   "source_split": "dev",
+   "question_sha256": "43af0d6ad65d00f27d5b4635a3dfbfa42bf20214df8014f78e75c981a5a97ae8",
+   "source_record_sha256": "46ab4b342e663e7741c8a325092478879dac4d84e3c0fb3eb71f8505924675e4",
+   "family_sha256": "baa1150c7203876c5abca7ac5f5936b984f3c9db4520a2278e23ff4d1e3ef76c"
+  },
+  {
+   "dataset": "musique",
+   "id": "3hop2__31398_2130_2232",
+   "source_split": "dev",
+   "question_sha256": "38b2f4be0606b3b532e43e2bcb0ac9ce4194e27d18cc4368fe96be69368efef2",
+   "source_record_sha256": "43db07936dc5654548ad326d97ca8f4f8642addf713bef4a9160be6a9bad9e1f",
+   "family_sha256": "507afc161276afdfd9b0d1573537ff0297abc1b94ec369d5993bd357ab837b13"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__161151_42429",
+   "source_split": "dev",
+   "question_sha256": "1d7aff86358b6bb8820321a472bda74b311c1418e80380dff2f29fb99aa67a6d",
+   "source_record_sha256": "f288f0b9d0cfdd8067348cce72f2bf98a05931096731520d3cfdff83280ce079",
+   "family_sha256": "7b8ea483a96ba2514a50ec34efdec7e1ce6da24064eb85bacddca72f90915c2b"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__85713_72187",
+   "source_split": "dev",
+   "question_sha256": "71e38e4dededf100aea20a26fc75d24a376d3ddf9d10dae9ccf60260156697c2",
+   "source_record_sha256": "dc90508f07482cafeb2190b66534233f7e64323c0213488f9c13bb4659248090",
+   "family_sha256": "a3fa11740b8c804e629415aeb01d60708e6082e95f0635e2e8aa4330703522c4"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__136179_13529",
+   "source_split": "dev",
+   "question_sha256": "d7f64177b2123d24ec8f8195f8a29b1035110242461c7786ca2b83a515c42f47",
+   "source_record_sha256": "69ae8035a75c5c5e323a7c9c8f7006f4b912b927f356c257f681ad187d90494d",
+   "family_sha256": "2c204d7add2e178c086e732f0970d280b5233b9c98a3a2e550ec4c0005697c72"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__126188_396277",
+   "source_split": "dev",
+   "question_sha256": "c9b3d293d42f5543fc79889b8f00532594ca10cdf4d47cb600ba1716016ce4f5",
+   "source_record_sha256": "cc6eb1afe46619cf7be1ee73a7d566c513d789c7b26814f2dfb679990cbd62c0",
+   "family_sha256": "002c3dfb0b5f06878d28ad869284d945ea5369aefc83b4457bae93e03cf3e4c5"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__539184_119915",
+   "source_split": "dev",
+   "question_sha256": "c5e5626caba639526bd3d08c602dd7fd53e923fd1168271fc4b0b9d9af7fb46b",
+   "source_record_sha256": "0cc8f1ae6fe70528b6ca395601beae6b397d0c6fd96ff071f94eeb7fa7e99681",
+   "family_sha256": "ca5c0a145b5ce6d595ba3d10fce90b19d5e8590a5eaa90708c060a10119fe3aa"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__754682_730690",
+   "source_split": "dev",
+   "question_sha256": "eacfb4633c96a2fa47d14f383614774678fa1451cd5803f9cf62523c83f00746",
+   "source_record_sha256": "391fffce71d327f1a25036e7c3dac5e421c4a468ebf3d56553711fbf898c29e2",
+   "family_sha256": "3e403ae3e99a997167df6fded95efd2ffb6d427bd0151b33b2b0ce9b5d327e7d"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__398344_439882",
+   "source_split": "dev",
+   "question_sha256": "4d1ec224743216c6e217658785183d005acb76cc4b90db99aa4001c0b3912284",
+   "source_record_sha256": "f8a6214e534dfa7156777fe65b15ec402f39529f9acaf29603e7955c2aabbfbb",
+   "family_sha256": "9b93f23ce406fac53b39fd52b431ba7d6473946e1589f541e42c261c7669e45d"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__151455_120171",
+   "source_split": "dev",
+   "question_sha256": "4e643dcc6d5d4bf0635497cf734d15dc88f8701c7e27bec4763fabfa7fb0561c",
+   "source_record_sha256": "5d4b522633e03cffc19ef9b7c49bf6a78dad81bbc904029b9d34e5b4e36396e8",
+   "family_sha256": "afb12ea41f9e2211daa00c892c46d943bf5e2330db2d846763b0036a24ad7734"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__48481_319887",
+   "source_split": "dev",
+   "question_sha256": "4ef4836e9845475c177966885d984500b318b657825135a415dec415824eae23",
+   "source_record_sha256": "f9dbe523ea43d316b9ef816ca8576f5e2ba1d5fe2fd20629d5b9751b7e5c817b",
+   "family_sha256": "704320a5eafa7bf0b5d0320f58482dc2bb68bbe354f7bc649e8c479e63294015"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__391857_162018",
+   "source_split": "dev",
+   "question_sha256": "9f47c5bf5050255e47bb8581d5ed92ebcdb83b944c275925c15cdfc84be8bad7",
+   "source_record_sha256": "eec5a3b3adae64eafe0036db27e7d23dda3fa494ded677405bdbfe93ec4d39f1",
+   "family_sha256": "fd2fc8653d25a83aeb2c75a78a9099dd8826d98f95a5c701155ca060a58d4bb0"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__846415_88165",
+   "source_split": "dev",
+   "question_sha256": "4ef5010c19a436ad9583d5f51c0e0dda3236cc58ead787c1642e61b4ba108a40",
+   "source_record_sha256": "fbeacb777b4b0188e62bf35d9416ea550edc0c8aeeff323e79ef0ecaf56f79d7",
+   "family_sha256": "e73c9014450429c7a5f04059e07bb0b23acd1d04ed326d0adcb02ddb019e16d5"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__613779_55984",
+   "source_split": "dev",
+   "question_sha256": "883829606288b2d1529beb310d854b8318d68a14012ed50b7d4f4967ce413047",
+   "source_record_sha256": "6df5f9a18e4683b653fb5c021fe651c3a4cdbc615beaf3792518898fad40a11e",
+   "family_sha256": "a9df9126059924192585f9056cd7598ec0deb55397f07d6730228d38d5c3b405"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__744055_408817",
+   "source_split": "dev",
+   "question_sha256": "abe3002c97f39265274105e718219c61477e953c10dd32f343e09ce769266ac6",
+   "source_record_sha256": "8418564b91a64ef8b2d0c3467f98a5c6212f310953224779b19a81a6b3881545",
+   "family_sha256": "4ceb50238b044d6246039ecbc57591b9de5cefed21a7302d59abdf28681c9cfb"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__132954_533882",
+   "source_split": "dev",
+   "question_sha256": "b8e5554dbda6cf7066b19f27ccc0c6d2cdbe12c3e8d17098c0daeceb644584e2",
+   "source_record_sha256": "ad12583bc4751a6ddaae040cdd24bf7bb90ccf5ae979bf898281b8462f9eb1ed",
+   "family_sha256": "f772613fc9d6cdaebbb9742b53c394ee2612db16339dd056390a6af198e297d8"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__409884_83837",
+   "source_split": "dev",
+   "question_sha256": "34304115869a9a121c1d8fa1b2850f77167634ce552e1a7606792317a3101934",
+   "source_record_sha256": "2b72d1ac19859bfaf5d89fd4f9bbeef6e8967530b7bed41e22e205b1df2bcf74",
+   "family_sha256": "592122e9dcb3125338928e0f3a24a8041eea5cc1a3c1cff936ee486d40e6a8a8"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__35137_22899",
+   "source_split": "dev",
+   "question_sha256": "301011f9c8e8dfc5de106e9873d0c81b3e6628babc9c82b20ef6f9b688353e35",
+   "source_record_sha256": "2abeae5744e35bb280612f28433f37eef10ad64c507bd5aec3aba1ab32db6983",
+   "family_sha256": "dfec808531bbda9208d72d2814414c44d7e55008841bdfa54057a90bb23724e3"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__159741_40169",
+   "source_split": "dev",
+   "question_sha256": "4e6bbd6c6dd239c01f586a6b502d76cfc86a11589cbf045ba04917f556ee9f7c",
+   "source_record_sha256": "808c964a5e373b859aeddd5e64816969fad24594c7d8e9e58e305d7b7e5701bb",
+   "family_sha256": "97620e717c63e8d63a628c6ea947dc317e166635bb4944f742698a7dc4f32d0a"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__468778_88165",
+   "source_split": "dev",
+   "question_sha256": "eac1082bf34ee27ca5bebe6657694b99932cd3aad5fdb26fe98dfb72f278873a",
+   "source_record_sha256": "4a6ce6b56bc02819b0a7ee9594fc36cf94b74beb8771fe04de1c98376445e726",
+   "family_sha256": "e73c9014450429c7a5f04059e07bb0b23acd1d04ed326d0adcb02ddb019e16d5"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__788306_131879",
+   "source_split": "dev",
+   "question_sha256": "18f8523cedd1ffc27af156cfab536173378d45143ae1764aa77fb40a594d0485",
+   "source_record_sha256": "a6b27644a50444d720e11e31434d21723327238feb43ea79006e4ae21eee2d32",
+   "family_sha256": "f6b303d4608a419ba6f6033b383045249990b0e4ddeb32be6e5aa4283f4ca4ef"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__678516_179720",
+   "source_split": "dev",
+   "question_sha256": "fa5d70c366317c92101de616d80213fd412b3f5da9cdcb5035dd58f0b54e2b39",
+   "source_record_sha256": "f28984c58514c3662bb708e60300efa0f6556ba7bf4d732161a0f8093e6aeca7",
+   "family_sha256": "654bcfca138ffb0ef1b91d07906c454060d8b4a15d04a5e1d57decd83cd94741"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__821368_14251",
+   "source_split": "dev",
+   "question_sha256": "172f2baec5dc5200451f813172dbc47a4a04e49bcb3f1e96a0c238676295531a",
+   "source_record_sha256": "8a61b44958db1c55c17a6b706dca4bfaf463006a4976291c177db74ffb1c273e",
+   "family_sha256": "897c2f496aac57114fe42e3b6f58e98b5583e6f8a7c94a436dc090b904e12955"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__39063_593388",
+   "source_split": "dev",
+   "question_sha256": "8d10cfabc0064600f732b532bb32099f8eeae3b9e55e26097b56405826e7dbc6",
+   "source_record_sha256": "605472eb267d86a47c7505acf1b7b8c54707ff7028a28b506e3e5a49108b4212",
+   "family_sha256": "3b45e943d808657fab8d5f3ece301549bda31ebb2f91caefda057080ab677564"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__59366_71206",
+   "source_split": "dev",
+   "question_sha256": "586b8e72cc31d69b8683bb1997d0d1dd675c1a8a1e137e8e98a06e1810e9e610",
+   "source_record_sha256": "2efe64715aa0b248750a7264c2290433bf6f8b2283733795848b723444139592",
+   "family_sha256": "d77458690dc508060fd40fcf7fb09d90bc7841bba365ae8890c23348f0b3d070"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__25396_593388",
+   "source_split": "dev",
+   "question_sha256": "b7be8d351ce4f726107af3913bdaf2b6633ec5fc6d1761914fd8a2c5dcbdefc8",
+   "source_record_sha256": "02e9dfdb6bd28b8aa5976d5324f4f30e86d454723c1653445772bdecc570d2c7",
+   "family_sha256": "3b45e943d808657fab8d5f3ece301549bda31ebb2f91caefda057080ab677564"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__73717_653666",
+   "source_split": "dev",
+   "question_sha256": "05db7b3aab930ca1e5d4c603936771a7a7bacdf458d7a8cf5ca14f9e45dcbe8f",
+   "source_record_sha256": "327aae1201d6d3e0b00a93ebfacdcf83f38a4b6165603dc61f01485b0e476189",
+   "family_sha256": "47919b0afc843d3c50fb706142fbd5bdbcf1fd5e427f892581e06fbbebe7a4c1"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__757497_78606",
+   "source_split": "dev",
+   "question_sha256": "861a8fa3f8279fac3a24a2ca016698a73958efc6fa1242cee6af157164ac846b",
+   "source_record_sha256": "a9389533bfc099c88a6c20a1951086c1576d1549bff9430eb32807d51516b74c",
+   "family_sha256": "af6dcb6ceeeae84fd7d3485107bacd3d918d4678ca910e3456cd3ba12440bff7"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__195917_575657",
+   "source_split": "dev",
+   "question_sha256": "d1f3b1d32d94cb83e9c5c95976879a74a0eecfb59ade46359a078f918a56747b",
+   "source_record_sha256": "75feb68a4f4023d7605b4d1452edfcf0a4d3c1d9d4f294b5f2b95c2ad98c7bfb",
+   "family_sha256": "8895e193f6d37f61a892ac19d15c97feb9c423a4c1a0838174de255881358bda"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__133116_533882",
+   "source_split": "dev",
+   "question_sha256": "e825e3aa02d602b09cbac4c7b7c497f046fba8ce123ebca0a8344999727129b8",
+   "source_record_sha256": "dad854c0293e4af476987758ac3863e813f29453765bd0ff94f8b15c008486cc",
+   "family_sha256": "f772613fc9d6cdaebbb9742b53c394ee2612db16339dd056390a6af198e297d8"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__215124_83837",
+   "source_split": "dev",
+   "question_sha256": "986fd79334978e6495df3ec0457dc3f71c6adeada3e2a52dff23b082ff37a121",
+   "source_record_sha256": "de50f414b4018ea236b441d722ec31273eeeda4aee057501b7e499fc38f1485d",
+   "family_sha256": "592122e9dcb3125338928e0f3a24a8041eea5cc1a3c1cff936ee486d40e6a8a8"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__125412_544665",
+   "source_split": "dev",
+   "question_sha256": "46a4b8ffba6964b6bbe8dd6d53c2de7976635307c68fdcfdfb8dd7d583c75428",
+   "source_record_sha256": "b1fa4507826d5f93139b88e0d6db4d2d7ce2fd6e546c13a9eb5d16d3268b595e",
+   "family_sha256": "3ca2e1d7e311aad4d9993fc2b3bce35034dfbdaa6972d93107f8651584dd11f2"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__329676_119915",
+   "source_split": "dev",
+   "question_sha256": "f9887f8b27612da00e17cdc12353a2a65ed5afb948ff53dcb9a66d3e1ae9ea56",
+   "source_record_sha256": "0ceaceba3da8164bb1590862c0330772fb082634404d690d9bf0e3ab37b23d56",
+   "family_sha256": "ca5c0a145b5ce6d595ba3d10fce90b19d5e8590a5eaa90708c060a10119fe3aa"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__123166_47134",
+   "source_split": "dev",
+   "question_sha256": "19366e20022fe69093d981ea15d8733458708a6c1d04dd8107680cd78dbe2579",
+   "source_record_sha256": "b2694c2195829da72e734427970351dbb289f3d45a95fd7b2ac6d0c2222c5257",
+   "family_sha256": "7bb3c6d155d2c541800b97fec08e5eba3ed3e5a2e74975d25d044dcf833046cb"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__632234_122868",
+   "source_split": "dev",
+   "question_sha256": "4a140499882b5ff369fae4765dfcd4f095b48fde91cd6555371e38858058c0b8",
+   "source_record_sha256": "a1f3ebb76bebe85a9f31c75844d041d0462a0b9f27e30e85f29242630b66ca67",
+   "family_sha256": "ca70c1318f8c47b403ce89f4d386e2153c99289e6b34ecd17b66fe05644b00a4"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__9174_9237",
+   "source_split": "dev",
+   "question_sha256": "f24db6d924e1d5fc1e90505f78e9065d828b745275efffc665bcd6e023c6abc9",
+   "source_record_sha256": "baea9f1e1534e939a7c3ee299c1f8defd569403a7209be1bcf2789c8751b0441",
+   "family_sha256": "426e692222ce44460de2b1d06daebe82ba91a11b375da072e9eba09bd9083c71"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__76402_653666",
+   "source_split": "dev",
+   "question_sha256": "6683d15c25451a345ebbae293028307a5ca171c8da1c60ad464de5f4ade08e6f",
+   "source_record_sha256": "c6d8f8fd367a71b581e4ec29996a0edf4abd97ca4604165a5f0209834655c251",
+   "family_sha256": "47919b0afc843d3c50fb706142fbd5bdbcf1fd5e427f892581e06fbbebe7a4c1"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__849534_122868",
+   "source_split": "dev",
+   "question_sha256": "105ffd94eca5abe2c11f6f6231b94c30cef66c4979db43d8832380cc832c2c05",
+   "source_record_sha256": "8ba6d345b04ead8e7984141c798da473be4cfe09e8d1e041fbb18bcf16c669ac",
+   "family_sha256": "ca70c1318f8c47b403ce89f4d386e2153c99289e6b34ecd17b66fe05644b00a4"
+  },
+  {
+   "dataset": "musique",
+   "id": "3hop2__14253_76873_64554",
+   "source_split": "dev",
+   "question_sha256": "4351026010591a22526dfe974bf7568554f5e84b0bad2a0dad4978010e56022e",
+   "source_record_sha256": "634e666214925548ac1773f315fc7fd0b40a7781fc56fb3243ca1d27bc9947e1",
+   "family_sha256": "47be09f8d03bebbe3a3a460a84dcf42b6735ac89fb589fa47b442be7369c2b46"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__88406_83289",
+   "source_split": "dev",
+   "question_sha256": "941c98953efb6566908bbea2e6609d9ab7fd3db5b6e10b8639cafe053ff3e831",
+   "source_record_sha256": "c2c1985952abd221b1c95656a912fe5bf93df5f953d42936fd9e8608d11e24bc",
+   "family_sha256": "ffee9c193d7031545d7e0b070ace9adaa4f4d333ed6b580f677e089ceeb3c6ed"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__776377_857193",
+   "source_split": "dev",
+   "question_sha256": "d961afc6c34aa64f9cd3756e78b298c71010f5a5edab7b861deaaf88a7db580e",
+   "source_record_sha256": "172b3fa09d8e862a75c71b55fe85b20f55affdd7b282c2d2be78e83cedc1ee69",
+   "family_sha256": "efeb7276685d914ff7f33fcc541de2a2c7aecd3d9b5f01534c29f02d87f8aae7"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__418941_429437",
+   "source_split": "dev",
+   "question_sha256": "74501833ec12092fbb308f3d91db1878260d5e0948444eab494799141615137c",
+   "source_record_sha256": "30c4b17f757e2fc7687dbe042c145e58d380bb61a08e7072bfcecd8f77ee7dec",
+   "family_sha256": "c40aec7dfd7ba0f5b68886fbe1bbb2cc5353f5b6a04641fa6d446297ee205d9d"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__481349_302087",
+   "source_split": "dev",
+   "question_sha256": "fdd9d4a53c029bcdc8a0999d10ddd597acb23acb7f01a7d487d349e4c92ead7b",
+   "source_record_sha256": "c2f2716ea4147dbd1ac03674c37f5ccb8d84694c6b3bd93cf558a0c5fb48bd62",
+   "family_sha256": "83760cb56b9d0184542f789f766cd07710f5bbf35d83804700d56224ac1b5700"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__231805_514393",
+   "source_split": "dev",
+   "question_sha256": "6cecd2f5fe4810276ba48d081434c78f1b54cca7325ef56e679469b87519105d",
+   "source_record_sha256": "d811ce3231286e8b3ac6d86235a3f54ee586bdf371741884bd3d7cbf2c640d62",
+   "family_sha256": "33093f0f8c2b9ea74ac37cf1412f3b3ec8f44c8ca2fc695e3f193ca809529514"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__771727_93362",
+   "source_split": "dev",
+   "question_sha256": "5eabae42c9fa029bd66fa05cd3c09434641d7ca6a82d10d45f97d586f65c23b9",
+   "source_record_sha256": "11d6e854e60c3f5f3beea72af02e65dca8130bfeff897286ecdc0c35ff025416",
+   "family_sha256": "46249a67c7d46540cb03a94cf16eaaaa2ec2a32e6f7bd74efbc9b910067358d6"
+  },
+  {
+   "dataset": "musique",
+   "id": "3hop2__76873_69814_64554",
+   "source_split": "dev",
+   "question_sha256": "14695fadbbd0862da4837d13039767e5c120d84b43792dc7ccb78e8b2a7f4b26",
+   "source_record_sha256": "496a945dc7a037ad52e411f257906022226dd2ae4a53af54b31ee6f1329708f5",
+   "family_sha256": "47be09f8d03bebbe3a3a460a84dcf42b6735ac89fb589fa47b442be7369c2b46"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__17827_54024",
+   "source_split": "dev",
+   "question_sha256": "8266fc3d0ef6c6e628ad0ed43f20d2e479c31dccf7df3564e392582097374734",
+   "source_record_sha256": "d652ad9236216dbdb356125efdb17e1d9d9c717643323f123b6aa813dda07984",
+   "family_sha256": "d9ac126d8d6355ed06290843b11aad8f48dc8032ba7459595b4692e09407cc6d"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__540035_113442",
+   "source_split": "dev",
+   "question_sha256": "f0421da73f5a7bace74b20f441f85445dc0aadd777ea809ba0de369eb25dfe1b",
+   "source_record_sha256": "768bfe66a33959a0042180117881072225594dec9797eb6bff6f10a992ceeb19",
+   "family_sha256": "f89c93fe6d54912092d121ea691313d59dab047bba95de34aec2f405e2bfed31"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__598467_68489",
+   "source_split": "dev",
+   "question_sha256": "1bd8c0cc4460b6d3ed81547e9898e64bad218d46229e3b331668473015bee0c8",
+   "source_record_sha256": "7ba5bf3cc67ee401d7cfaa09b7da2d0267ac348f1d99bc5270538afb6a0eb1bf",
+   "family_sha256": "b7faedcf475793678940854f401eb5bf1c01369b7db8ae6b79b92cbcee3c2204"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__171254_383727",
+   "source_split": "dev",
+   "question_sha256": "12cf0e6697ea781c31cb86e902e7e1acb2a0f433b03762ccf2a36471c268590e",
+   "source_record_sha256": "cbc075d1c7b38767e3444b5a6df2baf541d9e057bf8dd05fde0212c80fd00db7",
+   "family_sha256": "cbc3952f82389cc90e4045d1b90463f2ed2c9ee2b052c9bff5ff14dce7a72edf"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__231890_595414",
+   "source_split": "dev",
+   "question_sha256": "237da3666ea0c13d44ac33ab89d401e2e2af83edee7a8dcdf5e9a92510879ec1",
+   "source_record_sha256": "1b9c14966773e2dddcd83647db4e46438415b7fc212e8d2180a02e246ace6b9a",
+   "family_sha256": "64ca114d6916113ab5db14f6ef9ad1a83f460df4115abe1022303e4c4b758314"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__124807_135019",
+   "source_split": "dev",
+   "question_sha256": "9c9de7dddd70af0f916eba626eb3c9478e84a570515423129a2810f119c721ac",
+   "source_record_sha256": "0754763d4fb247bf7d5814aa3fb424667beaa0cece712ad8217af4073a0d7775",
+   "family_sha256": "da51b258cd8a6f6d08c68773914b25ef2cf98fae751ce2396aa8076c891d4e00"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__574419_270105",
+   "source_split": "dev",
+   "question_sha256": "ab0e5e32f9a22593e490646d9f294410634080815be70695b00e563c39f403e2",
+   "source_record_sha256": "f7b7afc5d44107524676c46346965028f2221ba6de67d285fd0d0af43e6ab356",
+   "family_sha256": "a785dff41b28f4bac2738ba82ec7ad4f90fb936434d96d56dd2df92496947f8b"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__123104_77615",
+   "source_split": "dev",
+   "question_sha256": "cf86bd3bb640b3c520d4b738091fad61b3a68c7fdfcd7a68edcde059af35719b",
+   "source_record_sha256": "331d52fb1a463b0ae53134f418ad6d6d0316a0ca233091b69e4556095c39e624",
+   "family_sha256": "c480a004b2fe922fee25cceb75b3545886c861fc4563e23644ba5be14075e137"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__307719_121900",
+   "source_split": "dev",
+   "question_sha256": "a119f297c5c3eaf4a23662bf554b67c0e3dee73307bbd59015c0e5d31eab4ed8",
+   "source_record_sha256": "dfc1c7dc414b89578ccc81af2244d2d26df66114faf8fead2f1be7140da984d0",
+   "family_sha256": "eed28a9084de3fe0d606c7ef74be9a1ba864d436aa680bcf9c7c30c4876d0d76"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__628752_538661",
+   "source_split": "dev",
+   "question_sha256": "11615b80d9a92fd08801ecfe9f0fbc21e0a6d17757a813c8b78fa5d9feb8bb23",
+   "source_record_sha256": "aaa5543ff918aeb5afb4a5d1f45d484841be298e499c40cbd4dcb147453d7754",
+   "family_sha256": "6ddcefc8588ce16280ef7adb1d7ceaa9ac64230f3a5a1f776d46e96bf081d4d5"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__706637_93362",
+   "source_split": "dev",
+   "question_sha256": "3eddf97856bc8fdabe9b66b632a0c964d326f84d66845840b29d406c80e384a1",
+   "source_record_sha256": "840efde78d27e62b72a78e380dbb55caa540dd177d22dd7bce456df024d7f020",
+   "family_sha256": "46249a67c7d46540cb03a94cf16eaaaa2ec2a32e6f7bd74efbc9b910067358d6"
+  },
+  {
+   "dataset": "musique",
+   "id": "3hop1__119402_102039_158266",
+   "source_split": "dev",
+   "question_sha256": "22becb7282fd30d38b3bde28450993f270398f44fa4f8d82a0d9439f08607eb6",
+   "source_record_sha256": "dab1cd71360723177ddf986955c432b1e487d1caebdf7fa7a570b9f8277d009b",
+   "family_sha256": "b62b724c887ef0d57de3ddc6449ee3ec4296ce29865b42d829a5e2feef724724"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__475070_532404",
+   "source_split": "dev",
+   "question_sha256": "b5f9abdafc6ffec2659731db5796a9576b8a84fb83c2d2bed909669f0b7bdbe8",
+   "source_record_sha256": "8591c56b6f2fe2e82c1f96dbd42704fb9d70be76a5479a2a01e407652746e110",
+   "family_sha256": "adcca934ea04236bc6c6c1c125d1bad240d7c7ad22e217d2ee07362f36ceea44"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__390947_232243",
+   "source_split": "dev",
+   "question_sha256": "2953e659da36eab4d9e26e3ccfd96e41a653b73f18e712b5f113827964363d82",
+   "source_record_sha256": "78972e6aef35e9f3b3bb3168d9017737c42f0df6973647112d86fc5faec1d93e",
+   "family_sha256": "dad8cd9740692a36e58ee670dc9f3f7c3c80773a817843f205dbc8b74d5233ef"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__94629_1110",
+   "source_split": "dev",
+   "question_sha256": "b37ca990d3077745c04520ecdfd6df14621e4b7f03e059435b503913a4cf2587",
+   "source_record_sha256": "8d62bcff1ae0f602382d8b58c06bdd3db4fbb1474e20a58f73d52b25493d7289",
+   "family_sha256": "a3c726ffe6c66af4fcd41a7908bfac5a831a5ac66fb650694aae2d33b39df9a4"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__84439_482364",
+   "source_split": "dev",
+   "question_sha256": "be5dc0eb988c6b3cf9279fcc5ada6b6e7b8d75bc7904f99263f1485c0ec9e462",
+   "source_record_sha256": "6de1b08f6f30dd402e8021c0e2d933f89b17fb5bd72ac5675d3234a0cdf1906b",
+   "family_sha256": "b1605d885e95787336990b7fffd41b6787fbce167688578129597f6db4c26677"
+  },
+  {
+   "dataset": "musique",
+   "id": "2hop__817096_15463",
+   "source_split": "dev",
+   "question_sha256": "5345d4434845c335e259db169ff756715f482d3048a51b3bba8c5eb3a7298dc4",
+   "source_record_sha256": "4b59b2f9d3e9a25065cbfa42b363067da58dcf86e7712d2299f55e121cb9fb69",
+   "family_sha256": "065c6337e3f149aa65f92c018a23ecb98a04c01f1b89e1449dfe507d289db642"
+  }
+ ],
+ "manifest_sha256": "85a368dec4671953e3a1a42b7ec8b9daf767762d00ebf575a8ead7eadc9facc3",
+ "screen": {
+  "prompt_sha256": "01744a5b978eb116dee8bfb0b1ae547475af9a89d16d1214b5c6aea746678293",
+  "model": "claude-fable-5-1",
+  "keep_rates": {
+   "exam/hotpotqa": {
+    "screened": 270,
+    "kept": 177,
+    "keep_rate": 0.656,
+    "drop_categories": {
+     "suspect_key": 14,
+     "underdetermined": 37,
+     "time_dependent": 11,
+     "granularity": 9,
+     "ambiguous_reference": 11,
+     "malformed": 11
+    }
+   },
+   "exam/musique": {
+    "screened": 520,
+    "kept": 161,
+    "keep_rate": 0.31,
+    "drop_categories": {
+     "malformed": 67,
+     "underdetermined": 96,
+     "granularity": 32,
+     "time_dependent": 36,
+     "ambiguous_reference": 66,
+     "name_vs_description": 15,
+     "suspect_key": 46,
+     "term_vs_gloss": 1
+    }
+   },
+   "train/hotpotqa": {
+    "screened": 210,
+    "kept": 145,
+    "keep_rate": 0.69,
+    "drop_categories": {
+     "underdetermined": 29,
+     "ambiguous_reference": 7,
+     "suspect_key": 7,
+     "malformed": 13,
+     "granularity": 5,
+     "time_dependent": 4
+    }
+   },
+   "train/musique": {
+    "screened": 440,
+    "kept": 169,
+    "keep_rate": 0.384,
+    "drop_categories": {
+     "ambiguous_reference": 58,
+     "malformed": 40,
+     "suspect_key": 43,
+     "time_dependent": 47,
+     "granularity": 26,
+     "underdetermined": 57
+    }
+   }
+  },
+  "run_id": "001"
+ },
+ "screen2": {
+  "prompt": "config/screen/question_screen2.codex-002.txt",
+  "prompt_sha256": "0f3541495f3b41585a9d2e16e1b09470361f36340613a5a9ba10263c51647dbd",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "batch_size": 10,
+  "shuffle_seed": 20261124,
+  "rates": {
+   "exam/hotpotqa": {
+    "screened": 177,
+    "kept": 150,
+    "keep_rate": 0.847,
+    "flag_reasons": {
+     "multiple_valid_answers": 11,
+     "wrong_or_outdated_gold": 9,
+     "multiple_readings": 7
+    },
+    "original_sample": {
+     "n": 150,
+     "flagged": 23
+    },
+    "refills_used": 23,
+    "spares_left": 0
+   },
+   "exam/musique": {
+    "screened": 161,
+    "kept": 126,
+    "keep_rate": 0.783,
+    "flag_reasons": {
+     "multiple_valid_answers": 8,
+     "multiple_readings": 19,
+     "wrong_or_outdated_gold": 8
+    },
+    "original_sample": {
+     "n": 150,
+     "flagged": 35
+    },
+    "refills_used": 11,
+    "spares_left": 0
+   },
+   "train/hotpotqa": {
+    "screened": 145,
+    "kept": 129,
+    "keep_rate": 0.89,
+    "flag_reasons": {
+     "multiple_valid_answers": 7,
+     "wrong_or_outdated_gold": 3,
+     "multiple_readings": 6
+    },
+    "original_sample": {
+     "n": 120,
+     "flagged": 14
+    },
+    "refills_used": 14,
+    "spares_left": 9
+   },
+   "train/musique": {
+    "screened": 191,
+    "kept": 133,
+    "keep_rate": 0.696,
+    "flag_reasons": {
+     "wrong_or_outdated_gold": 11,
+     "multiple_readings": 30,
+     "multiple_valid_answers": 17
+    },
+    "original_sample": {
+     "n": 120,
+     "flagged": 36
+    },
+    "refills_used": 36,
+    "spares_left": 13
+   }
+  }
+ },
+ "max_per_family": {
+  "exam": {
+   "hotpotqa": 1,
+   "musique": 2
+  },
+  "train": 1
+ },
+ "name": "RLO-252",
+ "status": "final",
+ "exam_size_rule": "126 HotpotQA + 126 MuSiQue; HotpotQA = the first 126 of the 150 two-screen survivors in the seeded first-screen rank order (user, 2026-11-22)",
+ "checks": {
+  "train_exam_id_overlap": 0,
+  "train_exam_family_overlap": 0,
+  "train_exam_question_text_overlap": 0,
+  "train_exam_supporting_title_overlap": 0,
+  "september_id_overlap": 0,
+  "duplicate_ids_within_train": 0,
+  "duplicate_ids_within_exam": 0,
+  "september_family_overlap": 0,
+  "exam_musique_families_over_cap": 0,
+  "exam_hotpotqa_families_over_cap": 0,
+  "train_families_over_cap": 0
+ },
+ "fixed": "final; nothing is added or removed (user, 2026-11-22)"
+}

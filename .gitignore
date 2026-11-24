@@ -1,0 +1,17 @@
+# Never in this repo: secrets, private material, run outputs, local environments
+.env
+.env.*
+!.env.example
+/private/
+/runs/
+/ledger/
+/data/
+/.venv/
+/venv/
+__pycache__/
+*.pyc
+*.safetensors
+*.pt
+*.bin
+/tools/codex/node_modules/
+.DS_Store

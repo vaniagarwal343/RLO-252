@@ -1,0 +1,745 @@
+{
+ "schema_version": 2,
+ "name": "RLO-252 (working name)",
+ "status": "draft",
+ "frozen": false,
+ "policy": {
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "chat_template_sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+  "manifest_sha256": "c946344dc400a468c5d00b2491a0cca69978c88b73dc7d3011efbefbe1e0be17"
+ },
+ "training": {
+  "algorithm": "dr_grpo",
+  "trl_version": "1.13.0",
+  "loss_type": "dr_grpo",
+  "scale_rewards": "none",
+  "beta": 0.0,
+  "epsilon": 0.2,
+  "learning_rate": 1e-05,
+  "lr_scheduler": "constant",
+  "warmup": 0,
+  "weight_decay": 0.0,
+  "max_grad_norm": 1.0,
+  "optim": "adamw_torch",
+  "bf16": true,
+  "gradient_checkpointing": true,
+  "num_iterations": 1,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "top_k": 0,
+  "lora": {
+   "rank": 32,
+   "alpha": 64,
+   "dropout": 0.0,
+   "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+   ]
+  },
+  "updates_per_run": 30,
+  "questions_per_update": 8,
+  "attempts_per_question": 8,
+  "attempts_per_run": 1920,
+  "limits": {
+   "physical_requests_per_attempt": 3,
+   "max_assistant_turns": 4,
+   "generated_tokens_per_turn": 1024,
+   "generated_tokens_per_attempt": 4096,
+   "context_tokens": 16384
+  },
+  "needs_review_training_policy": "not_correct_reward_0_not_counted_toward_pause_reported_per_run",
+  "needs_review_training_policy_decided": "user, 2026-11-23 (was: null reward excluded from group advantage, September's rule)",
+  "reward_judge": "jev",
+  "max_null_rewards_per_update": 3
+ },
+ "arms": [
+  "exa",
+  "serper",
+  "perplexity",
+  "keenable",
+  "parallel",
+  "no_search",
+  "offline_pool"
+ ],
+ "live_search_backends": [
+  "exa",
+  "serper",
+  "perplexity",
+  "keenable",
+  "parallel"
+ ],
+ "seeds": {
+  "values": [
+   20261121,
+   20261122,
+   20261123
+  ],
+  "pairing": "seed s fixes training question order, per-attempt sampling seeds and LoRA init, identically for every arm",
+  "runs": 21
+ },
+ "questions": {
+  "datasets": {
+   "hotpotqa": {
+    "sha256_train": "0c2cf189d80910571cbcffdeb17474110e505c52dc534d8ee448f318c34d0d20",
+    "sha256_dev": "810332ac58d1f5862e20e25825e8b455e92df5965f7bf719878756f2ccd460f7"
+   },
+   "musique": {
+    "sha256_train": "83a75b1e11e4e9bb8f8308e72ac40ca617ae4431b3a0d955b61cab259248490a",
+    "sha256_dev": "15fa63794d18a94ce12411aca6e2327e65b6e83b0b1490efab3f1962e48abf3b"
+   }
+  },
+  "train": {
+   "per_dataset": {
+    "hotpotqa": 120,
+    "musique": 120
+   },
+   "source_split": "train",
+   "max_per_family": 1,
+   "extension": {
+    "why": "train MuSiQue 115 < 120 after both screens",
+    "draw": "same sampler, seed and rules, train targets 210 / 504 (first draw 210 / 440); prefix-identical; exam candidates unchanged",
+    "screen1": "64 new MuSiQue candidates, September's screen unchanged: 22 kept",
+    "screen2": "22 screened, 18 kept"
+   }
+  },
+  "exam": {
+   "per_dataset": {
+    "hotpotqa": 126,
+    "musique": 126
+   },
+   "source_split": "dev",
+   "max_per_family": {
+    "hotpotqa": 1,
+    "musique": 2
+   },
+   "size_rule": "126 + 126 (user, 2026-11-22): HotpotQA = first 126 of the 150 two-screen survivors in the seeded first-screen rank order; MuSiQue all 126"
+  },
+  "sampling_seed": 20261120,
+  "exclude": "every question September used, with its whole family (September family algorithm)",
+  "disjointness": {
+   "by_id": true,
+   "by_family": true,
+   "by_supporting_title": true
+  },
+  "family_ids_recorded": true,
+  "screens": {
+   "difficulty": "none",
+   "ambiguity": {
+    "what": "September's question screen, unchanged, on training and exam candidates before sampling",
+    "prompt": "config/screen/question_screen.formal-002.txt",
+    "prompt_sha256": "01744a5b978eb116dee8bfb0b1ae547475af9a89d16d1214b5c6aea746678293",
+    "model": "claude-fable-5-1",
+    "effort": "medium",
+    "questions_per_call": 64,
+    "runner": "Claude Code CLI on the laptop, claude.ai subscription"
+   },
+   "second": {
+    "decided": "user, 2026-11-22; runs before the freeze",
+    "applies_to": "the 300 exam and 240 training questions, after the ambiguity screen",
+    "judge": "Codex gpt-6.2-sol, medium effort, same isolation as the exam judge (tools and web off)",
+    "sees": [
+     "question",
+     "gold answer",
+     "aliases"
+    ],
+    "flag_reasons": [
+     "wrong_or_outdated_gold",
+     "multiple_readings",
+     "multiple_valid_answers"
+    ],
+    "one_reason_per_question": true,
+    "prompt": "config/screen/question_screen2.codex-002.txt",
+    "batch_size": 10,
+    "test_first": "September's calibration questions vs Fable 5.2 (chat)'s 23 flawed-question rows; results shown to the user before the new sets are screened",
+    "flagged": "dropped; refilled from the surplus under the same rules; never from the train split",
+    "if_exam_short": "relax no rule; keep every surviving question in both datasets; do not cut HotpotQA to match MuSiQue; report the final count per dataset and results per dataset and pooled; if the exam would fall below 200 in total, stop and tell the user before going further (user, 2026-11-22; replaces the equal-size rule)",
+    "report": [
+     "keep rates",
+     "flag reasons"
+    ],
+    "rule": "flag only if the flaw would change which answer is graded correct; not wording oddities, typos, or readings that lead to the same answer (user, 2026-11-22)",
+    "prompt_history": [
+     "codex-001: first draft; calibration test caught 4 of 5, flagged 33 of 101 (superseded)",
+     "codex-002: revised once; no further revisions (user)"
+    ],
+    "batching_check": "20 calibration questions one per call vs their batched verdicts",
+    "approved": "user, 2026-11-22: prompt codex-002, batched at 10 per call, as tested",
+    "shuffle_seed": 20261124,
+    "run": "private/screen2/sets (674 questions: 652 first-screen survivors + 22 from the training extension)",
+    "deviation": "the 22 extension questions were screened in 19 calls of 1-2 questions (resume logic kept the original batch slots), not 10 per call"
+   }
+  },
+  "if_short": "if fewer than the target survive the screen, stop and ask",
+  "manifest": "config/questions.manifest.json",
+  "final_counts": {
+   "exam": {
+    "hotpotqa": 126,
+    "musique": 126,
+    "total": 252
+   },
+   "train": {
+    "hotpotqa": 120,
+    "musique": 120,
+    "total": 240
+   }
+  },
+  "fixed": "2026-11-22: final (RLO-252); nothing is added or removed"
+ },
+ "exam": {
+  "models": 22,
+  "conditions": [
+   "exa",
+   "serper",
+   "perplexity",
+   "keenable",
+   "parallel",
+   "no_search"
+  ],
+  "questions": 252,
+  "answers": 33264,
+  "generation": {
+   "no_search": "batched",
+   "live_search_conditions": "sequential",
+   "basis": "50-question comparison: batched no_search matched sequential (Codex 0.24 vs 0.24); batched Keenable hit HTTP 429 on 13 of 26 searches",
+   "decided": "user, 2026-11-22"
+  },
+  "scores": {
+   "of_record": "codex",
+   "second": "jev",
+   "third": "normalized_exact_match"
+  },
+  "grading_starts": "as each exam cell finishes",
+  "codex_needs_review": {
+   "scoring": "not correct",
+   "reporting": "counted and reported separately",
+   "decided": "user, 2026-11-22"
+  },
+  "reporting": "results per dataset and pooled (126 HotpotQA + 126 MuSiQue)"
+ },
+ "search": {
+  "results_per_call": 5,
+  "chars_per_result": 2000,
+  "fields": [
+   "title",
+   "url",
+   "text"
+  ],
+  "retries": 0,
+  "failure_policy": "error returned to the model as the tool observation and counted",
+  "request_count_policy": "request exactly 5; blocklist after; deliver <=5; no backfill",
+  "timeout_seconds": 30,
+  "fallbacks": "none",
+  "vendors": "config/vendors.draft.json",
+  "blocklist": "config/blocklist.draft.json",
+  "blocklist_tiers": [
+   "A",
+   "B"
+  ],
+  "reporting": [
+   "characters per delivered result, every backend",
+   "blocked hits per backend, split by tier"
+  ],
+  "limits_source": "September catalog (formal_control_003 common): 5 results, 2,000 text, 300 title, 2,000 URL, 1,000 query characters; 30 s transport timeout"
+ },
+ "vendor_notes": {
+  "rule": "each vendor's documented default for a plain search; only departures: 5 results, up to 2,000 characters each, answer cards off",
+  "exa": "contents highlights (Exa's recommended setting), maxCharacters 2000 (cap; not binding in tests); type omitted (default auto); highlights kept under the vendor rule (user, 2026-11-22; mean delivered 776 characters in Stage 2)",
+  "serper": "q and num only; gl/hl/autocorrect omitted (September's values were not defaults); short snippets accepted; warn if projected use passes 30,000 searches; high projection 37,080 searches: user said carry on (2026-11-22); after the pilot, report whether trained models search more than the base model",
+  "perplexity": "query and max_results only (search_type default web)",
+  "keenable": "max_results 5, snippet_max_length 2000, answer cards off; mode omitted (documented default pro)",
+  "parallel": "max_results 5, max_chars_total 10000 (5 x 2,000; Parallel's only text-size control); mode omitted (default advanced); no objective (Parallel's guidance recommends one; one-query input chosen for parity)"
+ },
+ "offline_pool": {
+  "scope": "per_question",
+  "bm25": {
+   "k1": 1.2,
+   "b": 0.75,
+   "tokenizer": "nfkc-casefold-alnum"
+  },
+  "url_form": "https://en.wikipedia.org/wiki/<Title_with_underscores>",
+  "no_match": "no results"
+ },
+ "judges": {
+  "jev": {
+   "model": "jev-1.13.0",
+   "endpoint": "https://api.typesafe.ai/v1/systemone",
+   "question_type": "choice",
+   "options": [
+    "correct",
+    "incorrect",
+    "needs_review"
+   ],
+   "rubric": "rlo/judges/rubric.py (September's Jev rubric, unchanged)",
+   "roles": [
+    "every training reward",
+    "second exam score"
+   ],
+   "retries": {
+    "on": [
+     "http_429",
+     "http_529"
+    ],
+    "max_retries": 4,
+    "logged_and_counted": true
+   },
+   "failure": "judge failure (error, timeout, unreadable reply) after retries: null reward, excluded from its question's group, counted toward the pause rule",
+   "needs_review_in_training": "counts as not correct (reward 0), the exam's Codex rule; never counts toward the pause rule; count reported per run (user, 2026-11-23)",
+   "pause_rule": "more than 3 null rewards (judge failures only) among an update's 64: pause the run and notify"
+  },
+  "codex": {
+   "roles": [
+    "exam grader of record: every exam answer",
+    "calibration set: 300 September exam answers"
+   ],
+   "plan": "ChatGPT subscription",
+   "model": "GPT-6.2 Sol",
+   "model_id": "gpt-6.2-sol",
+   "model_id_rule": "exact version ID, never a 'latest' alias",
+   "reasoning_effort": "medium",
+   "batch_size": 10,
+   "batch_rule": "batches of 10 only after 40 probe answers show batched verdicts match one-per-call verdicts; otherwise 1",
+   "on_limit": "pause, resume when the limit resets; never switch judge models",
+   "isolation": "fresh cwd, CODEX_HOME and HOME per call; web search and all tools off (strict config)",
+   "auth": "separate benchmark login (CODEX_HOME master in private/local_paths.json); runs serialized",
+   "cli_version_observed": "codex-cli 0.171.0",
+   "model_id_note": "Codex's catalog offers no dated snapshot IDs; 'gpt-6.2-sol' is the exact name (not a -latest alias); OpenAI could still update the model behind it",
+   "cli": "codex-cli 0.171.0, installed project-locally (private/tools/codex); the global 0.162.1 does not list GPT-6.2 Sol",
+   "usage_estimate": "none; pause at a limit and resume at reset (user, 2026-11-22)"
+  },
+  "exact_match": {
+   "role": "third exam score",
+   "rule": "normalized answer equals normalized gold answer or an alias"
+  },
+  "blind_to_arm": true
+ },
+ "human_labels": "none",
+ "calibration": {
+  "set": "300 September exam answers, 5 model versions x 6 Jev probability bands (private/labels/calibration/)",
+  "sheet_columns": [
+   "id",
+   "question",
+   "gold_answer",
+   "aliases",
+   "model_answer"
+  ],
+  "opinions": [
+   "Codex GPT-6.2 Sol",
+   "Jev (September)",
+   "September Claude verdict",
+   "Fable 5.2 (chat), third model opinion (returned by the user as id,label; private/labels/calibration/fable_5_2_labels.csv)"
+  ],
+  "report": "pairwise agreement and the list of split cases",
+  "third_opinion_labels": "received 2026-11-22: 300 rows (131 correct, 137 incorrect, 32 unsure)"
+ },
+ "compute": {
+  "provider": "runpod",
+  "cloud": "SECURE",
+  "rental": "on_demand",
+  "gpu_types": [
+   "NVIDIA A40",
+   "NVIDIA RTX A6000"
+  ],
+  "gpu_rule": {
+   "hardware": "A40 or RTX A6000, 48 GB, Secure Cloud, on demand, CA-MTL-1; same image digest, same network volume",
+   "preference": "A40; RTX A6000 only when no A40 will start",
+   "record": "the GPU type of every run is recorded and disclosed",
+   "never": "any other GPU type; any other region",
+   "rate_ceiling_usd_per_hour": 0.8,
+   "above_ceiling": "stop and tell the user",
+   "prices_seen": "RunPod API GPU catalog 2026-11-22: A40 secure $0.59/h, RTX A6000 secure $0.69/h; same on the public page https://www.runpod.io/pricing (Secure Cloud, 'Updated November 12, 2026'; read 2026-11-23)",
+   "decided": "user, 2026-11-22; pre-freeze config change, not an amendment"
+  },
+  "gpu_memory_gb": 48,
+  "one_gpu_type_for_all_runs_and_exam": false,
+  "if_out_of_stock": "try A40, then RTX A6000; if neither starts, check every 10 minutes for up to 8 hours and start on whichever comes first; after 8 hours with nothing, stop and write it down",
+  "data_center": "CA-MTL-1",
+  "image": "runpod/pytorch:2.8.0-py3.11-cuda12.8.1-cudnn-devel-ubuntu22.04",
+  "image_digest": "sha256:cb154fcca15d1d6ce858cfa672b76505e30861ef981d28ec94bd44168767d853",
+  "container_disk_gb": 100,
+  "network_volume": {
+   "size_gb": 100,
+   "type": "HIGH_PERFORMANCE",
+   "mount": "/workspace"
+  },
+  "copy_off": "ssh",
+  "after_each_stage": "copy results off, stop the pod, tell the user",
+  "python_lock": "config/september/requirements-linux-py311-cu128.lock.txt",
+  "training_runs_per_pod": {
+   "value": 1,
+   "pairing": "the two runs on a pod always share the same seed (different arms)",
+   "basis": "measured 1.40x throughput, 23.7 GB of 46 GB",
+   "decided": "user, 2026-11-22",
+   "amended": "user, 2026-11-23: 1; two runs on one A40 ran out of GPU memory at update 27 on 2026-11-23 (one run 26.45 GiB + the other 15.66 GiB)"
+  }
+ },
+ "caps": {
+  "stage2": {
+   "usd_per_vendor": 5,
+   "gpu_hours": 2
+  },
+  "pilot": {
+   "pod_hours": 72,
+   "keenable": "free monthly allowance only",
+   "note": "covers the whole training queue (user, 2026-11-23)"
+  }
+ },
+ "stop_rules": [
+  "stop before creating the GitHub repo and before any push",
+  "stop and ask if fewer than the target questions survive the screen",
+  "pause training if more than 3 of an update's 64 rewards are null (judge failures only; Jev needs_review counts as not correct, not null)",
+  "pause Codex grading at a plan limit; resume at reset",
+  "never switch judge model; GPU only A40 or RTX A6000 (A40 preferred), only CA-MTL-1, at most $0.80/hour",
+  "show the second screen's calibration test before screening the new questions",
+  "nothing is removed from the question sets after the second screen; once any model has answered an exam question, the set is fixed",
+  "second screen: stop if the exam would fall below 200 questions in total",
+  "pilot: start only after the user's go on the committed settings hash",
+  "pilot: training only; no exam answers",
+  "training queue: stop if 90 pod-hours or Keenable's free allowance would be passed",
+  "training queue: a failed run (crash, out of memory, null-reward pause; not vendor-specific) is archived and copied off, and the queue goes on; two failed runs in a row stop the queue and the pod",
+  "pilot: never leave the pod running while waiting for the user",
+  "training queue: no exa, serper, perplexity or parallel run starts until at least one run has finished all 30 updates cleanly",
+  "training queue: per run, stop before the next request on any payment error or at 5,760 searches",
+  "training queue: a vendor-specific failure skips that vendor's remaining runs; each failed run is retried once from update 0 at the end if the cap allows",
+  "training queue: no exam answers; nothing is created or pushed on GitHub"
+ ],
+ "ledger": {
+  "path": "ledger/cost_ledger.jsonl",
+  "tags": [
+   "vendor",
+   "arm",
+   "stage"
+  ]
+ },
+ "changes_from_september": {
+  "unchanged": [
+   "policy model, revision, chat template, manifest pins",
+   "Dr. GRPO recipe: loss_type dr_grpo, scale_rewards none, beta 0, epsilon 0.2, lr 1e-5 constant, no warmup, AdamW no weight decay, max_grad_norm 1, bf16, gradient checkpointing, num_iterations 1, temperature 1, top_p 1, top_k 0",
+   "LoRA r32 alpha64 dropout 0 on 7 projections",
+   "30 updates x 8 questions x 8 attempts per run",
+   "rollout limits: 3 physical searches, 4 assistant turns, 1024 tokens/turn, 4096 tokens/attempt, 16384 context",
+   "JSON action protocol and system prompts (rollout_002.SYSTEM_PROMPT / NO_SEARCH_SYSTEM_PROMPT)",
+   "env_mask: observation tokens excluded from policy loss",
+   "per-attempt seed formula sha256(seed:batch:question:attempt)",
+   "September family algorithm for question separation",
+   "Python 3.11 / torch 2.8.0+cu128 / TRL 1.13.0 / transformers 5.17.0 / PEFT 0.20.0 lock",
+   "RunPod Secure Cloud on-demand with the pinned image digest (GPU: A40 or RTX A6000, see 'GPU')"
+  ],
+  "changed": [
+   {
+    "what": "training needs_review verdict",
+    "september": "null reward excluded from group advantage (counted toward the null-reward pause)",
+    "rlo_252": "counts as not correct (reward 0); not counted toward the pause; count reported per run",
+    "why": "a pilot run paused on 5 needs_review verdicts for one question with no judge failure (user decision 2026-11-23)"
+   },
+   {
+    "what": "training reward judge",
+    "september": "Claude Fable 5.1 via Claude Code CLI on the Pod (64 cases per call)",
+    "now": "Jev jev-1.13.0 via TypeSafe API, one case per call",
+    "why": "user design"
+   },
+   {
+    "what": "second judge",
+    "september": "Jev, exam only, post-run, all answers",
+    "now": "Codex GPT-6.2 Sol grades every exam answer (record); Jev second score; exact match third",
+    "why": "user design"
+   },
+   {
+    "what": "arms",
+    "september": "exa, perplexity_search, serper, none",
+    "now": "exa, serper, perplexity, keenable, parallel, no_search, offline_pool",
+    "why": "user design"
+   },
+   {
+    "what": "exam conditions",
+    "september": "keenable, valyu, none (150 questions, 5 checkpoints)",
+    "now": "exa, serper, perplexity, keenable, parallel, no_search (300 questions, 22 models)",
+    "why": "user design"
+   },
+   {
+    "what": "seeds",
+    "september": "one realization per arm; data/order seed 20260928, LoRA seed 20260912",
+    "now": "3 paired seeds; seed s sets question order, sampling seeds and LoRA init",
+    "why": "user design"
+   },
+   {
+    "what": "question selection",
+    "september": "ambiguity screen (Claude) + difficulty screen (base model, 4 no-search attempts, mixed-first)",
+    "now": "September's ambiguity screen unchanged; no difficulty screen; seeded sample; MuSiQue exam at most 2 per family",
+    "why": "user design"
+   },
+   {
+    "what": "search transport",
+    "september": "urllib, 3 HTTP attempts with 5 s / 20 s waits on 408/425/429/5xx (added 29-30 Sep)",
+    "now": "one HTTP attempt, no retry",
+    "why": "user rule: no fallbacks, no silent retries"
+   },
+   {
+    "what": "search failure",
+    "september": "error observation to the model (added 29 Sep after Valyu 502)",
+    "now": "same behaviour, now fixed in advance and counted per vendor",
+    "why": "user rule"
+   },
+   {
+    "what": "blocklist",
+    "september": "none (regex leakage flag logged only)",
+    "now": "domain blocklist applied after the API returns, identical for all vendors",
+    "why": "user rule + Stage 0 leak audit"
+   },
+   {
+    "what": "Perplexity request",
+    "september": "search_type web, max_tokens_per_page 1000, max_tokens 5000",
+    "now": "the two token fields are no longer in the current /search schema; proposal drops them",
+    "why": "current vendor docs"
+   },
+   {
+    "what": "Keenable request",
+    "september": "snippet_max_length, service-selected mode, snippet-or-description fallback",
+    "now": "mode omitted (documented default: pro), answer cards off, snippet only (description is deprecated, always empty)",
+    "why": "current vendor docs + user rule 2026-11-21 (documented defaults)"
+   },
+   {
+    "what": "storage",
+    "september": "50 GB Pod volume disk (host-bound)",
+    "now": "network volume at /workspace, copied off after each run",
+    "why": "user rule"
+   },
+   {
+    "what": "judge location / credentials on Pod",
+    "september": "Claude subscription token on the Pod",
+    "now": "TYPESAFE_API_KEY on the Pod; Codex runs on the laptop, exam only",
+    "why": "follows from judge change"
+   },
+   {
+    "what": "exam scale",
+    "september": "2,250 answers, sequential HF generate",
+    "now": "39,600 answers; batched generation only if the 50-question comparison shows no accuracy difference",
+    "why": "user design"
+   },
+   {
+    "what": "GPU",
+    "september": "RTX A6000, EU-SE-1, pod volume disk",
+    "now": "A40 (preferred) or RTX A6000, 48 GB, CA-MTL-1, network volume; GPU type recorded per run",
+    "why": "no A6000 capacity at the start; EU-SE-1 has no network volumes; no A40 stock on 2026-11-22 (user: A40 or RTX A6000)"
+   },
+   {
+    "what": "exam size",
+    "september": "150 questions",
+    "now": "300 questions (150 + 150)",
+    "why": "user design"
+   },
+   {
+    "what": "vendor request parameters",
+    "september": "Exa type auto + highlights 2000; Serper gl=us, hl=en, autocorrect; Perplexity search_type web + token caps; Keenable snippet cap",
+    "now": "documented defaults only, plus the 5-result / 2,000-character cap and Keenable cards off",
+    "why": "user rule 2026-11-21"
+   }
+  ],
+  "added": [
+   "offline_pool BM25 tool",
+   "cost ledger",
+   "hand-label sheet",
+   "Parallel and Keenable as training backends",
+   "Codex judge runner"
+  ]
+ },
+ "export": {
+  "github_account": "private/config_private.json (export_commit_identity)",
+  "repo": "RLO-252",
+  "visibility": "private",
+  "co_author_lines": false,
+  "license": null,
+  "license_reminder": "remind the user before the repo goes public",
+  "secret_scanning": "enable when the user makes the repo public",
+  "september_derived_code": "include after scrubbing; keep the word September in comments",
+  "reader_facing_prose": "none until the user names a humanizer skill",
+  "commit_identity": {
+   "name": "private/config_private.json (export_commit_identity)",
+   "email": "private/config_private.json (export_commit_identity)",
+   "confirmed_by_user": "2026-11-22",
+   "applies_to": "the export repo only (repo-local git config)"
+  },
+  "allowlist": "private/export/allowlist.proposed.md (questions answered by the user 2026-11-22)",
+  "amendments_log": "added at the freeze, not before",
+  "public_config_drops": [
+   "ChatGPT plan tier"
+  ],
+  "public_config_keeps": [
+   "RunPod data center"
+  ],
+  "codex_cli_pin": "tools/codex/package.json + package-lock.json (@openai/codex 0.171.0, exact)"
+ },
+ "local_paths": "private/local_paths.json",
+ "open": [],
+ "pilot": {
+  "decided": "user, 2026-11-22",
+  "arm": "keenable",
+  "seeds": [
+   20261121,
+   20261122,
+   20261123
+  ],
+  "concurrent_runs": 1,
+  "counts_as_arm": "the 2026-11-23 runs are the real Keenable arm if all three finish cleanly (user, 2026-11-23)",
+  "shakedown_runs": "the 2026-11-22 runs (s20261121 23/30, s20261122 24/30 paused, s20261123 not started) are shakedown runs: kept, disclosed, never counted as the Keenable arm; nothing from them is resumed or reused (user, 2026-11-23)",
+  "from_scratch": "every run starts from update 0; earlier pilot output on the volume is moved aside first, and the pod trainer refuses a non-empty run directory or an already-registered seed",
+  "schedule": "user, 2026-11-23: one run at a time; seeds in order; nothing new starts after any pause or failure",
+  "pairing_note": "one run at a time, so no runs share the pod",
+  "training_only": true,
+  "exam_answers": 0,
+  "gpu": "A40 preferred, RTX A6000 only when no A40 will start (compute.gpu_rule); GPU type recorded per run",
+  "pod": "the existing pod if it starts; otherwise a new pod with the same image digest and network volume (one pod running at a time); the old pod may be terminated only if the volume will not attach while it exists (nothing needed is on its own disk)",
+  "first_pod_steps": [
+   "mv /workspace/rlo-300 /workspace/rlo-252",
+   "push code and train.jsonl",
+   "check train.jsonl against config/questions.manifest.json (ids in order, question_sha256)"
+  ],
+  "caps": {
+   "pod_hours": 90,
+   "pod_hours_counted_from": "the first time a pod reaches RUNNING for this queue attempt, wall clock, including the watchdog test and any stopped time between; a restart under the same settings hash gets what is left of the 90 pod-hours (RUNNING to EXITED, summed over the sessions) from its own first RUNNING",
+   "keenable": "inside the free monthly allowance: 100,000 requests a month (https://docs.keenable.ai/credits.md, read 2026-11-22); the balance last read is in private/config_private.json; pilot maximum 3 runs x 1,920 attempts x 3 searches = 17,280",
+   "note": "raised from 24 to 72 for the whole training queue (user, 2026-11-23); 72 to 90 with one run at a time (user, 2026-11-23: single-run speed on a live vendor not yet measured)"
+  },
+  "keenable_guard": {
+   "max_calls_per_run": 5760,
+   "credits_remaining_floor": 100,
+   "trips_on": [
+    "a response with usage.paid = true",
+    "HTTP 402",
+    "credits_remaining <= floor",
+    "max_calls_per_run"
+   ],
+   "effect": "the next search raises before any request is sent; the run exits (code 4, a vendor stop): Keenable's remaining runs are skipped and the queue goes on (queue.failure_policy)"
+  },
+  "supervisor_stop_before_cap_minutes": 60,
+  "watchdog": {
+   "script": "scripts/pod_watchdog.py",
+   "hard_stop_before_cap_minutes": 10,
+   "grace_after_runs_end_seconds": 2700,
+   "test": "dummy job of 120 s, grace 60 s; the pod must reach EXITED (checked via the API) before the real runs start"
+  },
+  "copy_off": "everything under runs/pilot except checkpoint tensors and optimizer files (the checkpoints' recovery_state.json and trainer_state.json are copied); checked against a SHA-256 manifest written on the pod",
+  "on_pause_or_failure": "superseded by queue.failure_policy (user, 2026-11-24): a failed run is archived and copied off, and the queue goes on; two failed runs in a row stop the queue, copy off, stop the pod, confirm EXITED via the API, write down what happened",
+  "laptop": "caffeinate for the whole run",
+  "report": "operations only: time per update (paired and unpaired stretches separately), searches per attempt across training, null rewards (judge failures), Jev needs_review count per run, updates with no learning signal, failures, pod hours and cost",
+  "reward_numbers": "saved to private/reports/pilot_sealed_rewards.json; not shown to the user until the analysis plan is fixed (user, 2026-11-22)",
+  "gpu_wait": {
+   "interval_minutes": 10,
+   "max_hours": 8,
+   "order": [
+    "NVIDIA A40",
+    "NVIDIA RTX A6000"
+   ],
+   "on_timeout": "stop and write it down"
+  },
+  "a6000_fit_check": {
+   "when": "before the real runs, only on an RTX A6000",
+   "test": "two processes at once, each loads the policy with the LoRA adapter as in training and runs one forward and backward pass with float32 cross-entropy over the full 16,384-token context (the largest the limits allow); peaks overlap by a shared start barrier",
+   "pass": "both finish without a CUDA out-of-memory error: two runs at once",
+   "fail": "one run at a time (no failure)",
+   "report": "A6000 time per update reported separately from A40"
+  },
+  "cut_off_runs": "not resumed tonight; marked incomplete and left for the user"
+ },
+ "queue": {
+  "decided": "user, 2026-11-23: one run at a time",
+  "what": "the whole training queue in one unattended pod session: three Keenable runs, then the other six arms for each seed; training only, no exam answers",
+  "seeds": [
+   20261121,
+   20261122,
+   20261123
+  ],
+  "arms": [
+   "keenable",
+   "exa",
+   "serper",
+   "perplexity",
+   "parallel",
+   "no_search",
+   "offline_pool"
+  ],
+  "every_run": "from update 0; nothing is resumed or reused",
+  "first": {
+   "arm": "keenable",
+   "concurrency": 1,
+   "schedule": "seeds 20261121, 20261122, 20261123 one at a time, in that order",
+   "continue_only_if": "superseded (user, 2026-11-24): a Keenable run that fails is archived and the queue goes on, under queue.failure_policy; exa, serper, perplexity and parallel wait for a first clean run (queue.failure_policy.gate)"
+  },
+  "order": "one run at a time on the pod: the three Keenable runs, then for each seed in order (20261121, 20261122, 20261123): exa, serper, perplexity, parallel, no_search, offline_pool; the next run starts when the current one has ended",
+  "fit_check": {
+   "when": "on the pod, before the first real run (the driver runs it just before the launch check)",
+   "what": "one process: the policy with LoRA as in training, one forward and backward pass over queue.fit_check.tokens tokens (scripts/pod_pilot.py fitcheck)",
+   "min_spare_gib": 4,
+   "spare": "GPU total memory minus (peak PyTorch reserved memory + the process's non-PyTorch memory measured after the model loads), in GiB",
+   "if_not": "stop: no real run starts; copy off, stop the pod, confirm EXITED, tell the user",
+   "tokens": 8192,
+   "tokens_why": "user, 2026-11-23: 8,192 tokens, about 1.8x the longest training sequence seen (4,621 tokens over 3,407 attempts in queue attempt 2); a one-process pass at the full 16,384-token context does not fit an A40 (OOM: 35.31 GiB in use + 9.27 GiB float32 logits > 44.42 GiB, queue attempt 3). Training limits are unchanged (context 16,384); the search caps allow about 12,000-14,500 tokens at most, so a sequence above what fits would crash that run and, by the failure rules, stop the queue (accepted by the user)",
+   "info_tokens": [
+    10240,
+    12288,
+    14336
+   ],
+   "info_tokens_why": "user, 2026-11-24: in the same step, one fresh process at each length after the 8,192-token gate passes; the largest length that completes (and the largest with the minimum spare) is reported; information only, never changes the verdict"
+  },
+  "balance_check": {
+   "rule": "before each vendor's first run, read its balance or allowance from its API if possible; if it clearly cannot cover three runs at 3,000 searches each, skip that vendor and carry on",
+   "read_on": "2026-11-23 (vendor docs)",
+   "keenable": "no balance endpoint; credits_remaining comes back in every search response with the normal key (https://docs.keenable.ai/credits.md); the balance last read (private/config_private.json) is far above 9,000; the run guard stops at paid=true or credits_remaining <= 100",
+   "exa": "not readable: the balance endpoint needs a service-account key, not the API key we hold (https://exa.ai/docs/reference/team-management/get-team-credits.md); runs proceed; HTTP 402 (NO_MORE_CREDITS) stops the run (https://exa.ai/docs/admin/error-codes.md)",
+   "serper": "not readable: no documented balance endpoint (https://serper.dev/); runs proceed; a payment error stops the run",
+   "perplexity": "not readable: no documented balance endpoint (https://docs.perplexity.ai/llms.txt); runs proceed; a payment error stops the run",
+   "parallel": "not readable: the balance endpoint needs an OAuth account token, not the API key we hold (https://docs.parallel.ai/service-api/balance/get-balance); runs proceed; HTTP 402 stops the run (https://docs.parallel.ai/resources/warnings-and-errors.md)"
+  },
+  "per_run_guard": {
+   "max_searches": 5760,
+   "payment_error": "HTTP 402 from any vendor; or HTTP 400/401/403 whose body mentions credit, balance, billing, payment, insufficient, top up, quota or budget; or HTTP 429 whose body mentions credit, balance, billing, payment or insufficient",
+   "max_consecutive_failed_searches": 50,
+   "max_consecutive_failed_searches_why": "the vendor's API failing on 50 searches in a row counts as a vendor-specific failure (added by Claude, 2026-11-23, so a dead API cannot run a whole run on error observations)",
+   "keenable": "also paid=true or credits_remaining <= 100",
+   "action": "stop before the next request; the run ends with exit 4 and is marked incomplete"
+  },
+  "failure_policy": {
+   "decided": "user, 2026-11-24 (training freeze)",
+   "failed_run": "a run that ends for a reason that is not vendor-specific (crash, CUDA out of memory, null-reward pause, any other non-zero exit) is marked failed, its folder is archived as runs/pilot/failed/<arm>-s<seed>.attempt<k> with its own SHA-256 manifest and copied off, and the next run starts; failed attempts are never resumed and never counted",
+   "two_in_a_row": "two failed runs in a row stop the queue: copy off, stop the pod, confirm EXITED; a clean finish resets the count; a vendor stop neither counts nor resets it",
+   "vendor_specific": "exit 4 of a vendor arm (payment error, per-run search cap, Keenable allowance, 50 failed searches in a row): the run is archived, that vendor's remaining runs are skipped, the queue goes on, the same in the Keenable stage as later; not a failed run and not retried",
+   "gate": "no exa, serper, perplexity or parallel run starts until at least one run has finished all 30 updates cleanly; until then those runs wait in queue order and the next other run goes first; replaces 'a Keenable failure ends the queue'",
+   "stopped": "a run ended by the supervisor (deadline or halt request) is archived; it is not a failed run",
+   "retry": {
+    "rule": "after the last run of the queue, each run that failed in this session is retried once, from update 0 in a fresh folder, in the order the failures happened, if the time left before the supervisor deadline is at least the longest clean run of the session (fallback_hours_if_no_clean_run if none); every failure and retry is reported",
+    "fallback_hours_if_no_clean_run": 4
+   },
+   "restart": "started again under the same settings hash, the driver first copies off and hash-checks every run the volume holds, then writes runs/pilot/queue_skip.json with the runs that finished cleanly and match their manifests on the laptop; the supervisor trains only the others, each from update 0 in a fresh folder; any other run folder left on the volume is archived first; the pod-hour cap continues: what is left of the 90 pod-hours (RUNNING to EXITED, summed over the sessions) is counted from the first RUNNING of the restart",
+   "laptop_sleep": "the queue runs on the pod without the laptop: the supervisor applies these rules and the pod watchdog stops the pod (queue end plus queue.caps.watchdog_grace_after_queue_ends_seconds, or the cap); if the laptop was asleep when the pod stopped itself, on waking the driver starts a copy-off session (same GPU rules, no GPU work, its own pod watchdog stops the pod after copy_off_session_watchdog_seconds), copies everything off, checks the hashes, stops the pod, confirms EXITED",
+   "copy_off_session_watchdog_seconds": 2700
+  },
+  "copy_off": "each run is copied off and checked against its own SHA-256 manifest as soon as it ends; everything again at the end",
+  "caps": {
+   "pod_hours": 90,
+   "counted_from": "the first time a pod reaches RUNNING for this queue attempt; a restart under the same settings hash continues the count (queue.failure_policy.restart)",
+   "supervisor_stop_before_cap_minutes": 60,
+   "watchdog_hard_stop_before_cap_minutes": 10,
+   "watchdog_grace_after_queue_ends_seconds": 2700
+  },
+  "end": "stop the pod and confirm EXITED via the API; start nothing else; no exam answers",
+  "report": "operations only, per run: needs_review count, time per update, peak GPU memory, search calls; reward and accuracy numbers sealed",
+  "concurrency": 1,
+  "per_seed_order": [
+   "exa",
+   "serper",
+   "perplexity",
+   "parallel",
+   "no_search",
+   "offline_pool"
+  ],
+  "peak_gpu_memory": "each update_completed trace event carries the peak PyTorch allocated and reserved GPU memory (GiB) for that update (peak counter reset after each update); the operations report shows the maximum per run",
+  "memory_allocator": "no allocator setting (PYTORCH_CUDA_ALLOC_CONF unset), by the user's instruction",
+  "setup_watchdog_hours": 4,
+  "setup_watchdog_why": "user, 2026-11-24 (the laptop may sleep): during the setup steps of each pod session (before the watchdog test, and before the queue), a pod watchdog stops the pod 4 h after it starts unless the laptop releases it just before the next watchdog takes over"
+ }
+}

@@ -1,0 +1,12 @@
+# gitleaks: all default rules, plus three narrow exemptions for known false positives.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "SHA-256 hex digests (file and model manifests) and the two fake keys used in tests"
+regexTarget = "secret"
+regexes = [
+  '''^[0-9a-f]{64}$''',
+  '''^rpa_TEST_never_logged_123$''',
+  '''^ts-test-key-NEVER-LOGGED-999$''',
+]

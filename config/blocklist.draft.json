@@ -1,0 +1,260 @@
+{
+ "version": "draft-1",
+ "created": "2026-11-20",
+ "status": "approved by user 2026-11-21: tiers A + B (decision 6); report blocked hits per backend split by tier",
+ "applies": "after the API returns, to the top-5 window, identically for every backend; matching = host equals pattern host or is a subdomain of it; a pattern with a path also needs the URL path to start with it at a segment boundary",
+ "evidence": "inventory/leak_audit_september.json (September v1+v2+pilots: 8,619 searches, 42,809 delivered results). Counts below are delivered results in September logs.",
+ "rules": [
+  {
+   "pattern": "huggingface.co",
+   "tier": "A",
+   "reason": "dataset host; 15 verbatim question reproductions (dataset viewers incl. hotpot_qa / musique mirrors)",
+   "sept_hits": 21
+  },
+  {
+   "pattern": "hf.co",
+   "tier": "A",
+   "reason": "Hugging Face short domain",
+   "sept_hits": 0
+  },
+  {
+   "pattern": "hf.space",
+   "tier": "A",
+   "reason": "Hugging Face Spaces",
+   "sept_hits": 0
+  },
+  {
+   "pattern": "github.com",
+   "tier": "A",
+   "reason": "code host; 2 verbatim reproductions; dataset files (e.g. results/*/hotpotqa.json)",
+   "sept_hits": 6
+  },
+  {
+   "pattern": "githubusercontent.com",
+   "tier": "A",
+   "reason": "raw GitHub files",
+   "sept_hits": 0
+  },
+  {
+   "pattern": "github.io",
+   "tier": "A",
+   "reason": "GitHub Pages, incl. hotpotqa.github.io",
+   "sept_hits": 8
+  },
+  {
+   "pattern": "kaggle.com",
+   "tier": "A",
+   "reason": "dataset host",
+   "sept_hits": 1
+  },
+  {
+   "pattern": "arxiv.org",
+   "tier": "A",
+   "reason": "paper site; 2 verbatim reproductions (example tables)",
+   "sept_hits": 3
+  },
+  {
+   "pattern": "alphaxiv.org",
+   "tier": "A",
+   "reason": "arXiv mirror; 3 verbatim reproductions",
+   "sept_hits": 15
+  },
+  {
+   "pattern": "ar5iv.org",
+   "tier": "A",
+   "reason": "arXiv HTML mirror",
+   "sept_hits": 0
+  },
+  {
+   "pattern": "aclanthology.org",
+   "tier": "A",
+   "reason": "paper site; 3 verbatim reproductions",
+   "sept_hits": 11
+  },
+  {
+   "pattern": "aclweb.org",
+   "tier": "A",
+   "reason": "older ACL paper host",
+   "sept_hits": 0
+  },
+  {
+   "pattern": "researchgate.net",
+   "tier": "B",
+   "reason": "paper aggregator (no reproduction observed)",
+   "sept_hits": 44
+  },
+  {
+   "pattern": "academia.edu",
+   "tier": "B",
+   "reason": "paper aggregator (no reproduction observed)",
+   "sept_hits": 42
+  },
+  {
+   "pattern": "dl.acm.org",
+   "tier": "B",
+   "reason": "paper site (no reproduction observed)",
+   "sept_hits": 22
+  },
+  {
+   "pattern": "ieeexplore.ieee.org",
+   "tier": "B",
+   "reason": "paper site (no reproduction observed)",
+   "sept_hits": 6
+  },
+  {
+   "pattern": "semanticscholar.org",
+   "tier": "B",
+   "reason": "paper site",
+   "sept_hits": 0
+  },
+  {
+   "pattern": "openreview.net",
+   "tier": "B",
+   "reason": "paper site",
+   "sept_hits": 0
+  },
+  {
+   "pattern": "paperswithcode.com",
+   "tier": "B",
+   "reason": "dataset/paper portal",
+   "sept_hits": 0
+  },
+  {
+   "pattern": "proceedings.neurips.cc",
+   "tier": "B",
+   "reason": "paper site",
+   "sept_hits": 0
+  },
+  {
+   "pattern": "papers.nips.cc",
+   "tier": "B",
+   "reason": "paper site",
+   "sept_hits": 0
+  },
+  {
+   "pattern": "proceedings.mlr.press",
+   "tier": "B",
+   "reason": "paper site",
+   "sept_hits": 0
+  },
+  {
+   "pattern": "jmlr.org",
+   "tier": "B",
+   "reason": "paper site",
+   "sept_hits": 0
+  },
+  {
+   "pattern": "ojs.aaai.org",
+   "tier": "B",
+   "reason": "paper site",
+   "sept_hits": 0
+  },
+  {
+   "pattern": "emergentmind.com",
+   "tier": "B",
+   "reason": "paper aggregator",
+   "sept_hits": 0
+  },
+  {
+   "pattern": "catalyzex.com",
+   "tier": "B",
+   "reason": "paper aggregator",
+   "sept_hits": 0
+  },
+  {
+   "pattern": "scholar.archive.org",
+   "tier": "B",
+   "reason": "paper archive",
+   "sept_hits": 0
+  },
+  {
+   "pattern": "themoonlight.io",
+   "tier": "B",
+   "reason": "paper summaries",
+   "sept_hits": 0
+  },
+  {
+   "pattern": "gitee.com",
+   "tier": "B",
+   "reason": "code mirror",
+   "sept_hits": 0
+  },
+  {
+   "pattern": "gitlab.com",
+   "tier": "B",
+   "reason": "code host",
+   "sept_hits": 0
+  },
+  {
+   "pattern": "gitcode.com",
+   "tier": "B",
+   "reason": "code mirror",
+   "sept_hits": 0
+  },
+  {
+   "pattern": "deepwiki.com",
+   "tier": "B",
+   "reason": "repository mirror",
+   "sept_hits": 0
+  },
+  {
+   "pattern": "sourceforge.net",
+   "tier": "B",
+   "reason": "code host",
+   "sept_hits": 0
+  },
+  {
+   "pattern": "zenodo.org",
+   "tier": "B",
+   "reason": "dataset host",
+   "sept_hits": 0
+  },
+  {
+   "pattern": "figshare.com",
+   "tier": "B",
+   "reason": "dataset host",
+   "sept_hits": 0
+  },
+  {
+   "pattern": "data.world",
+   "tier": "B",
+   "reason": "dataset host",
+   "sept_hits": 0
+  },
+  {
+   "pattern": "modelscope.cn",
+   "tier": "B",
+   "reason": "dataset/model mirror",
+   "sept_hits": 0
+  },
+  {
+   "pattern": "opendatalab.com",
+   "tier": "B",
+   "reason": "dataset mirror",
+   "sept_hits": 0
+  },
+  {
+   "pattern": "dagshub.com",
+   "tier": "B",
+   "reason": "dataset host",
+   "sept_hits": 0
+  },
+  {
+   "pattern": "curtis.ml.cmu.edu",
+   "tier": "B",
+   "reason": "original HotpotQA download host",
+   "sept_hits": 0
+  },
+  {
+   "pattern": "tensorflow.org/datasets",
+   "tier": "B",
+   "reason": "TFDS catalog pages (hotpot_qa)",
+   "sept_hits": 0
+  }
+ ],
+ "not_blocked_reported_only": {
+  "general_publishers": "cambridge.org 37, nih.gov 35, tandfonline.com 17, wiley.com 14, jstor.org 13, sciencedirect.com 10, oup.com 6, springer.com 3, mdpi.com 2, nature.com 1 (topical pages, 0 reproductions)",
+  "residual_reproduction_not_caught": "1 result: a paper PDF on a university personal page (cs.unc.edu); a domain rule cannot catch it without blocking a whole university"
+ },
+ "proposed_diagnostic": "log (do not filter) a per-result flag when the normalized question text appears verbatim in the delivered title+text"
+}

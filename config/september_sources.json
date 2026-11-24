@@ -1,0 +1,42 @@
+{
+ "copied_verbatim": {
+  "rlo/rl/model.py": {
+   "source": "improving-rl/src/rl_search/model.py",
+   "sha256": "ae93dc96b4dd5e7983d981bbad6fd7f066a345be66fde0f43e3bface872348e9"
+  },
+  "config/september/requirements-linux-py311-cu128.lock.txt": {
+   "source": "improving-rl/configs/requirements-linux-py311-cu128.lock.txt",
+   "sha256": "cd4bc6790919ca2bc932adbc7d92af282f91560e79486a0b599fde952046b132"
+  },
+  "config/september/requirements-linux-py311-cu128.pip.txt": {
+   "source": "improving-rl/configs/requirements-linux-py311-cu128.pip.txt",
+   "sha256": "a89f92647f99037997ce0b70ee66263c91e0300f57c2884130f46cd00f38525d"
+  },
+  "config/september/pod-model-manifest.json": {
+   "source": "improving-rl/configs/pod-model-manifest.json",
+   "sha256": "c946344dc400a468c5d00b2491a0cca69978c88b73dc7d3011efbefbe1e0be17"
+  }
+ },
+ "ported": {
+  "rlo/data/families.py": {
+   "source": "improving-rl/src/rl_search/formal_data.py",
+   "source_sha256": "3efd6fa2a27924911eb3b03c578b5524ed077528b2e8656665a37b03f3bf7f71",
+   "note": "ported functions, verified identical by tests/test_sampler.py"
+  },
+  "rlo/judges/rubric.py": {
+   "source": "improving-rl/tools/jev_second_judge_v2_001/adapter.py",
+   "source_sha256": "05b04e2a8e0c6d15d611cf1c25d5350500fd07b74c5157514ba5b47eedfee9b5",
+   "note": "RUBRIC_TEXT/CRITERIA identical, verified by tests/test_jev.py"
+  },
+  "rlo/rl/rollout.py": {
+   "source": "improving-rl/src/rl_search/rollout_002.py",
+   "source_sha256": "13f711cdbf233e87afb0b35d36f0bb443e54ee3dbbd405fa13bbad3444b80b16",
+   "note": "prompts identical (tests/test_rollout.py); changes listed in CHANGES_FROM_SEPTEMBER.json"
+  },
+  "rlo/data/sampler.py": {
+   "source": "improving-rl/tools/formal_v2_001/data_v2.py",
+   "source_sha256": "ce308cf595210e04bfdc1d8836b2c3d1df1494b3e9f5d1fe8932f9982072935b",
+   "note": "interleave_training logic reused"
+  }
+ }
+}

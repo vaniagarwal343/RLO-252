@@ -1,0 +1,5 @@
+#!/bin/sh
+# Runs gitleaks over the full history before every push; a finding blocks the push.
+# Enable with: git config core.hooksPath .githooks
+command -v gitleaks >/dev/null 2>&1 || { echo "pre-push: gitleaks not installed; push blocked" >&2; exit 1; }
+exec gitleaks git --redact --no-banner .
