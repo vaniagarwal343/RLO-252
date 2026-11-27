@@ -730,3 +730,167 @@ def test_setup_watchdog_exits_on_release_without_stopping(tmp_path, monkeypatch)
 def test_copy_off_watchdog_stops_without_a_supervisor():
     assert W.decide(now=2800, hard_deadline=1e9, grace=2700, done_epoch=None, supervisor_alive=False,
                     supervisor_gone_since=0) == (True, "supervisor gone without a done file for 2800 s")
+
+
+def test_copy_filter_keeps_what_the_pod_manifest_keeps():
+    """The pod's manifest keeps recovery_state.json and trainer_state.json at any depth under checkpoints/, including
+    checkpoints/trainer_state.json itself (missed on 2026-11-24 by a filter that only matched checkpoints/*/)."""
+    import pilot as D
+    for name in P.COPY_KEEP_IN_CHECKPOINTS:
+        assert f"--include=checkpoints/{name}" in D.COPY_FILTER
+        assert f"--include=checkpoints/**/{name}" in D.COPY_FILTER
+    assert D.COPY_FILTER.index("--exclude=checkpoints/**") > max(
+        D.COPY_FILTER.index(f"--include=checkpoints/{n}") for n in P.COPY_KEEP_IN_CHECKPOINTS)
+    assert P.COPY_SKIP_DIRS == ("checkpoints",)
+
+
+def _poll_setup(monkeypatch, tmp_path, statuses):
+    import pilot as D
+    monkeypatch.setattr(D.time, "sleep", lambda s: None)
+    monkeypatch.setattr(D, "pstate", lambda: {"cap_epoch": 1e12})
+    monkeypatch.setattr(D, "log", lambda m: None)
+    monkeypatch.setattr(D, "pull_completed", lambda: None)
+    seq = iter(statuses)
+
+    def status():
+        s = next(seq)
+        if isinstance(s, Exception):
+            raise s
+        return s
+    monkeypatch.setattr(D, "pod_status", status)
+    done = json.dumps({"ok": True, "reason": "queue finished", "runs": {"a": {}}})
+    monkeypatch.setattr(D.S, "ssh", lambda *a, **k: SimpleNamespace(returncode=0, stdout=done + "\n===\n"))
+    return D
+
+
+def test_poll_survives_a_runpod_api_blip(monkeypatch, tmp_path):
+    """2026-11-25: one RunPod API connection error after a laptop wake must not end the queue."""
+    D = _poll_setup(monkeypatch, tmp_path, [RuntimeError("connection_error"), "RUNNING"])
+    assert D.poll_runs()["reason"] == "queue finished"
+
+
+def test_poll_keeps_waiting_through_a_long_outage(monkeypatch, tmp_path):
+    """Laptop offline for hours: the laptop never ends the queue; it waits and picks up again."""
+    D = _poll_setup(monkeypatch, tmp_path, [RuntimeError("connection_error")] * 40 + ["RUNNING"])
+    assert D.poll_runs()["reason"] == "queue finished"
+
+
+def test_poll_keeps_waiting_through_ssh_failures(monkeypatch, tmp_path):
+    D = _poll_setup(monkeypatch, tmp_path, ["RUNNING"] * 20)
+    calls = {"n": 0}
+    done = json.dumps({"ok": True, "reason": "queue finished", "runs": {"a": {}}})
+
+    def ssh(*a, **k):
+        calls["n"] += 1
+        return SimpleNamespace(returncode=255 if calls["n"] <= 12 else 0, stdout=done + "\n===\n")
+    monkeypatch.setattr(D.S, "ssh", ssh)
+    assert D.poll_runs()["reason"] == "queue finished"
+
+
+def test_poll_survives_a_hung_ssh(monkeypatch, tmp_path):
+    """2026-11-26: an ssh poll that hung past its timeout raised TimeoutExpired and ended the laptop driver."""
+    import subprocess
+    D = _poll_setup(monkeypatch, tmp_path, ["RUNNING"] * 5)
+    calls = {"n": 0}
+    done = json.dumps({"ok": True, "reason": "queue finished", "runs": {"a": {}}})
+
+    def ssh(*a, **k):
+        calls["n"] += 1
+        if calls["n"] <= 2:
+            raise subprocess.TimeoutExpired(["ssh"], 120)
+        return SimpleNamespace(returncode=0, stdout=done + "\n===\n")
+    monkeypatch.setattr(D.S, "ssh", ssh)
+    assert D.poll_runs()["reason"] == "queue finished"
+
+
+def _end_setup(monkeypatch, tmp_path):
+    import pilot as D
+    events = []
+    monkeypatch.setattr(D, "LOCAL_OUT", tmp_path)
+    monkeypatch.setattr(D, "log", lambda m: events.append(m))
+    monkeypatch.setattr(D.time, "sleep", lambda s: None)
+    monkeypatch.setattr(D, "stop_pod_confirmed", lambda *a: events.append("STOP") or "EXITED")
+    monkeypatch.setattr(D, "record_pod_seconds", lambda: None)
+    monkeypatch.setattr(D, "pull", lambda: events.append("PULL"))
+    monkeypatch.setattr(D.subprocess, "run", lambda *a, **k: None)
+    monkeypatch.setattr(D.S, "ssh", lambda cmd, **k: events.append("SSH " + cmd) or SimpleNamespace(returncode=0,
+                                                                                                      stdout=""))
+    return D, events
+
+
+def test_driver_error_while_watching_leaves_the_pod_training(monkeypatch, tmp_path):
+    D, events = _end_setup(monkeypatch, tmp_path)
+    D.WATCHING["on"] = True
+    try:
+        out = D.driver_error(RuntimeError("boom"), "runs", {"ok": False})
+        D.driver_end("runs", out)
+    finally:
+        D.WATCHING["on"] = False
+    assert out["left_running"] is True
+    assert "STOP" not in events and not any("halt_request" in e for e in events)
+
+
+def test_driver_error_before_watching_still_halts_and_stops(monkeypatch, tmp_path):
+    D, events = _end_setup(monkeypatch, tmp_path)
+    out = D.driver_error(RuntimeError("boom"), "runs", {"ok": False})
+    D.driver_end("runs", out)
+    assert any("halt_request" in e for e in events) and "STOP" in events
+
+
+def test_attach_to_a_pod_that_stopped_itself_copies_off(monkeypatch, tmp_path):
+    D, events = _end_setup(monkeypatch, tmp_path)
+    h = json.loads((Path(D.ROOT) / "config" / "settings.sha256.json").read_text())["sha256"]
+    monkeypatch.setattr(D, "settings_hash", lambda root: {"sha256": h})
+    monkeypatch.setattr(D, "pstate", lambda: {"settings_sha256": h, "queue_started_epoch": 1.0})
+    monkeypatch.setattr(D, "pod_status", lambda: "EXITED")
+    seen = {}
+
+    def fq(session, root, outcome=None):
+        seen["outcome"] = outcome
+        return {"ok": True, "reason": "queue finished", "copied_off": True}, "copy_off"
+    monkeypatch.setattr(D, "finish_queue", fq)
+    D.attach()
+    assert seen["outcome"]["pod_already_stopped"] is True
+    assert "STOP" in events   # the copy-off session's pod is stopped and confirmed at the end
+
+
+def test_gpu_wait_window_is_fresh_for_each_pod_start(monkeypatch, tmp_path):
+    """2026-11-26: a wait window left from an earlier session ended a restart at once ('within 8 hours')."""
+    import pilot as D
+    st = {"wait_started_epoch": 1.0, "sessions": []}
+    monkeypatch.setattr(D, "pstate", lambda: st)
+    monkeypatch.setattr(D, "psave", lambda s: None)
+    monkeypatch.setattr(D, "log", lambda m: None)
+    monkeypatch.setattr(D, "stock", lambda: {})
+    tries = {"n": 0}
+
+    def acquire():
+        tries["n"] += 1
+        if tries["n"] >= 3:
+            raise StopIteration("stop the test after two waits")
+        return None
+    monkeypatch.setattr(D, "acquire_once", acquire)
+    monkeypatch.setattr(D.time, "sleep", lambda s: None)
+    with pytest.raises(StopIteration):
+        D.start_pod("runs")
+    assert tries["n"] == 3 and st["wait_started_epoch"] > 1.0
+
+
+def test_report_queue_history_covers_every_supervisor_session(tmp_path):
+    import pilot_report as R
+    (tmp_path / "supervisor_events.log").write_text("\n".join([
+        "2026-11-24T04:01:30Z start queue seeds=[1] concurrency=1",
+        "2026-11-26T00:34:02Z a-s1 failed (exit 3, paused_null_rewards); archived as failed/a-s1.attempt1",
+        "2026-11-26T00:35:43Z b-s1 failed (exit 3, paused_null_rewards); archived as failed/b-s1.attempt1",
+        "2026-11-26T00:35:43Z a-s1 not retried: queue stopped (two failed runs in a row)",
+        "2026-11-26T00:35:43Z b-s1 not retried: queue stopped (two failed runs in a row)",
+        "2026-11-26T01:20:01Z start queue seeds=[1] concurrency=1 finished_earlier=[]",
+        "2026-11-26T06:23:24Z a-s1 finished cleanly (exit 0); manifest 21 files",
+    ]) + "\n")
+    h = R.queue_history(tmp_path, ["a-s1"])
+    assert h["sessions"] == 2
+    assert [(f["run"], f["session"], f["archived_as"]) for f in h["failures"]] == [
+        ("a-s1", 1, "failed/a-s1.attempt1"), ("b-s1", 1, "failed/b-s1.attempt1")]
+    assert [(r["run"], r["decision"][:11]) for r in h["retries"]] == [("a-s1", "not retried"), ("b-s1", "not retried")]
+    assert h["trained_again_after_restart"] == ["a-s1"]
+    assert R.queue_history(tmp_path / "missing")["failures"] == []

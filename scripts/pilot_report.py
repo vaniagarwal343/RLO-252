@@ -132,9 +132,12 @@ def run_metrics(run_dir):
     paid = 0
     remaining = None
     for r in search_rows:
+        u = r.get("vendor_usage") or "{}"
         try:
-            u = json.loads(r.get("vendor_usage") or "{}")
+            u = json.loads(u) if isinstance(u, str) else u
         except ValueError:
+            u = {}
+        if not isinstance(u, dict):   # some vendors report usage as a list (seen 2026-11-26); only Keenable's has "paid"
             u = {}
         paid += int(u.get("paid") is True)
         if isinstance(r.get("vendor_credits_remaining"), (int, float)):
@@ -199,6 +202,28 @@ def pod_time(state_path):
             "a6000_fitcheck": ps.get("a6000_fitcheck")}
 
 
+_FAILED_EVENT = re.compile(r"^(\S+) (\S+) failed \((.*)\); archived as (\S+)$")
+_RETRY_EVENT = re.compile(r"^(\S+) (\S+) ((?:not )?retried: .*)$")
+
+
+def queue_history(pod_dir, clean_runs=()):
+    """Failures and retry decisions over the WHOLE queue, every supervisor session, from supervisor_events.log
+    (supervisor_done.json holds only the last session). A failed run that finished cleanly in a later session is
+    listed as trained again after a restart."""
+    log = Path(pod_dir) / "supervisor_events.log"
+    lines = log.read_text(encoding="utf-8").splitlines() if log.exists() else []
+    session, failures, retries = 0, [], []
+    for line in lines:
+        if " start queue " in line:
+            session += 1
+        if m := _FAILED_EVENT.match(line):
+            failures.append({"utc": m[1], "run": m[2], "detail": m[3], "archived_as": m[4], "session": session})
+        elif m := _RETRY_EVENT.match(line):
+            retries.append({"utc": m[1], "run": m[2], "decision": m[3], "session": session})
+    trained_again = sorted({f["run"] for f in failures} & set(clean_runs))
+    return {"sessions": session, "failures": failures, "retries": retries, "trained_again_after_restart": trained_again}
+
+
 def main(pilot_dir):
     pilot_dir = Path(pilot_dir)
     pod_dir = pilot_dir / "pod"
@@ -241,6 +266,7 @@ def main(pilot_dir):
     jev_tokens = sum(r["jev_input_tokens"] for r in runs.values())
     report = {
         "outcome": outcome, "supervisor": supervisor, "runs": runs, "archived_attempts": attempts, "pod": pod,
+        "queue_history": queue_history(pod_dir, [n for n, r in runs.items() if r["status"].get("state") == "finished"]),
         "fitcheck": _state(ROOT / "private" / "runpod" / "pilot_state.json").get("fitcheck"),
         "restarts": _state(ROOT / "private" / "runpod" / "pilot_state.json").get("restart_skips", []),
         "seconds_per_update_by_gpu": {g: summarize(v) for g, v in by_gpu.items()},
@@ -285,10 +311,14 @@ def markdown(rep):
     L += ["Search calls per run (all arms): " + "; ".join(f"{n}: {r['search_calls']}" for n, r in rep["runs"].items()),
           ""]
     sup = rep.get("supervisor") or {}
-    L += ["Failed runs (archived, never counted): " + ("; ".join(
-        f"{f['run']} attempt {f['attempt']}: exit {f['exit']}, {f['state']}, {str(f.get('error'))[:160]} "
-        f"-> {f['archived_as']}" for f in sup.get("failures", [])) or "none"), ""]
-    L += ["Retries: " + ("; ".join(f"{k}: {v}" for k, v in sup.get("retries", {}).items()) or "none"), ""]
+    qh = rep.get("queue_history") or {}
+    L += [f"Failed runs (archived, never counted; whole queue, {qh.get('sessions', 0)} supervisor session(s)): " + ("; ".join(
+        f"{f['run']} (session {f['session']}, {f['utc']}): {f['detail']} -> {f['archived_as']}"
+        for f in qh.get("failures", [])) or "none"), ""]
+    L += ["Retries (whole queue): " + ("; ".join(
+        f"{r['run']} (session {r['session']}, {r['utc']}): {r['decision']}" for r in qh.get("retries", [])) or "none")
+          + "; trained again from update 0 after a restart: " + (", ".join(qh.get("trained_again_after_restart", []))
+                                                                   or "none"), ""]
     if sup.get("finished_earlier") or sup.get("archived_leftovers") or rep.get("restarts"):
         L += [f"Restart: finished earlier and not trained again: {sup.get('finished_earlier')}; leftovers archived: "
               f"{sup.get('archived_leftovers')}; skip lists written: {rep.get('restarts')}", ""]

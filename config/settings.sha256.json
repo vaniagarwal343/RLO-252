@@ -1,9 +1,9 @@
 {
- "sha256": "bebb1c49f924b3f48e25a0342bf004ef180cfe0887227352554ce3507c93855f",
+ "sha256": "0021d6ee3d90f2deb4a4b604dc98795b03710816114dda6c0d4436b13f93aa1e",
  "files": {
   "config/blocklist.draft.json": "3648a9bf57e6b7f6b0f53c770abd683938a0893a97adb313f0110873e2a1b40c",
   "config/questions.manifest.json": "b38b2c319c444638af9f001f74b08add1df252321faa97996016206ea2195dda",
-  "config/rlo.draft.json": "d6adfafff3bbf9de54f88976b18bf09bbe8eeb98f77bfa5d456a6cf7c710a460",
+  "config/rlo.draft.json": "9ae26758f829ceecd6b77d5439f1b3ffe54e638a7a7ceb6d072870c333d5bf9b",
   "config/screen/question_screen.formal-002.txt": "01744a5b978eb116dee8bfb0b1ae547475af9a89d16d1214b5c6aea746678293",
   "config/screen/question_screen2.codex-001.txt": "add40c8be7afeef6781af0169ca5da1eda9fc80f57dfc19a603f9d327baadbb0",
   "config/screen/question_screen2.codex-002.txt": "0f3541495f3b41585a9d2e16e1b09470361f36340613a5a9ba10263c51647dbd",
@@ -23,6 +23,7 @@
   "rlo/jsonlog.py": "a47d026d484897bec686ed0f4794169940322b5d4f7036f3f2d27e21e2feb80f",
   "rlo/judges/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "rlo/judges/codex.py": "a47d20d2132fe6c5c9423797c68ed7e4f2bd05ab1fc3ceb9c32a0369fab5ef67",
+  "rlo/judges/exact_match.py": "8a14d6518af31e26aceff68c576c4cf42289c040bf6bf43e383b294a1e0b6e70",
   "rlo/judges/jev.py": "acd6f1970c2dece30bca887ebd021074738d62fcec0c0fed2e79348ac40e973c",
   "rlo/judges/rubric.py": "72ba1b134facce9a6646ce9debdcc934cbc8d789b701110c0afdccaa3b142e45",
   "rlo/labeling/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -30,7 +31,8 @@
   "rlo/ledger.py": "69b5f30327bb9f130849a4d4805ff2b92e380f99acd0d64a2201d82b0259a857",
   "rlo/rl/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "rlo/rl/batched.py": "ebd66b22d1ab9d4a46ce9e1679a59e3c93a5fcb6cee44d8e0b73ee3c573f2daa",
-  "rlo/rl/exam.py": "8f9bccdd7ba9e6c3eb0245b02f0ea90fe4b8ce837f8607087fed2c508f78609f",
+  "rlo/rl/exam.py": "5107c6f2f97a91f45b3b940be48ff784f8be67306790d8c17a88b8bc961a9f4d",
+  "rlo/rl/exam_grading.py": "434dab2ea76c8db77f42f5a0264a3062c811bd23a8d42eb3345fdd9874bac26e",
   "rlo/rl/jev_judge.py": "a9cac2da2fa21d50c568d2e94a55f93a17bdae8d3e6b0e128c60712ad3d43e43",
   "rlo/rl/model.py": "ae93dc96b4dd5e7983d981bbad6fd7f066a345be66fde0f43e3bface872348e9",
   "rlo/rl/rollout.py": "61a666885711edac0951e183cdfbb3225aabb46f0a96d7bedb9ad93fb346c043",
@@ -41,6 +43,7 @@
   "rlo/search/offline_pool.py": "9789e3646104da8aef9d69cb85c41b5d7b33094683053099d3c24806ce936309",
   "rlo/search/vendors.py": "d50e4a173fc72ecbffbc9002f8dc7e66fd6856aec6af8553ae4a4bb04d598a7b",
   "rlo/search/wrapper.py": "55a94c265f2068efbb68a486f41872327132c579ea411fb3e7038b49f049d0ce",
+  "scripts/pod_exam.py": "4f81c22cd4ec2a9d226f4d70e396ad22c404fe31f82830ce21db10d1faa3bd97",
   "scripts/pod_pilot.py": "f430f2e52bd69814a95840d82efb5be52676235cc7ab6047334e48430362a733",
   "scripts/pod_stage2.py": "b90b866b1d75a66dd40943152344f76758db4d464e61031f0dcaa2aed193b043",
   "scripts/pod_watchdog.py": "7ceae0e8bc21a866ae95bfed99c06728101570cbd199b9d380bc9f8254d405ce"

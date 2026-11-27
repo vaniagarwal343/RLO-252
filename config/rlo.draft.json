@@ -1,8 +1,8 @@
 {
  "schema_version": 2,
  "name": "RLO-252 (working name)",
- "status": "draft",
- "frozen": false,
+ "status": "frozen",
+ "frozen": true,
  "policy": {
   "model": "Qwen/Qwen3-4B-Instruct-2507",
   "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
@@ -220,7 +220,109 @@
    "reporting": "counted and reported separately",
    "decided": "user, 2026-11-22"
   },
-  "reporting": "results per dataset and pooled (126 HotpotQA + 126 MuSiQue)"
+  "reporting": "results per dataset and pooled (126 HotpotQA + 126 MuSiQue)",
+  "seed": 20261127,
+  "seed_use": "per-answer seed = September's evaluation seed rule with exam.seed: the first four SHA-256 bytes, big endian, of the compact JSON [exam.seed, \"exam\", dataset, question_id, 0] (rlo/rl/exam.py exam_attempt_seed; September: src/rl_search/experiment_003.py _seed). It excludes the model and the condition, so every model shares the seed on a question under every condition; generation adds the assistant turn index. The smoke test uses the split \"training\"",
+  "model_label": "untrained for the base model; <arm>-s<seed> (the training run's name) for a trained model. An exam row's arm is the exam condition and its seed the per-attempt seed; the training arm and seed are only in model_label",
+  "models_examined": "the clean runs in private/reports/clean_runs.json (21 of 21: 30/30 updates, settings bebb1c49, jev-1.13.0, NVIDIA A40) plus the untrained model",
+  "sampling": {
+   "temperature": 1.0,
+   "top_p": 1.0,
+   "top_k": 0,
+   "basis": "September's exam decoding (configs/protocol.formal-003.frozen.json evaluation.decoding: 'The same generation_and_search configuration as training': do_sample, temperature 1.0, top_p 1, top_k 0, repetition_penalty 1.0); also training's settings and Stage 2's 50-question comparison",
+   "decided": "user, 2026-11-27"
+  },
+  "limits": "training.limits: 3 searches, 4 assistant turns, 1,024 tokens per turn, 4,096 per answer, 16,384 context",
+  "batched_batch_size": 25,
+  "batched_batch_size_basis": "Stage 2's 50-question no_search comparison ran batches of 25 (one sampling seed per batch call, so the batch size is fixed in advance)",
+  "gate": {
+   "rule": "no exam question is answered until analysis/analysis.sha256.json exists and covers 252 exam questions",
+   "where": "rlo/rl/exam.py check_exam_gate in every run_exam_cell call, and scripts/pod_exam.py before any model loads",
+   "test": "tests/test_exam.py"
+  },
+  "grading": {
+   "every_row": "Jev, Codex and normalized exact match grade every exam row; a row without a final answer is graded with an empty candidate answer (the rubric: incorrect)",
+   "code": "rlo/rl/exam_grading.py",
+   "codex": "batches of judges.codex.batch_size (10: the batch rule's 40-answer check matched 40 of 40 in Stage 2), shuffled with exam.seed, opaque case IDs, the four rubric fields only (judges.blind_to_arm); a failed batch is graded again; a usage limit pauses grading",
+   "jev": "one case per call, judges.jev.retries; a failure after retries is a null Jev grade, logged and counted",
+   "row_format": "rlo/rl/exam.py KEEP fields + model_label, condition, mode; the grading step adds jev {choice, p_chosen, probabilities, confidence, model, attempts} or null, codex {verdict, reason}, exact_match true/false/null (analysis plan 0.12)",
+   "replaces": "route_for_codex (Codex for Jev's low-confidence rows plus a 10% sample), removed"
+  },
+  "search_ledger": {
+   "stage": "exam (smoke test: preflight)",
+   "where": "ledger.jsonl with each stage's outputs (run_id = model label, seed = exam.seed), appended unchanged to ledger/cost_ledger.jsonl",
+   "tiers": "blocked_a and blocked_b per search call (rlo/search/wrapper.py, blocklist tiers), reported per backend by the analysis; calls missing the fields are counted"
+  },
+  "keenable_guard": {
+   "credits_remaining_floor": 100,
+   "trips_on": [
+    "a response with usage.paid = true",
+    "HTTP 402",
+    "credits_remaining <= floor"
+   ],
+   "effect": "the next search raises before any request is sent; the stage stops (exit 4) and the user decides",
+   "allowance_check": "Keenable credits_remaining last seen after training: in private/reports/pilot_operations.md; the checkpoint needs at most 4 x 252 x 3 = 3,024 calls"
+  },
+  "search_guard": {
+   "applies_to": "every live-search condition (scripts/pod_pilot.py VendorGuard, unchanged)",
+   "payment_error": "queue.per_run_guard.payment_error",
+   "max_consecutive_failed_searches": 50,
+   "effect": "stop before the next request; the stage stops (exit 4) and the user decides",
+   "max_searches_per_condition": 16632,
+   "shared": "one guard per live condition, shared by every model answering under it"
+  },
+  "checkpoint": {
+   "first_stage": true,
+   "models": [
+    "keenable-s20261121",
+    "keenable-s20261122",
+    "keenable-s20261123",
+    "untrained"
+   ],
+   "conditions": [
+    "keenable",
+    "no_search"
+   ],
+   "answers": 2016,
+   "paid_search_calls": 0,
+   "keenable_calls_max": 3024,
+   "decision_record": "checkpoint_decision.json (date, decision, reason) before any further exam answer",
+   "answers_kept": "part of the final exam, not regenerated; the report says they were produced first",
+   "decided": "user, 2026-11-24 (analysis plan section 4)"
+  },
+  "smoke_test": {
+   "models": [
+    "untrained",
+    "keenable-s20261121"
+   ],
+   "conditions": "exam.conditions",
+   "questions": 5,
+   "question_set": "training questions only: the first 5 of training_order(train, exam.seed)",
+   "ledger_stage": "preflight",
+   "pod_hours": 1,
+   "outputs": "scratch, deleted afterwards; ledger rows kept as preflight",
+   "decided": "user, 2026-11-27"
+  },
+  "outputs": {
+   "volume_root": "/workspace/rlo-252/exam_outputs",
+   "stage_folder": "<volume_root>/<stage>: new, append-only; stage.json (written once) fixes the plan; nothing else on the volume is written",
+   "laptop": "runs/exam/<stage>/, copied off and hash-checked as each stage completes",
+   "smoke_test": "container disk only (scratch, deleted afterwards)",
+   "decided": "user, 2026-11-27"
+  },
+  "resume": {
+   "rule": "a restart with the same plan skips every answer already written and never regenerates one; a different plan for an existing stage folder is refused",
+   "cut_short_line": "a last line cut short by a crash is not an answer: ignored, its question answered then (it was never written)",
+   "decided": "user, 2026-11-27"
+  },
+  "order": {
+   "conditions": "exam.conditions order",
+   "live_search": "question by question across all of the stage's models; for each question the model order is shuffled from exam.seed, condition and question id (rlo/rl/exam.py model_order), so an outage or rate limit hits every model alike",
+   "no_search": "batched (exam.generation), one model at a time",
+   "models": "one base model holds every adapter of the stage (PEFT); the active adapter is switched per answer; 'untrained' runs with the LoRA layers disabled",
+   "decided": "user, 2026-11-27"
+  },
+  "seed_decided": "user, 2026-11-27: match September"
  },
  "search": {
   "results_per_call": 5,
@@ -384,9 +486,18 @@
    "gpu_hours": 2
   },
   "pilot": {
-   "pod_hours": 72,
+   "pod_hours": 90,
    "keenable": "free monthly allowance only",
    "note": "covers the whole training queue (user, 2026-11-23)"
+  },
+  "exam": {
+   "checkpoint_pod_hours": 6,
+   "full_exam_pod_hours": 70,
+   "searches_per_question": 3,
+   "searches_rule": "training.limits.physical_requests_per_attempt (3), the limit the system prompt states",
+   "pod_hours_counted_from": "each stage's first RUNNING, wall clock, RUNNING to EXITED summed over its sessions",
+   "warn_at": "an estimate from measured speed above 70% of a cap is shown to the user before the stage starts",
+   "decided": "user, 2026-11-27"
   }
  },
  "stop_rules": [
@@ -458,7 +569,7 @@
    {
     "what": "exam conditions",
     "september": "keenable, valyu, none (150 questions, 5 checkpoints)",
-    "now": "exa, serper, perplexity, keenable, parallel, no_search (300 questions, 22 models)",
+    "now": "exa, serper, perplexity, keenable, parallel, no_search (252 questions, 22 models)",
     "why": "user design"
    },
    {
@@ -518,7 +629,7 @@
    {
     "what": "exam scale",
     "september": "2,250 answers, sequential HF generate",
-    "now": "39,600 answers; batched generation only if the 50-question comparison shows no accuracy difference",
+    "now": "33,264 answers; no_search batched, the five live-search conditions sequential (exam.generation, user 2026-11-22)",
     "why": "user design"
    },
    {
@@ -627,7 +738,7 @@
   "on_pause_or_failure": "superseded by queue.failure_policy (user, 2026-11-24): a failed run is archived and copied off, and the queue goes on; two failed runs in a row stop the queue, copy off, stop the pod, confirm EXITED via the API, write down what happened",
   "laptop": "caffeinate for the whole run",
   "report": "operations only: time per update (paired and unpaired stretches separately), searches per attempt across training, null rewards (judge failures), Jev needs_review count per run, updates with no learning signal, failures, pod hours and cost",
-  "reward_numbers": "saved to private/reports/pilot_sealed_rewards.json; not shown to the user until the analysis plan is fixed (user, 2026-11-22)",
+  "reward_numbers": "saved to private/reports/pilot_sealed_rewards.json; not shown to the user until the analysis plan is hashed (user, 2026-11-22)",
   "gpu_wait": {
    "interval_minutes": 10,
    "max_hours": 8,

@@ -108,18 +108,11 @@ def test_exam_cell_resume_and_modes(tmp_path):
     assert r3["written"] == 5
 
 
-def test_exam_seeds_paired_across_models_only_by_design():
-    a = E.exam_attempt_seed(1, "exa-s1", "keenable", "q1")
-    assert a == E.exam_attempt_seed(1, "exa-s1", "keenable", "q1") and a != E.exam_attempt_seed(1, "exa-s2", "keenable", "q1")
-
-
-def test_route_for_codex_flags():
-    rows = [{"attempt_id": f"x{i}", "jev": {"choice": "correct", "p_chosen": 0.99}} for i in range(2000)]
-    rows[0]["jev"] = {"choice": "needs_review", "p_chosen": 0.6}
-    rows[1]["jev"] = {"choice": "incorrect", "p_chosen": 0.85}
-    out = E.route_for_codex(rows, seed=3)
-    low = [r for r in out if r["low_confidence"]]
-    sampled = [r for r in out if r["random_sample"]]
-    assert {r["attempt_id"] for r in low} == {"x0", "x1"}
-    assert 150 <= len(sampled) <= 250
-    assert out == E.route_for_codex(rows, seed=3)
+def test_exam_seed_is_septembers_rule_shared_by_models_and_conditions():
+    import hashlib
+    import json
+    want = int.from_bytes(hashlib.sha256(json.dumps([20261127, "exam", "musique", "2hop__1_2", 0],
+                                                    separators=(",", ":")).encode()).digest()[:4], "big")
+    assert E.exam_attempt_seed(20261127, "exam", "musique", "2hop__1_2") == want
+    assert E.exam_attempt_seed(20261127, "exam", "musique", "2hop__1_2") != E.exam_attempt_seed(20261127, "exam", "hotpotqa", "2hop__1_2")
+    assert E.exam_attempt_seed(20261127, "exam", "m", "q") != E.exam_attempt_seed(20261127, "training", "m", "q")

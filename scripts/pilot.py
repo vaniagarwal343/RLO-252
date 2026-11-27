@@ -51,6 +51,13 @@ REMOTE = S.REMOTE
 PILOT_STATE = ROOT / "private" / "runpod" / "pilot_state.json"
 LOCAL_OUT = ROOT / "runs" / "pilot"
 EVENTS = LOCAL_OUT / "laptop_events.log"
+# rsync filter for copy-off, applied by the pod's rsync (the sender). It keeps what the pod's manifest keeps
+# (scripts/pod_pilot.py COPY_KEEP_IN_CHECKPOINTS): recovery_state.json and trainer_state.json at any depth under
+# checkpoints/, including checkpoints/trainer_state.json itself; checkpoint tensors stay on the volume.
+COPY_FILTER = ("-m", "--include=*/",
+               "--include=checkpoints/recovery_state.json", "--include=checkpoints/trainer_state.json",
+               "--include=checkpoints/**/recovery_state.json", "--include=checkpoints/**/trainer_state.json",
+               "--exclude=checkpoints/**", "--exclude=*.tmp", "--include=*")
 PY = f"cd {REMOTE}/code && PYTHONPATH={REMOTE}/code PYTHONDONTWRITEBYTECODE=1 /root/venv/bin/python"
 
 
@@ -63,6 +70,9 @@ def log(msg):
 
 
 INVOCATION = {"restart": False, "cap_set": False}   # this driver process: a restart? cap computed yet?
+# True while the laptop only watches a running queue: then nothing the laptop does (network loss, an error, a crash)
+# halts the queue or stops the pod; the pod's supervisor and watchdog finish and stop it on their own
+WATCHING = {"on": False}
 
 
 def pod_hours_used(ps):
@@ -255,7 +265,7 @@ def acquire_once():
 def start_pod(session):
     ps = pstate()
     wait = cfg()["pilot"]["gpu_wait"]
-    ps.setdefault("wait_started_epoch", None)
+    ps["wait_started_epoch"] = None   # each pod start gets its own wait window (a stale one ended a restart, 2026-11-26)
     ps.setdefault("sessions", []).append({"name": session, "start_request_epoch": time.time()})
     psave(ps)
     while True:
@@ -522,9 +532,7 @@ def pull():
     argv, target = S.ssh_base(s["ssh_host"], s["ssh_port"], S.KNOWN_HOSTS)
     shell = " ".join(f"'{a}'" if " " in a else a for a in argv)
     LOCAL_OUT.joinpath("pod").mkdir(parents=True, exist_ok=True)
-    p = subprocess.run(["rsync", "-rlt", "--partial", "--checksum", "--timeout=300", "-m", "--include=*/",
-                        "--include=checkpoints/*/recovery_state.json", "--include=checkpoints/*/trainer_state.json",
-                        "--exclude=checkpoints/**", "--exclude=*.tmp", "--include=*", "-e", shell,
+    p = subprocess.run(["rsync", "-rlt", "--partial", "--checksum", "--timeout=300", *COPY_FILTER, "-e", shell,
                         f"{target}:{REMOTE}/runs/pilot/", str(LOCAL_OUT / "pod") + "/"],
                        capture_output=True, text=True, timeout=7200)
     if p.returncode != 0:
@@ -542,9 +550,7 @@ def pull_run(name):
     shell = " ".join(f"'{a}'" if " " in a else a for a in argv)
     dst = LOCAL_OUT / "pod" / name
     dst.mkdir(parents=True, exist_ok=True)
-    p = subprocess.run(["rsync", "-rlt", "--partial", "--checksum", "--timeout=300", "-m", "--include=*/",
-                        "--include=checkpoints/*/recovery_state.json", "--include=checkpoints/*/trainer_state.json",
-                        "--exclude=checkpoints/**", "--exclude=*.tmp", "--include=*", "-e", shell,
+    p = subprocess.run(["rsync", "-rlt", "--partial", "--checksum", "--timeout=300", *COPY_FILTER, "-e", shell,
                         f"{target}:{REMOTE}/runs/pilot/{name}/", str(dst) + "/"],
                        capture_output=True, text=True, timeout=3600)
     if p.returncode != 0:
@@ -665,24 +671,36 @@ def poll_runs():
     laptop_deadline = ps["cap_epoch"] - cfg()["pilot"]["watchdog"]["hard_stop_before_cap_minutes"] * 60 - 300
     last = ""
     ssh_failures = 0
+    api_failures = 0
     while True:
         time.sleep(300)
-        status = pod_status()
+        try:
+            status = pod_status()
+        except Exception as exc:  # noqa: BLE001 - a network blip (seen 2026-11-25 after a laptop wake) is not a stop
+            api_failures += 1
+            log(f"pod status check failed ({api_failures}): {exc!r}")
+            if api_failures % 6 == 0:
+                log("RunPod API unreachable for 30 min; still waiting (the pod's watchdog stops the pod on its own)")
+            continue
+        api_failures = 0
         if status != "RUNNING":
             log(f"pod is {status} while runs were in progress (watchdog or external stop)")
             return {"ok": False, "reason": f"pod {status} during runs", "pod_already_stopped": True}
         if time.time() >= laptop_deadline:
             log("laptop deadline before the pod-time cap reached")
             return {"ok": False, "reason": "pod-time cap (laptop deadline)"}
-        p = S.ssh(f"cat {REMOTE}/runs/pilot/supervisor_done.json 2>/dev/null; echo ===; "
-                  f"tail -n 3 {REMOTE}/runs/pilot/supervisor_events.log; "
-                  f"for d in {REMOTE}/runs/pilot/*-s2*; do echo $d $(grep -c update_completed $d/trace.jsonl 2>/dev/null); done",
-                  check=False, timeout=120)
-        if p.returncode != 0:
+        try:
+            p = S.ssh(f"cat {REMOTE}/runs/pilot/supervisor_done.json 2>/dev/null; echo ===; "
+                      f"tail -n 3 {REMOTE}/runs/pilot/supervisor_events.log; "
+                      f"for d in {REMOTE}/runs/pilot/*-s2*; do echo $d $(grep -c update_completed $d/trace.jsonl 2>/dev/null); done",
+                      check=False, timeout=120)
+        except subprocess.TimeoutExpired:  # a hung ssh (seen 2026-11-26) counts as a failed poll, not a driver error
+            p = None
+        if p is None or p.returncode != 0:
             ssh_failures += 1
             log(f"ssh poll failed ({ssh_failures})")
-            if ssh_failures >= 6:
-                return {"ok": False, "reason": "pod unreachable over SSH for 30 min"}
+            if ssh_failures % 6 == 0:
+                log("pod unreachable over SSH for 30 min; still waiting (the pod's watchdog stops the pod on its own)")
             continue
         ssh_failures = 0
         done_txt, _, rest = p.stdout.partition("===")
@@ -696,6 +714,79 @@ def poll_runs():
             log(f"supervisor done: ok={done['ok']} reason={done['reason']}")
             return done
         _ = sup_deadline  # the supervisor enforces its own deadline on the pod
+
+
+def finish_queue(session, root, outcome=None):
+    """Poll the running queue to its end, then copy everything off. Returns (outcome, session). With `outcome` given
+    (attach found the pod already stopped), polling is skipped."""
+    if outcome is None:
+        WATCHING["on"] = True
+        outcome = poll_runs()
+        WATCHING["on"] = False
+    if outcome.get("pod_already_stopped"):
+        # the pod stopped itself (watchdog) while the laptop slept or was away: copy-off session
+        record_stop(session, outcome.get("reason", ""))
+        session = copy_off_session()
+        try:
+            pull()
+            outcome["copied_off"] = True
+        except BaseException as exc:  # noqa: BLE001
+            log(f"copy-off FAILED: {exc!r}")
+            outcome["copied_off"] = False
+        correct_self_stop("runs")
+        done = local_done()
+        if done:
+            outcome = {**outcome, "ok": done.get("ok"), "reason": done.get("reason"), "runs": done.get("runs")}
+    else:
+        if not outcome.get("runs"):
+            S.ssh(f"touch {root}/halt_request", check=False, timeout=60)
+            for _ in range(20):
+                time.sleep(15)
+                if S.ssh(f"test -f {root}/supervisor_done.json", check=False, timeout=60).returncode == 0:
+                    break
+        try:
+            pull()
+            outcome["copied_off"] = True
+        except BaseException as exc:  # noqa: BLE001
+            log(f"copy-off FAILED: {exc!r}")
+            outcome["copied_off"] = False
+    return outcome, session
+
+
+def driver_error(exc, session, outcome):
+    log(f"ERROR: {exc!r}\n{traceback.format_exc()[-3000:]}")
+    outcome = {**outcome, "ok": False, "reason": f"laptop driver error: {exc!r}"}
+    if WATCHING["on"]:
+        # the queue runs on the pod without the laptop: leave it; the pod's watchdog stops the pod at the end
+        log("laptop driver error while watching the queue: the pod keeps training and stops itself at the end; "
+            "run `scripts/pilot.py attach` to resume watching and copy off")
+        return {**outcome, "left_running": True}
+    if session == "runs":
+        try:
+            S.ssh(f"touch {REMOTE}/runs/pilot/halt_request", check=False, timeout=60)
+            time.sleep(120)
+            pull()
+            outcome["copied_off"] = True
+        except BaseException as exc2:  # noqa: BLE001
+            log(f"copy-off after error FAILED: {exc2!r}")
+    return outcome
+
+
+def driver_end(session, outcome):
+    if outcome.get("left_running"):
+        (LOCAL_OUT / "outcome.json").write_text(json.dumps(outcome, indent=1, default=str))
+        log("laptop driver exits; the pod was left training under its own supervisor and watchdog")
+        return
+    if session is not None:
+        try:
+            final = stop_pod_confirmed(session, outcome.get("reason", ""))
+        except BaseException as exc:  # noqa: BLE001
+            final = f"unknown ({exc!r})"
+        outcome["pod_final_status"] = final
+    record_pod_seconds()
+    (LOCAL_OUT / "outcome.json").write_text(json.dumps(outcome, indent=1, default=str))
+    log(f"outcome: ok={outcome.get('ok')} reason={outcome.get('reason')} pod={outcome.get('pod_final_status')}")
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "pilot_report.py")], cwd=ROOT)
 
 
 def night():
@@ -815,56 +906,48 @@ def night():
         ps_out = S.ssh("ps -eo pid,ppid,sid,tty,args | grep -E 'pod_pilot|pod_watchdog' | grep -v grep", check=False,
                        timeout=60).stdout
         log("detach check (tty must be ?):\n" + ps_out.strip())
-        outcome = poll_runs()
-        if outcome.get("pod_already_stopped"):
-            # the pod stopped itself (watchdog) while the laptop slept or was away: copy-off session
-            record_stop(session, outcome.get("reason", ""))
-            session = copy_off_session()
-            try:
-                pull()
-                outcome["copied_off"] = True
-            except BaseException as exc:  # noqa: BLE001
-                log(f"copy-off FAILED: {exc!r}")
-                outcome["copied_off"] = False
-            correct_self_stop("runs")
-            done = local_done()
-            if done:
-                outcome = {**outcome, "ok": done.get("ok"), "reason": done.get("reason"), "runs": done.get("runs")}
-        else:
-            if not outcome.get("runs"):
-                S.ssh(f"touch {root}/halt_request", check=False, timeout=60)
-                for _ in range(20):
-                    time.sleep(15)
-                    if S.ssh(f"test -f {root}/supervisor_done.json", check=False, timeout=60).returncode == 0:
-                        break
-            try:
-                pull()
-                outcome["copied_off"] = True
-            except BaseException as exc:  # noqa: BLE001
-                log(f"copy-off FAILED: {exc!r}")
-                outcome["copied_off"] = False
-    except BaseException as exc:  # noqa: BLE001 - recorded, then the pod is stopped below
-        log(f"ERROR: {exc!r}\n{traceback.format_exc()[-3000:]}")
-        outcome = {**outcome, "ok": False, "reason": f"laptop driver error: {exc!r}"}
-        if session == "runs":
-            try:
-                S.ssh(f"touch {REMOTE}/runs/pilot/halt_request", check=False, timeout=60)
-                time.sleep(120)
-                pull()
-                outcome["copied_off"] = True
-            except BaseException as exc2:  # noqa: BLE001
-                log(f"copy-off after error FAILED: {exc2!r}")
+        outcome, session = finish_queue(session, root)
+    except BaseException as exc:  # noqa: BLE001 - recorded, then the pod is stopped below (unless only watching)
+        outcome = driver_error(exc, session, outcome)
     finally:
-        if session is not None:
-            try:
-                final = stop_pod_confirmed(session, outcome.get("reason", ""))
-            except BaseException as exc:  # noqa: BLE001
-                final = f"unknown ({exc!r})"
-            outcome["pod_final_status"] = final
-        record_pod_seconds()
-        (LOCAL_OUT / "outcome.json").write_text(json.dumps(outcome, indent=1, default=str))
-        log(f"outcome: ok={outcome.get('ok')} reason={outcome.get('reason')} pod={outcome.get('pod_final_status')}")
-        subprocess.run([sys.executable, str(ROOT / "scripts" / "pilot_report.py")], cwd=ROOT)
+        driver_end(session, outcome)
+
+
+def attach():
+    """Reattach to the queue on the current runs pod (the laptop was off or the driver died): no new supervisor.
+    Pod RUNNING: poll and copy off as night() does; at the end copy off, stop the pod, confirm EXITED, write the
+    report. Pod EXITED (it stopped itself): a copy-off session, then the same end steps."""
+    session = None
+    outcome = {"ok": False, "reason": "not attached"}
+    root = f"{REMOTE}/runs/pilot"
+    try:
+        committed = json.loads((ROOT / "config" / "settings.sha256.json").read_text())["sha256"]
+        if settings_hash(ROOT)["sha256"] != committed:
+            raise SystemExit("settings hash differs from the committed one")
+        ps = pstate()
+        if ps.get("settings_sha256") != committed or not ps.get("queue_started_epoch"):
+            raise SystemExit("no queue under this settings hash was started; nothing to attach to")
+        INVOCATION["cap_set"] = True
+        status = pod_status()
+        session = "runs"
+        if status == "EXITED":
+            # the pod stopped itself (watchdog) while the laptop was off: copy-off session, then the report
+            log("ATTACH: pod already EXITED (stopped itself); starting a copy-off session")
+            outcome, session = finish_queue(session, root, {"ok": False, "reason": "pod EXITED before attach",
+                                                            "pod_already_stopped": True})
+            return
+        if status != "RUNNING":
+            session = None
+            raise SystemExit(f"pod is {status}; expected RUNNING or EXITED")
+        p = S.ssh(f"pgrep -f 'pod_pilot.py supervise' >/dev/null && echo SUP; test -f {root}/supervisor_done.json "
+                  "&& echo DONE", check=False, timeout=120)
+        log(f"ATTACH to the running queue: supervisor {'running' if 'SUP' in p.stdout else 'NOT running'}"
+            f"{', supervisor done' if 'DONE' in p.stdout else ''}")
+        outcome, session = finish_queue(session, root)
+    except BaseException as exc:  # noqa: BLE001 - recorded, then the pod is stopped below (unless only watching)
+        outcome = driver_error(exc, session, outcome)
+    finally:
+        driver_end(session, outcome)
 
 
 def record_pod_seconds():
@@ -883,4 +966,4 @@ def record_pod_seconds():
 
 
 if __name__ == "__main__":
-    {"night": night, "preflight": preflight}[sys.argv[1]]()
+    {"night": night, "attach": attach, "preflight": preflight}[sys.argv[1]]()
