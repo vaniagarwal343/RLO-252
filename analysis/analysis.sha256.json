@@ -1,0 +1,16 @@
+{
+ "sha256": "6a517350f1c2073387278e55a91bda8102d2a0c59bb8004e87d08e318cd4b2bb",
+ "files": {
+  "exam_id_list": "125171005805e20cc6f5e6a7eddd23ae36b30a5e901e61b775c82855146475e4",
+  "plan:ANALYSIS_PLAN.md": "1a518e4a31ab3880f84a258e797ef1dbff092cdf0c565ab612e3fc7fbf0040d9",
+  "script:analysis/analysis_hash.py": "0f311ba4c0c4c25fcbb9039ea8cd89905515209dbb7bdb0c3e44776efc490b08",
+  "script:analysis/analyze.py": "0fe0aae579ac59abe5d611def7f908028cff26c440c3330f84a612585a43d06d",
+  "script:analysis/convert.py": "30ff0d37f42211a029fb9a4ee87fab15f4216e44263542b3e513da477187cc7b",
+  "script:analysis/precision_estimate.py": "37a29e3aaeaab9c577a15f99a8665ef4dbc660b364633cbb90070a3c9fefdd54",
+  "script:analysis/simulate.py": "2d5fd933a44a8725e20e384ed4be284426fce40c839bbe0887654bbcf072e79e",
+  "script:analysis/tests/test_analyze.py": "9b6ea7062b741a61a790586b7b1a7f4c37d582028000e6935113f051ef45bcc7",
+  "script:analysis/tests/test_checkpoint_convert_hash.py": "3595765ac2f73bcac0bea81db16c0b9f1407400a21c250fd1cb740788d6d184e"
+ },
+ "exam_questions": 252,
+ "method": "sha256 of the lines \"<sha256>  <label>\\n\" sorted by label; label is \"plan:<name>\", \"script:<relative path>\" or \"exam_id_list\" (lines \"<dataset>\\t<id>\\n\" in file order)"
+}
