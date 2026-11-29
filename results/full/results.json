@@ -1,0 +1,4277 @@
+{
+ "checkpoint_decision": {
+  "date": "2026-11-27",
+  "decision": "continue with the full exam",
+  "reason": "With Keenable search, training raised accuracy by 7.3 points [3.2, 11.6] over the untrained model. The seed-to-seed spread estimate is 1.2 points, below the 2-point guide. Codex and Jev agreed on 97.9% of answers and no answer was missing."
+ },
+ "design": {
+  "clean_runs_checked": true,
+  "conditions": [
+   "exa",
+   "serper",
+   "perplexity",
+   "keenable",
+   "parallel",
+   "no_search"
+  ],
+  "controls": [
+   "no_search",
+   "offline_pool"
+  ],
+  "datasets": {
+   "hotpotqa": 126,
+   "musique": 126
+  },
+  "live": [
+   "exa",
+   "serper",
+   "perplexity",
+   "keenable",
+   "parallel"
+  ],
+  "models": [
+   "exa-s20261121",
+   "exa-s20261122",
+   "exa-s20261123",
+   "keenable-s20261121",
+   "keenable-s20261122",
+   "keenable-s20261123",
+   "no_search-s20261121",
+   "no_search-s20261122",
+   "no_search-s20261123",
+   "offline_pool-s20261121",
+   "offline_pool-s20261122",
+   "offline_pool-s20261123",
+   "parallel-s20261121",
+   "parallel-s20261122",
+   "parallel-s20261123",
+   "perplexity-s20261121",
+   "perplexity-s20261122",
+   "perplexity-s20261123",
+   "serper-s20261121",
+   "serper-s20261122",
+   "serper-s20261123",
+   "untrained"
+  ],
+  "primary_vendors": [
+   "exa",
+   "serper",
+   "perplexity",
+   "keenable",
+   "parallel"
+  ],
+  "secondary_vendors": [],
+  "seeds": [
+   20261121,
+   20261122,
+   20261123
+  ],
+  "vendors": [
+   "exa",
+   "serper",
+   "perplexity",
+   "keenable",
+   "parallel"
+  ]
+ },
+ "efficiency_exam": {
+  "exa|exa": {
+   "answers": 756,
+   "generated_tokens": 34563,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 749,
+   "searches_per_question": 0.9907407407407407,
+   "tokens_per_question": 45.71825396825397
+  },
+  "exa|keenable": {
+   "answers": 756,
+   "generated_tokens": 35227,
+   "search_failure_rate": 0.001321003963011889,
+   "search_failures": 1,
+   "searches": 757,
+   "searches_per_question": 1.0013227513227514,
+   "tokens_per_question": 46.59656084656085
+  },
+  "exa|no_search": {
+   "answers": 756,
+   "generated_tokens": 9111,
+   "search_failure_rate": null,
+   "search_failures": 0,
+   "searches": 0,
+   "searches_per_question": 0.0,
+   "tokens_per_question": 12.051587301587302
+  },
+  "exa|parallel": {
+   "answers": 756,
+   "generated_tokens": 36062,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 744,
+   "searches_per_question": 0.9841269841269841,
+   "tokens_per_question": 47.7010582010582
+  },
+  "exa|perplexity": {
+   "answers": 756,
+   "generated_tokens": 36525,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 756,
+   "searches_per_question": 1.0,
+   "tokens_per_question": 48.31349206349206
+  },
+  "exa|serper": {
+   "answers": 756,
+   "generated_tokens": 30189,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 764,
+   "searches_per_question": 1.0105820105820107,
+   "tokens_per_question": 39.932539682539684
+  },
+  "keenable|exa": {
+   "answers": 756,
+   "generated_tokens": 36223,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 749,
+   "searches_per_question": 0.9907407407407407,
+   "tokens_per_question": 47.914021164021165
+  },
+  "keenable|keenable": {
+   "answers": 756,
+   "generated_tokens": 36605,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 758,
+   "searches_per_question": 1.0026455026455026,
+   "tokens_per_question": 48.41931216931217
+  },
+  "keenable|no_search": {
+   "answers": 756,
+   "generated_tokens": 9817,
+   "search_failure_rate": null,
+   "search_failures": 0,
+   "searches": 0,
+   "searches_per_question": 0.0,
+   "tokens_per_question": 12.985449735449736
+  },
+  "keenable|parallel": {
+   "answers": 756,
+   "generated_tokens": 37015,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 745,
+   "searches_per_question": 0.9854497354497355,
+   "tokens_per_question": 48.96164021164021
+  },
+  "keenable|perplexity": {
+   "answers": 756,
+   "generated_tokens": 37340,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 750,
+   "searches_per_question": 0.9920634920634921,
+   "tokens_per_question": 49.39153439153439
+  },
+  "keenable|serper": {
+   "answers": 756,
+   "generated_tokens": 31121,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 777,
+   "searches_per_question": 1.0277777777777777,
+   "tokens_per_question": 41.16534391534392
+  },
+  "no_search|exa": {
+   "answers": 756,
+   "generated_tokens": 35712,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 666,
+   "searches_per_question": 0.8809523809523809,
+   "tokens_per_question": 47.23809523809524
+  },
+  "no_search|keenable": {
+   "answers": 756,
+   "generated_tokens": 36771,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 674,
+   "searches_per_question": 0.8915343915343915,
+   "tokens_per_question": 48.638888888888886
+  },
+  "no_search|no_search": {
+   "answers": 756,
+   "generated_tokens": 15662,
+   "search_failure_rate": null,
+   "search_failures": 0,
+   "searches": 0,
+   "searches_per_question": 0.0,
+   "tokens_per_question": 20.71693121693122
+  },
+  "no_search|parallel": {
+   "answers": 756,
+   "generated_tokens": 35535,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 665,
+   "searches_per_question": 0.8796296296296297,
+   "tokens_per_question": 47.00396825396825
+  },
+  "no_search|perplexity": {
+   "answers": 756,
+   "generated_tokens": 36873,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 668,
+   "searches_per_question": 0.8835978835978836,
+   "tokens_per_question": 48.773809523809526
+  },
+  "no_search|serper": {
+   "answers": 756,
+   "generated_tokens": 30988,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 685,
+   "searches_per_question": 0.906084656084656,
+   "tokens_per_question": 40.98941798941799
+  },
+  "offline_pool|exa": {
+   "answers": 756,
+   "generated_tokens": 36735,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 748,
+   "searches_per_question": 0.9894179894179894,
+   "tokens_per_question": 48.59126984126984
+  },
+  "offline_pool|keenable": {
+   "answers": 756,
+   "generated_tokens": 37772,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 759,
+   "searches_per_question": 1.003968253968254,
+   "tokens_per_question": 49.96296296296296
+  },
+  "offline_pool|no_search": {
+   "answers": 756,
+   "generated_tokens": 10262,
+   "search_failure_rate": null,
+   "search_failures": 0,
+   "searches": 0,
+   "searches_per_question": 0.0,
+   "tokens_per_question": 13.574074074074074
+  },
+  "offline_pool|parallel": {
+   "answers": 756,
+   "generated_tokens": 37846,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 745,
+   "searches_per_question": 0.9854497354497355,
+   "tokens_per_question": 50.060846560846564
+  },
+  "offline_pool|perplexity": {
+   "answers": 756,
+   "generated_tokens": 39374,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 752,
+   "searches_per_question": 0.9947089947089947,
+   "tokens_per_question": 52.08201058201058
+  },
+  "offline_pool|serper": {
+   "answers": 756,
+   "generated_tokens": 33005,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 771,
+   "searches_per_question": 1.0198412698412698,
+   "tokens_per_question": 43.657407407407405
+  },
+  "parallel|exa": {
+   "answers": 756,
+   "generated_tokens": 34126,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 753,
+   "searches_per_question": 0.996031746031746,
+   "tokens_per_question": 45.14021164021164
+  },
+  "parallel|keenable": {
+   "answers": 756,
+   "generated_tokens": 34693,
+   "search_failure_rate": 0.001314060446780552,
+   "search_failures": 1,
+   "searches": 761,
+   "searches_per_question": 1.0066137566137565,
+   "tokens_per_question": 45.89021164021164
+  },
+  "parallel|no_search": {
+   "answers": 756,
+   "generated_tokens": 8932,
+   "search_failure_rate": null,
+   "search_failures": 0,
+   "searches": 0,
+   "searches_per_question": 0.0,
+   "tokens_per_question": 11.814814814814815
+  },
+  "parallel|parallel": {
+   "answers": 756,
+   "generated_tokens": 35702,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 750,
+   "searches_per_question": 0.9920634920634921,
+   "tokens_per_question": 47.22486772486773
+  },
+  "parallel|perplexity": {
+   "answers": 756,
+   "generated_tokens": 36432,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 758,
+   "searches_per_question": 1.0026455026455026,
+   "tokens_per_question": 48.19047619047619
+  },
+  "parallel|serper": {
+   "answers": 756,
+   "generated_tokens": 29635,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 778,
+   "searches_per_question": 1.029100529100529,
+   "tokens_per_question": 39.19973544973545
+  },
+  "perplexity|exa": {
+   "answers": 756,
+   "generated_tokens": 35579,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 766,
+   "searches_per_question": 1.0132275132275133,
+   "tokens_per_question": 47.06216931216931
+  },
+  "perplexity|keenable": {
+   "answers": 756,
+   "generated_tokens": 35948,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 771,
+   "searches_per_question": 1.0198412698412698,
+   "tokens_per_question": 47.55026455026455
+  },
+  "perplexity|no_search": {
+   "answers": 756,
+   "generated_tokens": 9124,
+   "search_failure_rate": null,
+   "search_failures": 0,
+   "searches": 0,
+   "searches_per_question": 0.0,
+   "tokens_per_question": 12.068783068783068
+  },
+  "perplexity|parallel": {
+   "answers": 756,
+   "generated_tokens": 36095,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 755,
+   "searches_per_question": 0.9986772486772487,
+   "tokens_per_question": 47.74470899470899
+  },
+  "perplexity|perplexity": {
+   "answers": 756,
+   "generated_tokens": 36781,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 767,
+   "searches_per_question": 1.0145502645502646,
+   "tokens_per_question": 48.652116402116405
+  },
+  "perplexity|serper": {
+   "answers": 756,
+   "generated_tokens": 32241,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 799,
+   "searches_per_question": 1.056878306878307,
+   "tokens_per_question": 42.6468253968254
+  },
+  "serper|exa": {
+   "answers": 756,
+   "generated_tokens": 32936,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 722,
+   "searches_per_question": 0.955026455026455,
+   "tokens_per_question": 43.56613756613756
+  },
+  "serper|keenable": {
+   "answers": 756,
+   "generated_tokens": 33347,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 732,
+   "searches_per_question": 0.9682539682539683,
+   "tokens_per_question": 44.10978835978836
+  },
+  "serper|no_search": {
+   "answers": 756,
+   "generated_tokens": 8885,
+   "search_failure_rate": null,
+   "search_failures": 0,
+   "searches": 0,
+   "searches_per_question": 0.0,
+   "tokens_per_question": 11.752645502645503
+  },
+  "serper|parallel": {
+   "answers": 756,
+   "generated_tokens": 35419,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 721,
+   "searches_per_question": 0.9537037037037037,
+   "tokens_per_question": 46.8505291005291
+  },
+  "serper|perplexity": {
+   "answers": 756,
+   "generated_tokens": 34503,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 723,
+   "searches_per_question": 0.9563492063492064,
+   "tokens_per_question": 45.638888888888886
+  },
+  "serper|serper": {
+   "answers": 756,
+   "generated_tokens": 29094,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 745,
+   "searches_per_question": 0.9854497354497355,
+   "tokens_per_question": 38.48412698412698
+  },
+  "untrained|exa": {
+   "answers": 252,
+   "generated_tokens": 9937,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 210,
+   "searches_per_question": 0.8333333333333334,
+   "tokens_per_question": 39.432539682539684
+  },
+  "untrained|keenable": {
+   "answers": 252,
+   "generated_tokens": 9540,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 214,
+   "searches_per_question": 0.8492063492063492,
+   "tokens_per_question": 37.857142857142854
+  },
+  "untrained|no_search": {
+   "answers": 252,
+   "generated_tokens": 2756,
+   "search_failure_rate": null,
+   "search_failures": 0,
+   "searches": 0,
+   "searches_per_question": 0.0,
+   "tokens_per_question": 10.936507936507937
+  },
+  "untrained|parallel": {
+   "answers": 252,
+   "generated_tokens": 9629,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 209,
+   "searches_per_question": 0.8293650793650794,
+   "tokens_per_question": 38.21031746031746
+  },
+  "untrained|perplexity": {
+   "answers": 252,
+   "generated_tokens": 10007,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 210,
+   "searches_per_question": 0.8333333333333334,
+   "tokens_per_question": 39.71031746031746
+  },
+  "untrained|serper": {
+   "answers": 252,
+   "generated_tokens": 8145,
+   "search_failure_rate": 0.0,
+   "search_failures": 0,
+   "searches": 214,
+   "searches_per_question": 0.8492063492063492,
+   "tokens_per_question": 32.32142857142857
+  }
+ },
+ "exam_search_ledger": {
+  "exa": {
+   "blocked": 175,
+   "blocked_a": 104,
+   "blocked_b": 71,
+   "blocked_untiered": 0,
+   "calls": 5363,
+   "chars_delivered": 24051492,
+   "chars_per_result": 902.8337837837838,
+   "ok_calls": 5363,
+   "results": 26640,
+   "tier_missing_calls": 0
+  },
+  "keenable": {
+   "blocked": 237,
+   "blocked_a": 220,
+   "blocked_b": 17,
+   "blocked_untiered": 0,
+   "calls": 5426,
+   "chars_delivered": 21400381,
+   "chars_per_result": 796.0562809210281,
+   "ok_calls": 5424,
+   "results": 26883,
+   "tier_missing_calls": 0
+  },
+  "parallel": {
+   "blocked": 231,
+   "blocked_a": 231,
+   "blocked_b": 0,
+   "blocked_untiered": 0,
+   "calls": 5334,
+   "chars_delivered": 42027301,
+   "chars_per_result": 1589.5949544233897,
+   "ok_calls": 5334,
+   "results": 26439,
+   "tier_missing_calls": 0
+  },
+  "perplexity": {
+   "blocked": 2018,
+   "blocked_a": 2014,
+   "blocked_b": 4,
+   "blocked_untiered": 0,
+   "calls": 5384,
+   "chars_delivered": 24624684,
+   "chars_per_result": 988.8637057264476,
+   "ok_calls": 5384,
+   "results": 24902,
+   "tier_missing_calls": 0
+  },
+  "serper": {
+   "blocked": 274,
+   "blocked_a": 182,
+   "blocked_b": 92,
+   "blocked_untiered": 0,
+   "calls": 5533,
+   "chars_delivered": 3771256,
+   "chars_per_result": 139.32010787247404,
+   "ok_calls": 5533,
+   "results": 27069,
+   "tier_missing_calls": 0
+  }
+ },
+ "inputs": {
+  "config_sha256": "9ae26758f829ceecd6b77d5439f1b3ffe54e638a7a7ceb6d072870c333d5bf9b",
+  "exam_rows": 33264,
+  "questions_sha256": "c6e38e3a098c9fd33a034693f6f22cc9e3800a867ee3e0117e08a42f07af228b",
+  "script_sha256": "0fe0aae579ac59abe5d611def7f908028cff26c440c3330f84a612585a43d06d"
+ },
+ "judge_agreement": {
+  "codex_vs_exact_match": {
+   "agree_correct_vs_not": 21894,
+   "n": 33264,
+   "rate_correct_vs_not": 0.6581890331890332
+  },
+  "codex_vs_jev": {
+   "agree_correct_vs_not": 32384,
+   "agree_three_way": 32373,
+   "n": 33264,
+   "rate_correct_vs_not": 0.9735449735449735,
+   "rate_three_way": 0.9732142857142857
+  },
+  "jev_vs_exact_match": {
+   "agree_correct_vs_not": 21526,
+   "n": 33264,
+   "rate_correct_vs_not": 0.6471260221260221
+  }
+ },
+ "judge_agreement_by_condition": {
+  "exa": {
+   "codex_vs_exact_match": {
+    "agree_correct_vs_not": 3039,
+    "n": 5544,
+    "rate_correct_vs_not": 0.5481601731601732
+   },
+   "codex_vs_jev": {
+    "agree_correct_vs_not": 5387,
+    "agree_three_way": 5386,
+    "n": 5544,
+    "rate_correct_vs_not": 0.9716810966810967,
+    "rate_three_way": 0.9715007215007215
+   },
+   "jev_vs_exact_match": {
+    "agree_correct_vs_not": 3006,
+    "n": 5544,
+    "rate_correct_vs_not": 0.5422077922077922
+   }
+  },
+  "keenable": {
+   "codex_vs_exact_match": {
+    "agree_correct_vs_not": 3419,
+    "n": 5544,
+    "rate_correct_vs_not": 0.6167027417027418
+   },
+   "codex_vs_jev": {
+    "agree_correct_vs_not": 5376,
+    "agree_three_way": 5375,
+    "n": 5544,
+    "rate_correct_vs_not": 0.9696969696969697,
+    "rate_three_way": 0.9695165945165946
+   },
+   "jev_vs_exact_match": {
+    "agree_correct_vs_not": 3375,
+    "n": 5544,
+    "rate_correct_vs_not": 0.6087662337662337
+   }
+  },
+  "no_search": {
+   "codex_vs_exact_match": {
+    "agree_correct_vs_not": 5152,
+    "n": 5544,
+    "rate_correct_vs_not": 0.9292929292929293
+   },
+   "codex_vs_jev": {
+    "agree_correct_vs_not": 5441,
+    "agree_three_way": 5438,
+    "n": 5544,
+    "rate_correct_vs_not": 0.9814213564213564,
+    "rate_three_way": 0.9808802308802309
+   },
+   "jev_vs_exact_match": {
+    "agree_correct_vs_not": 5057,
+    "n": 5544,
+    "rate_correct_vs_not": 0.9121572871572872
+   }
+  },
+  "parallel": {
+   "codex_vs_exact_match": {
+    "agree_correct_vs_not": 3036,
+    "n": 5544,
+    "rate_correct_vs_not": 0.5476190476190477
+   },
+   "codex_vs_jev": {
+    "agree_correct_vs_not": 5406,
+    "agree_three_way": 5405,
+    "n": 5544,
+    "rate_correct_vs_not": 0.9751082251082251,
+    "rate_three_way": 0.97492784992785
+   },
+   "jev_vs_exact_match": {
+    "agree_correct_vs_not": 2942,
+    "n": 5544,
+    "rate_correct_vs_not": 0.5306637806637806
+   }
+  },
+  "perplexity": {
+   "codex_vs_exact_match": {
+    "agree_correct_vs_not": 3307,
+    "n": 5544,
+    "rate_correct_vs_not": 0.5965007215007215
+   },
+   "codex_vs_jev": {
+    "agree_correct_vs_not": 5379,
+    "agree_three_way": 5379,
+    "n": 5544,
+    "rate_correct_vs_not": 0.9702380952380952,
+    "rate_three_way": 0.9702380952380952
+   },
+   "jev_vs_exact_match": {
+    "agree_correct_vs_not": 3286,
+    "n": 5544,
+    "rate_correct_vs_not": 0.5927128427128427
+   }
+  },
+  "serper": {
+   "codex_vs_exact_match": {
+    "agree_correct_vs_not": 3941,
+    "n": 5544,
+    "rate_correct_vs_not": 0.7108585858585859
+   },
+   "codex_vs_jev": {
+    "agree_correct_vs_not": 5395,
+    "agree_three_way": 5390,
+    "n": 5544,
+    "rate_correct_vs_not": 0.9731240981240982,
+    "rate_three_way": 0.9722222222222222
+   },
+   "jev_vs_exact_match": {
+    "agree_correct_vs_not": 3860,
+    "n": 5544,
+    "rate_correct_vs_not": 0.6962481962481962
+   }
+  }
+ },
+ "missing_answers": {},
+ "needs_review_counts": {
+  "codex": 52,
+  "jev": 16
+ },
+ "primary": {
+  "holm": {
+   "pair|exa|keenable": {
+    "hi": 0.02777860449735469,
+    "level": 0.995,
+    "lo": -0.033400297619047684,
+    "p": 0.6201379862013798,
+    "p_holm": 1.0,
+    "rank": 7,
+    "rejected": false
+   },
+   "pair|exa|parallel": {
+    "hi": 0.03869047619047618,
+    "level": 0.995,
+    "lo": -0.03273809523809522,
+    "p": 0.9401059894010599,
+    "p_holm": 1.0,
+    "rank": 10,
+    "rejected": false
+   },
+   "pair|exa|perplexity": {
+    "hi": 0.04067542989418008,
+    "level": 0.995,
+    "lo": -0.0257936507936508,
+    "p": 0.6859314068593141,
+    "p_holm": 1.0,
+    "rank": 8,
+    "rejected": false
+   },
+   "pair|exa|serper": {
+    "hi": 0.05853422619047677,
+    "level": 0.995,
+    "lo": -0.022817460317460264,
+    "p": 0.32656734326567344,
+    "p_holm": 1.0,
+    "rank": 4,
+    "rejected": false
+   },
+   "pair|keenable|parallel": {
+    "hi": 0.03968253968253954,
+    "level": 0.995,
+    "lo": -0.02579447751322758,
+    "p": 0.5721427857214278,
+    "p_holm": 1.0,
+    "rank": 6,
+    "rejected": false
+   },
+   "pair|perplexity|keenable": {
+    "hi": 0.01521246693121712,
+    "level": 0.995,
+    "lo": -0.03670634920634917,
+    "p": 0.2665733426657334,
+    "p_holm": 1.0,
+    "rank": 2,
+    "rejected": false
+   },
+   "pair|perplexity|parallel": {
+    "hi": 0.023810350529100764,
+    "level": 0.995,
+    "lo": -0.031747685185185226,
+    "p": 0.6967303269673033,
+    "p_holm": 1.0,
+    "rank": 9,
+    "rejected": false
+   },
+   "pair|serper|keenable": {
+    "hi": 0.013559027777777921,
+    "level": 0.995,
+    "lo": -0.05357142857142855,
+    "p": 0.11158884111588842,
+    "p_holm": 1.0,
+    "rank": 1,
+    "rejected": false
+   },
+   "pair|serper|parallel": {
+    "hi": 0.019841269841269812,
+    "level": 0.995,
+    "lo": -0.04960317460317462,
+    "p": 0.31196880311968805,
+    "p_holm": 1.0,
+    "rank": 3,
+    "rejected": false
+   },
+   "pair|serper|perplexity": {
+    "hi": 0.024802414021164183,
+    "level": 0.995,
+    "lo": -0.04464451058201056,
+    "p": 0.4771522847715228,
+    "p_holm": 1.0,
+    "rank": 5,
+    "rejected": false
+   }
+  },
+  "pairs": {
+   "pair|exa|keenable": {
+    "hi": 0.01620370370370372,
+    "lo": -0.02380952380952378,
+    "n_draws": 10000,
+    "point": -0.004629629629629678
+   },
+   "pair|exa|parallel": {
+    "hi": 0.02513227513227516,
+    "lo": -0.0208333333333333,
+    "n_draws": 10000,
+    "point": 0.001322751322751295
+   },
+   "pair|exa|perplexity": {
+    "hi": 0.029431216931216905,
+    "lo": -0.015873015873015872,
+    "n_draws": 10000,
+    "point": 0.004960317460317443
+   },
+   "pair|exa|serper": {
+    "hi": 0.041997354497354394,
+    "lo": -0.012566137566137559,
+    "n_draws": 10000,
+    "point": 0.013227513227513227
+   },
+   "pair|keenable|parallel": {
+    "hi": 0.027447089947089873,
+    "lo": -0.014880952380952439,
+    "n_draws": 10000,
+    "point": 0.005952380952380973
+   },
+   "pair|perplexity|keenable": {
+    "hi": 0.007605820105820088,
+    "lo": -0.0267857142857143,
+    "n_draws": 10000,
+    "point": -0.00958994708994712
+   },
+   "pair|perplexity|parallel": {
+    "hi": 0.014880952380952411,
+    "lo": -0.022486772486772486,
+    "n_draws": 10000,
+    "point": -0.0036375661375661478
+   },
+   "pair|serper|keenable": {
+    "hi": 0.004629629629629555,
+    "lo": -0.04133597883597889,
+    "n_draws": 10000,
+    "point": -0.017857142857142905
+   },
+   "pair|serper|parallel": {
+    "hi": 0.010251322751322664,
+    "lo": -0.03703703703703706,
+    "n_draws": 10000,
+    "point": -0.011904761904761932
+   },
+   "pair|serper|perplexity": {
+    "hi": 0.01421957671957673,
+    "lo": -0.03240740740740741,
+    "n_draws": 10000,
+    "point": -0.008267195767195784
+   }
+  },
+  "permutation": {
+   "fraction_below": 0.4655,
+   "matters": false,
+   "models_per_seed": {
+    "20261121": [
+     "exa",
+     "serper",
+     "perplexity",
+     "keenable",
+     "parallel"
+    ],
+    "20261122": [
+     "exa",
+     "serper",
+     "perplexity",
+     "keenable",
+     "parallel"
+    ],
+    "20261123": [
+     "exa",
+     "serper",
+     "perplexity",
+     "keenable",
+     "parallel"
+    ]
+   },
+   "n_perm": 10000,
+   "p": 0.5345465453454654,
+   "real_spread": 0.017857142857142863,
+   "vendors": [
+    "exa",
+    "serper",
+    "perplexity",
+    "keenable",
+    "parallel"
+   ]
+  },
+  "primary_vendors": [
+   "exa",
+   "serper",
+   "perplexity",
+   "keenable",
+   "parallel"
+  ],
+  "sensitivity": {
+   "sens|vendor_vs_no_search": {
+    "hi": 0.06660218253968252,
+    "lo": 0.015079365079365064,
+    "n_draws": 10000,
+    "point": 0.03902116402116402
+   },
+   "sens|vendor_vs_offline_pool": {
+    "hi": 0.0019841269841269797,
+    "lo": -0.035515873015873015,
+    "n_draws": 10000,
+    "point": -0.014947089947089948
+   },
+   "sens|vendor_vs_untrained": {
+    "hi": 0.10873181216931216,
+    "lo": 0.04861111111111109,
+    "n_draws": 10000,
+    "point": 0.07738095238095236
+   }
+  },
+  "sensitivity_includes_zero": false,
+  "variant": "codex",
+  "verdict_computed": "Inconclusive",
+  "verdict_reported": "Inconclusive"
+ },
+ "robustness": {
+  "codex_needs_review_correct": {
+   "pairs": {
+    "pair|exa|keenable": {
+     "hi": 0.017857142857142738,
+     "lo": -0.02414021164021163,
+     "n_draws": 10000,
+     "point": -0.004298941798941844
+    },
+    "pair|exa|parallel": {
+     "hi": 0.02480158730158734,
+     "lo": -0.02182539682539686,
+     "n_draws": 10000,
+     "point": 0.00033068783068783414
+    },
+    "pair|exa|perplexity": {
+     "hi": 0.030092592592592504,
+     "lo": -0.018187830687830628,
+     "n_draws": 10000,
+     "point": 0.003968253968253996
+    },
+    "pair|exa|serper": {
+     "hi": 0.042989417989417925,
+     "lo": -0.013888888888888826,
+     "n_draws": 10000,
+     "point": 0.012896825396825379
+    },
+    "pair|keenable|parallel": {
+     "hi": 0.025471230158730065,
+     "lo": -0.0158812830687831,
+     "n_draws": 10000,
+     "point": 0.004629629629629678
+    },
+    "pair|perplexity|keenable": {
+     "hi": 0.0092592592592593,
+     "lo": -0.02612433862433859,
+     "n_draws": 10000,
+     "point": -0.00826719576719584
+    },
+    "pair|perplexity|parallel": {
+     "hi": 0.014880952380952397,
+     "lo": -0.02150297619047621,
+     "n_draws": 10000,
+     "point": -0.0036375661375661617
+    },
+    "pair|serper|keenable": {
+     "hi": 0.004968584656084599,
+     "lo": -0.04100529100529096,
+     "n_draws": 10000,
+     "point": -0.017195767195767223
+    },
+    "pair|serper|parallel": {
+     "hi": 0.009589947089947065,
+     "lo": -0.038029100529100524,
+     "n_draws": 10000,
+     "point": -0.012566137566137545
+    },
+    "pair|serper|perplexity": {
+     "hi": 0.014550264550264508,
+     "lo": -0.03339947089947089,
+     "n_draws": 10000,
+     "point": -0.008928571428571383
+    }
+   },
+   "permutation": {
+    "fraction_below": 0.4005,
+    "matters": false,
+    "models_per_seed": {
+     "20261121": [
+      "exa",
+      "serper",
+      "perplexity",
+      "keenable",
+      "parallel"
+     ],
+     "20261122": [
+      "exa",
+      "serper",
+      "perplexity",
+      "keenable",
+      "parallel"
+     ],
+     "20261123": [
+      "exa",
+      "serper",
+      "perplexity",
+      "keenable",
+      "parallel"
+     ]
+    },
+    "n_perm": 10000,
+    "p": 0.5995400459954005,
+    "real_spread": 0.017195767195767195,
+    "vendors": [
+     "exa",
+     "serper",
+     "perplexity",
+     "keenable",
+     "parallel"
+    ]
+   },
+   "sensitivity": {
+    "sens|vendor_vs_no_search": {
+     "hi": 0.06792493386243385,
+     "lo": 0.016203703703703706,
+     "n_draws": 10000,
+     "point": 0.04027777777777778
+    },
+    "sens|vendor_vs_offline_pool": {
+     "hi": 0.0021825396825396796,
+     "lo": -0.03591435185185185,
+     "n_draws": 10000,
+     "point": -0.015013227513227515
+    },
+    "sens|vendor_vs_untrained": {
+     "hi": 0.10806878306878305,
+     "lo": 0.04814649470899473,
+     "n_draws": 10000,
+     "point": 0.07678571428571429
+    }
+   },
+   "verdict_changes": false,
+   "verdict_computed": "Inconclusive",
+   "verdict_reported": "Inconclusive"
+  },
+  "exact_match": {
+   "pairs": {
+    "pair|exa|keenable": {
+     "hi": 0.07638888888888888,
+     "lo": 0.006613756613756626,
+     "n_draws": 10000,
+     "point": 0.037037037037037056
+    },
+    "pair|exa|parallel": {
+     "hi": 0.0634920634920635,
+     "lo": -0.04199735449735448,
+     "n_draws": 10000,
+     "point": 0.004298941798941816
+    },
+    "pair|exa|perplexity": {
+     "hi": 0.06614583333333321,
+     "lo": -0.011904761904761911,
+     "n_draws": 10000,
+     "point": 0.02876984126984128
+    },
+    "pair|exa|serper": {
+     "hi": 0.09027777777777778,
+     "lo": -0.046296296296296315,
+     "n_draws": 10000,
+     "point": 0.010251322751322747
+    },
+    "pair|keenable|parallel": {
+     "hi": 0.050620039682539336,
+     "lo": -0.10714285714285714,
+     "n_draws": 10000,
+     "point": -0.03273809523809524
+    },
+    "pair|perplexity|keenable": {
+     "hi": 0.03968253968253968,
+     "lo": -0.028769841269841265,
+     "n_draws": 10000,
+     "point": 0.008267195767195777
+    },
+    "pair|perplexity|parallel": {
+     "hi": 0.07738095238095238,
+     "lo": -0.09623015873015878,
+     "n_draws": 10000,
+     "point": -0.024470899470899463
+    },
+    "pair|serper|keenable": {
+     "hi": 0.06448412698412698,
+     "lo": -0.016865079365079368,
+     "n_draws": 10000,
+     "point": 0.02678571428571431
+    },
+    "pair|serper|parallel": {
+     "hi": 0.1011904761904762,
+     "lo": -0.12003968253968256,
+     "n_draws": 10000,
+     "point": -0.005952380952380931
+    },
+    "pair|serper|perplexity": {
+     "hi": 0.07837301587301589,
+     "lo": -0.04233630952380944,
+     "n_draws": 10000,
+     "point": 0.01851851851851853
+    }
+   },
+   "permutation": {
+    "fraction_below": 0.1079,
+    "matters": false,
+    "models_per_seed": {
+     "20261121": [
+      "exa",
+      "serper",
+      "perplexity",
+      "keenable",
+      "parallel"
+     ],
+     "20261122": [
+      "exa",
+      "serper",
+      "perplexity",
+      "keenable",
+      "parallel"
+     ],
+     "20261123": [
+      "exa",
+      "serper",
+      "perplexity",
+      "keenable",
+      "parallel"
+     ]
+    },
+    "n_perm": 10000,
+    "p": 0.8921107889211078,
+    "real_spread": 0.03703703703703705,
+    "vendors": [
+     "exa",
+     "serper",
+     "perplexity",
+     "keenable",
+     "parallel"
+    ]
+   },
+   "sensitivity": {
+    "sens|vendor_vs_no_search": {
+     "hi": 0.07255456349206346,
+     "lo": 0.02876984126984128,
+     "n_draws": 10000,
+     "point": 0.049801587301587305
+    },
+    "sens|vendor_vs_offline_pool": {
+     "hi": 0.046825396825396826,
+     "lo": -0.006746031746031745,
+     "n_draws": 10000,
+     "point": 0.016203703703703703
+    },
+    "sens|vendor_vs_untrained": {
+     "hi": 0.023214285714285708,
+     "lo": -0.01805720899470898,
+     "n_draws": 10000,
+     "point": 0.002447089947089959
+    }
+   },
+   "verdict_changes": true,
+   "verdict_computed": "Inconclusive",
+   "verdict_reported": "Uninformative: the benchmark could not detect a training effect at this scale"
+  },
+  "jev": {
+   "pairs": {
+    "pair|exa|keenable": {
+     "hi": 0.02182539682539683,
+     "lo": -0.01984126984126991,
+     "n_draws": 10000,
+     "point": -5.551115123125783e-17
+    },
+    "pair|exa|parallel": {
+     "hi": 0.030423280423280366,
+     "lo": -0.018849206349206338,
+     "n_draws": 10000,
+     "point": 0.004629629629629567
+    },
+    "pair|exa|perplexity": {
+     "hi": 0.031084656084656104,
+     "lo": -0.01388888888888895,
+     "n_draws": 10000,
+     "point": 0.006944444444444392
+    },
+    "pair|exa|serper": {
+     "hi": 0.05291005291005291,
+     "lo": -0.003968253968253982,
+     "n_draws": 10000,
+     "point": 0.02248677248677247
+    },
+    "pair|keenable|parallel": {
+     "hi": 0.027447089947089942,
+     "lo": -0.018187830687830725,
+     "n_draws": 10000,
+     "point": 0.0046296296296296224
+    },
+    "pair|perplexity|keenable": {
+     "hi": 0.010251322751322761,
+     "lo": -0.024801587301587324,
+     "n_draws": 10000,
+     "point": -0.0069444444444444475
+    },
+    "pair|perplexity|parallel": {
+     "hi": 0.017526455026455015,
+     "lo": -0.0231481481481481,
+     "n_draws": 10000,
+     "point": -0.002314814814814825
+    },
+    "pair|serper|keenable": {
+     "hi": 0.0009920634920634892,
+     "lo": -0.04728835978835984,
+     "n_draws": 10000,
+     "point": -0.022486772486772527
+    },
+    "pair|serper|parallel": {
+     "hi": 0.007936507936507894,
+     "lo": -0.0456349206349206,
+     "n_draws": 10000,
+     "point": -0.017857142857142905
+    },
+    "pair|serper|perplexity": {
+     "hi": 0.007936507936507922,
+     "lo": -0.040674603174603155,
+     "n_draws": 10000,
+     "point": -0.01554232804232808
+    }
+   },
+   "permutation": {
+    "fraction_below": 0.77,
+    "matters": false,
+    "models_per_seed": {
+     "20261121": [
+      "exa",
+      "serper",
+      "perplexity",
+      "keenable",
+      "parallel"
+     ],
+     "20261122": [
+      "exa",
+      "serper",
+      "perplexity",
+      "keenable",
+      "parallel"
+     ],
+     "20261123": [
+      "exa",
+      "serper",
+      "perplexity",
+      "keenable",
+      "parallel"
+     ]
+    },
+    "n_perm": 10000,
+    "p": 0.23007699230076992,
+    "real_spread": 0.022486772486772486,
+    "vendors": [
+     "exa",
+     "serper",
+     "perplexity",
+     "keenable",
+     "parallel"
+    ]
+   },
+   "sensitivity": {
+    "sens|vendor_vs_no_search": {
+     "hi": 0.07023974867724866,
+     "lo": 0.014085648148148154,
+     "n_draws": 10000,
+     "point": 0.04021164021164021
+    },
+    "sens|vendor_vs_offline_pool": {
+     "hi": 0.004894179894179902,
+     "lo": -0.03690641534391537,
+     "n_draws": 10000,
+     "point": -0.014285714285714315
+    },
+    "sens|vendor_vs_untrained": {
+     "hi": 0.11051752645502644,
+     "lo": 0.049470899470899485,
+     "n_draws": 10000,
+     "point": 0.07883597883597886
+    }
+   },
+   "verdict_changes": false,
+   "verdict_computed": "Inconclusive",
+   "verdict_reported": "Inconclusive"
+  }
+ },
+ "scopes": {
+  "hotpotqa": {
+   "acc|exa|exa": {
+    "hi": 0.8915343915343915,
+    "lo": 0.7645502645502645,
+    "n_draws": 10000,
+    "point": 0.8306878306878307
+   },
+   "acc|exa|keenable": {
+    "hi": 0.8174603174603176,
+    "lo": 0.6693121693121693,
+    "n_draws": 10000,
+    "point": 0.7433862433862434
+   },
+   "acc|exa|no_search": {
+    "hi": 0.40740740740740744,
+    "lo": 0.24603174603174602,
+    "n_draws": 10000,
+    "point": 0.3253968253968254
+   },
+   "acc|exa|parallel": {
+    "hi": 0.873015873015873,
+    "lo": 0.7380952380952381,
+    "n_draws": 10000,
+    "point": 0.806878306878307
+   },
+   "acc|exa|perplexity": {
+    "hi": 0.8544973544973544,
+    "lo": 0.7142857142857143,
+    "n_draws": 10000,
+    "point": 0.7857142857142857
+   },
+   "acc|exa|serper": {
+    "hi": 0.7063492063492064,
+    "lo": 0.5529100529100529,
+    "n_draws": 10000,
+    "point": 0.6296296296296297
+   },
+   "acc|keenable|exa": {
+    "hi": 0.8888888888888888,
+    "lo": 0.7566137566137566,
+    "n_draws": 10000,
+    "point": 0.8253968253968255
+   },
+   "acc|keenable|keenable": {
+    "hi": 0.8412698412698413,
+    "lo": 0.6957671957671957,
+    "n_draws": 10000,
+    "point": 0.7698412698412698
+   },
+   "acc|keenable|no_search": {
+    "hi": 0.41269841269841273,
+    "lo": 0.24603174603174602,
+    "n_draws": 10000,
+    "point": 0.3280423280423281
+   },
+   "acc|keenable|parallel": {
+    "hi": 0.8756613756613757,
+    "lo": 0.7433862433862434,
+    "n_draws": 10000,
+    "point": 0.8121693121693122
+   },
+   "acc|keenable|perplexity": {
+    "hi": 0.8544973544973545,
+    "lo": 0.7142857142857143,
+    "n_draws": 10000,
+    "point": 0.7857142857142857
+   },
+   "acc|keenable|serper": {
+    "hi": 0.6746031746031745,
+    "lo": 0.5132275132275131,
+    "n_draws": 10000,
+    "point": 0.5952380952380952
+   },
+   "acc|no_search|exa": {
+    "hi": 0.8439153439153438,
+    "lo": 0.701058201058201,
+    "n_draws": 10000,
+    "point": 0.775132275132275
+   },
+   "acc|no_search|keenable": {
+    "hi": 0.8148148148148149,
+    "lo": 0.6613756613756614,
+    "n_draws": 10000,
+    "point": 0.7380952380952381
+   },
+   "acc|no_search|no_search": {
+    "hi": 0.42328042328042326,
+    "lo": 0.25925925925925924,
+    "n_draws": 10000,
+    "point": 0.3386243386243386
+   },
+   "acc|no_search|parallel": {
+    "hi": 0.8439153439153438,
+    "lo": 0.6931216931216931,
+    "n_draws": 10000,
+    "point": 0.7724867724867724
+   },
+   "acc|no_search|perplexity": {
+    "hi": 0.828042328042328,
+    "lo": 0.671957671957672,
+    "n_draws": 10000,
+    "point": 0.7513227513227513
+   },
+   "acc|no_search|serper": {
+    "hi": 0.6560846560846562,
+    "lo": 0.4920634920634921,
+    "n_draws": 10000,
+    "point": 0.5740740740740741
+   },
+   "acc|offline_pool|exa": {
+    "hi": 0.8809523809523809,
+    "lo": 0.753968253968254,
+    "n_draws": 10000,
+    "point": 0.8201058201058201
+   },
+   "acc|offline_pool|keenable": {
+    "hi": 0.828042328042328,
+    "lo": 0.6825396825396824,
+    "n_draws": 10000,
+    "point": 0.753968253968254
+   },
+   "acc|offline_pool|no_search": {
+    "hi": 0.42063492063492064,
+    "lo": 0.2486772486772487,
+    "n_draws": 10000,
+    "point": 0.3333333333333333
+   },
+   "acc|offline_pool|parallel": {
+    "hi": 0.8862433862433862,
+    "lo": 0.7592592592592592,
+    "n_draws": 10000,
+    "point": 0.8253968253968255
+   },
+   "acc|offline_pool|perplexity": {
+    "hi": 0.8677248677248678,
+    "lo": 0.7354497354497355,
+    "n_draws": 10000,
+    "point": 0.8042328042328043
+   },
+   "acc|offline_pool|serper": {
+    "hi": 0.6931216931216931,
+    "lo": 0.5396825396825397,
+    "n_draws": 10000,
+    "point": 0.6164021164021164
+   },
+   "acc|parallel|exa": {
+    "hi": 0.8809523809523809,
+    "lo": 0.746031746031746,
+    "n_draws": 10000,
+    "point": 0.8148148148148149
+   },
+   "acc|parallel|keenable": {
+    "hi": 0.8386243386243386,
+    "lo": 0.6904761904761906,
+    "n_draws": 10000,
+    "point": 0.7645502645502645
+   },
+   "acc|parallel|no_search": {
+    "hi": 0.3968253968253968,
+    "lo": 0.23809523809523805,
+    "n_draws": 10000,
+    "point": 0.3148148148148148
+   },
+   "acc|parallel|parallel": {
+    "hi": 0.8650793650793651,
+    "lo": 0.7063492063492064,
+    "n_draws": 10000,
+    "point": 0.7883597883597884
+   },
+   "acc|parallel|perplexity": {
+    "hi": 0.8412698412698413,
+    "lo": 0.7063492063492064,
+    "n_draws": 10000,
+    "point": 0.7751322751322752
+   },
+   "acc|parallel|serper": {
+    "hi": 0.6772486772486772,
+    "lo": 0.5211640211640212,
+    "n_draws": 10000,
+    "point": 0.597883597883598
+   },
+   "acc|perplexity|exa": {
+    "hi": 0.873015873015873,
+    "lo": 0.7433862433862434,
+    "n_draws": 10000,
+    "point": 0.8095238095238096
+   },
+   "acc|perplexity|keenable": {
+    "hi": 0.8412698412698413,
+    "lo": 0.701058201058201,
+    "n_draws": 10000,
+    "point": 0.7724867724867726
+   },
+   "acc|perplexity|no_search": {
+    "hi": 0.4047619047619048,
+    "lo": 0.2407407407407407,
+    "n_draws": 10000,
+    "point": 0.32010582010582006
+   },
+   "acc|perplexity|parallel": {
+    "hi": 0.8756613756613757,
+    "lo": 0.746031746031746,
+    "n_draws": 10000,
+    "point": 0.8121693121693122
+   },
+   "acc|perplexity|perplexity": {
+    "hi": 0.8412698412698413,
+    "lo": 0.6984126984126985,
+    "n_draws": 10000,
+    "point": 0.7724867724867724
+   },
+   "acc|perplexity|serper": {
+    "hi": 0.6798941798941799,
+    "lo": 0.5238095238095238,
+    "n_draws": 10000,
+    "point": 0.6031746031746033
+   },
+   "acc|serper|exa": {
+    "hi": 0.8597883597883599,
+    "lo": 0.7300925925925932,
+    "n_draws": 10000,
+    "point": 0.7962962962962963
+   },
+   "acc|serper|keenable": {
+    "hi": 0.8544973544973545,
+    "lo": 0.7169312169312169,
+    "n_draws": 10000,
+    "point": 0.7857142857142857
+   },
+   "acc|serper|no_search": {
+    "hi": 0.41005291005291006,
+    "lo": 0.24603174603174602,
+    "n_draws": 10000,
+    "point": 0.3253968253968254
+   },
+   "acc|serper|parallel": {
+    "hi": 0.8650793650793651,
+    "lo": 0.7301587301587301,
+    "n_draws": 10000,
+    "point": 0.7989417989417991
+   },
+   "acc|serper|perplexity": {
+    "hi": 0.8412698412698413,
+    "lo": 0.6984126984126985,
+    "n_draws": 10000,
+    "point": 0.7724867724867724
+   },
+   "acc|serper|serper": {
+    "hi": 0.6772486772486772,
+    "lo": 0.5158730158730159,
+    "n_draws": 10000,
+    "point": 0.5952380952380952
+   },
+   "acc|untrained|exa": {
+    "hi": 0.8174603174603174,
+    "lo": 0.6587301587301587,
+    "n_draws": 10000,
+    "point": 0.7380952380952381
+   },
+   "acc|untrained|keenable": {
+    "hi": 0.8015873015873016,
+    "lo": 0.6428571428571429,
+    "n_draws": 10000,
+    "point": 0.7222222222222222
+   },
+   "acc|untrained|no_search": {
+    "hi": 0.36507936507936506,
+    "lo": 0.20634920634920634,
+    "n_draws": 10000,
+    "point": 0.2857142857142857
+   },
+   "acc|untrained|parallel": {
+    "hi": 0.8174603174603174,
+    "lo": 0.6666666666666666,
+    "n_draws": 10000,
+    "point": 0.746031746031746
+   },
+   "acc|untrained|perplexity": {
+    "hi": 0.7857142857142857,
+    "lo": 0.626984126984127,
+    "n_draws": 10000,
+    "point": 0.7063492063492064
+   },
+   "acc|untrained|serper": {
+    "hi": 0.6428571428571429,
+    "lo": 0.46825396825396826,
+    "n_draws": 10000,
+    "point": 0.5555555555555556
+   },
+   "allmodels|exa": {
+    "hi": 0.8647276334776336,
+    "lo": 0.7442279942279942,
+    "n_draws": 10000,
+    "point": 0.8069985569985573
+   },
+   "allmodels|keenable": {
+    "hi": 0.8261183261183264,
+    "lo": 0.6937229437229434,
+    "n_draws": 10000,
+    "point": 0.7593795093795095
+   },
+   "allmodels|no_search": {
+    "hi": 0.40656565656565663,
+    "lo": 0.2471139971139971,
+    "n_draws": 10000,
+    "point": 0.3246753246753246
+   },
+   "allmodels|parallel": {
+    "hi": 0.858234126984127,
+    "lo": 0.7359217171717171,
+    "n_draws": 10000,
+    "point": 0.7997835497835498
+   },
+   "allmodels|perplexity": {
+    "hi": 0.8373015873015874,
+    "lo": 0.709235209235209,
+    "n_draws": 10000,
+    "point": 0.7748917748917751
+   },
+   "allmodels|serper": {
+    "hi": 0.6670274170274169,
+    "lo": 0.5324675324675324,
+    "n_draws": 10000,
+    "point": 0.5995670995670994
+   },
+   "gain|exa|exa": {
+    "hi": 0.1534391534391535,
+    "lo": 0.03968253968253965,
+    "n_draws": 10000,
+    "point": 0.09259259259259256
+   },
+   "gain|exa|keenable": {
+    "hi": 0.09259259259259256,
+    "lo": -0.050264550264550345,
+    "n_draws": 10000,
+    "point": 0.021164021164021163
+   },
+   "gain|exa|no_search": {
+    "hi": 0.07407407407407407,
+    "lo": 0.010582010582010581,
+    "n_draws": 10000,
+    "point": 0.03968253968253971
+   },
+   "gain|exa|parallel": {
+    "hi": 0.11904761904761918,
+    "lo": 0.007936507936507908,
+    "n_draws": 10000,
+    "point": 0.060846560846560926
+   },
+   "gain|exa|perplexity": {
+    "hi": 0.1428571428571429,
+    "lo": 0.0185185185185186,
+    "n_draws": 10000,
+    "point": 0.0793650793650793
+   },
+   "gain|exa|serper": {
+    "hi": 0.14285714285714285,
+    "lo": 0.007936507936507905,
+    "n_draws": 10000,
+    "point": 0.07407407407407407
+   },
+   "gain|keenable|exa": {
+    "hi": 0.14550264550264558,
+    "lo": 0.03439153439153453,
+    "n_draws": 10000,
+    "point": 0.08730158730158732
+   },
+   "gain|keenable|keenable": {
+    "hi": 0.10582010582010581,
+    "lo": -0.007936507936507908,
+    "n_draws": 10000,
+    "point": 0.04761904761904756
+   },
+   "gain|keenable|no_search": {
+    "hi": 0.07936507936507936,
+    "lo": 0.010582010582010637,
+    "n_draws": 10000,
+    "point": 0.04232804232804238
+   },
+   "gain|keenable|parallel": {
+    "hi": 0.12169312169312174,
+    "lo": 0.01587301587301604,
+    "n_draws": 10000,
+    "point": 0.06613756613756616
+   },
+   "gain|keenable|perplexity": {
+    "hi": 0.13492063492063489,
+    "lo": 0.02910052910052907,
+    "n_draws": 10000,
+    "point": 0.0793650793650793
+   },
+   "gain|keenable|serper": {
+    "hi": 0.11640211640211634,
+    "lo": -0.03968253968253965,
+    "n_draws": 10000,
+    "point": 0.03968253968253965
+   },
+   "gain|no_search|exa": {
+    "hi": 0.07936507936507942,
+    "lo": 1.1102230246251565e-16,
+    "n_draws": 10000,
+    "point": 0.03703703703703687
+   },
+   "gain|no_search|keenable": {
+    "hi": 0.07142857142857151,
+    "lo": -0.03703703703703698,
+    "n_draws": 10000,
+    "point": 0.015873015873015928
+   },
+   "gain|no_search|no_search": {
+    "hi": 0.09788359788359785,
+    "lo": 0.015873015873015872,
+    "n_draws": 10000,
+    "point": 0.05291005291005291
+   },
+   "gain|no_search|parallel": {
+    "hi": 0.07407407407407407,
+    "lo": -0.01851851851851849,
+    "n_draws": 10000,
+    "point": 0.026455026455026398
+   },
+   "gain|no_search|perplexity": {
+    "hi": 0.09523809523809523,
+    "lo": 0.005291005291005235,
+    "n_draws": 10000,
+    "point": 0.04497354497354489
+   },
+   "gain|no_search|serper": {
+    "hi": 0.08201058201058198,
+    "lo": -0.044973544973545,
+    "n_draws": 10000,
+    "point": 0.01851851851851849
+   },
+   "gain|offline_pool|exa": {
+    "hi": 0.1428571428571429,
+    "lo": 0.02645502645502651,
+    "n_draws": 10000,
+    "point": 0.08201058201058198
+   },
+   "gain|offline_pool|keenable": {
+    "hi": 0.10317460317460314,
+    "lo": -0.03968253968253965,
+    "n_draws": 10000,
+    "point": 0.031746031746031744
+   },
+   "gain|offline_pool|no_search": {
+    "hi": 0.09523809523809523,
+    "lo": 0.010582010582010581,
+    "n_draws": 10000,
+    "point": 0.047619047619047616
+   },
+   "gain|offline_pool|parallel": {
+    "hi": 0.1428571428571429,
+    "lo": 0.023809523809523725,
+    "n_draws": 10000,
+    "point": 0.07936507936507942
+   },
+   "gain|offline_pool|perplexity": {
+    "hi": 0.15873015873015883,
+    "lo": 0.03703703703703709,
+    "n_draws": 10000,
+    "point": 0.0978835978835979
+   },
+   "gain|offline_pool|serper": {
+    "hi": 0.1428571428571429,
+    "lo": -0.023809523809523725,
+    "n_draws": 10000,
+    "point": 0.060846560846560815
+   },
+   "gain|parallel|exa": {
+    "hi": 0.134920634920635,
+    "lo": 0.021164021164021274,
+    "n_draws": 10000,
+    "point": 0.07671957671957674
+   },
+   "gain|parallel|keenable": {
+    "hi": 0.10846560846560838,
+    "lo": -0.023809523809523725,
+    "n_draws": 10000,
+    "point": 0.042328042328042326
+   },
+   "gain|parallel|no_search": {
+    "hi": 0.06349206349206343,
+    "lo": 0.005291005291005291,
+    "n_draws": 10000,
+    "point": 0.029100529100529127
+   },
+   "gain|parallel|parallel": {
+    "hi": 0.11111111111111116,
+    "lo": -0.023809523809523836,
+    "n_draws": 10000,
+    "point": 0.042328042328042326
+   },
+   "gain|parallel|perplexity": {
+    "hi": 0.12433862433862419,
+    "lo": 0.018452380952381407,
+    "n_draws": 10000,
+    "point": 0.06878306878306883
+   },
+   "gain|parallel|serper": {
+    "hi": 0.11640211640211645,
+    "lo": -0.031746031746031744,
+    "n_draws": 10000,
+    "point": 0.04232804232804244
+   },
+   "gain|perplexity|exa": {
+    "hi": 0.13227513227513232,
+    "lo": 0.01587301587301604,
+    "n_draws": 10000,
+    "point": 0.07142857142857151
+   },
+   "gain|perplexity|keenable": {
+    "hi": 0.1164021164021164,
+    "lo": -0.013227513227513144,
+    "n_draws": 10000,
+    "point": 0.050264550264550345
+   },
+   "gain|perplexity|no_search": {
+    "hi": 0.06878306878306878,
+    "lo": 0.007936507936507908,
+    "n_draws": 10000,
+    "point": 0.03439153439153436
+   },
+   "gain|perplexity|parallel": {
+    "hi": 0.11904761904761907,
+    "lo": 0.015873015873015928,
+    "n_draws": 10000,
+    "point": 0.06613756613756616
+   },
+   "gain|perplexity|perplexity": {
+    "hi": 0.12698412698412698,
+    "lo": 0.005291005291005346,
+    "n_draws": 10000,
+    "point": 0.06613756613756605
+   },
+   "gain|perplexity|serper": {
+    "hi": 0.12698412698412698,
+    "lo": -0.029100529100529182,
+    "n_draws": 10000,
+    "point": 0.04761904761904767
+   },
+   "gain|serper|exa": {
+    "hi": 0.1085317460317452,
+    "lo": 0.010582010582010581,
+    "n_draws": 10000,
+    "point": 0.05820105820105814
+   },
+   "gain|serper|keenable": {
+    "hi": 0.1243386243386243,
+    "lo": 0.005291005291005346,
+    "n_draws": 10000,
+    "point": 0.06349206349206349
+   },
+   "gain|serper|no_search": {
+    "hi": 0.07407407407407407,
+    "lo": 0.010582010582010581,
+    "n_draws": 10000,
+    "point": 0.03968253968253971
+   },
+   "gain|serper|parallel": {
+    "hi": 0.10317460317460314,
+    "lo": 0.007936507936507908,
+    "n_draws": 10000,
+    "point": 0.05291005291005302
+   },
+   "gain|serper|perplexity": {
+    "hi": 0.11911375661375578,
+    "lo": 0.013227513227513255,
+    "n_draws": 10000,
+    "point": 0.06613756613756605
+   },
+   "gain|serper|serper": {
+    "hi": 0.11375661375661372,
+    "lo": -0.031746031746031744,
+    "n_draws": 10000,
+    "point": 0.03968253968253965
+   },
+   "home|exa": {
+    "hi": 0.030584656084656117,
+    "lo": -0.0096296296296296,
+    "n_draws": 10000,
+    "point": 0.00984126984126981
+   },
+   "home|keenable": {
+    "hi": 0.02105820105820104,
+    "lo": -0.02571428571428576,
+    "n_draws": 10000,
+    "point": -0.0012698412698413097
+   },
+   "home|mean": {
+    "hi": 0.008994708994709007,
+    "lo": -0.014391534391534367,
+    "n_draws": 10000,
+    "point": -0.0024338624338624826
+   },
+   "home|parallel": {
+    "hi": 0.025714285714285683,
+    "lo": -0.04634920634920639,
+    "n_draws": 10000,
+    "point": -0.009735449735449812
+   },
+   "home|perplexity": {
+    "hi": 0.019050264550264567,
+    "lo": -0.03291269841269839,
+    "n_draws": 10000,
+    "point": -0.006031746031746103
+   },
+   "home|serper": {
+    "hi": 0.02804232804232803,
+    "lo": -0.0397883597883598,
+    "n_draws": 10000,
+    "point": -0.004973544973544998
+   },
+   "pair|exa|keenable": {
+    "hi": 0.01719576719576718,
+    "lo": -0.03573082010582005,
+    "n_draws": 10000,
+    "point": -0.009259259259259245
+   },
+   "pair|exa|parallel": {
+    "hi": 0.025132275132275117,
+    "lo": -0.019841269841269882,
+    "n_draws": 10000,
+    "point": 0.001322751322751281
+   },
+   "pair|exa|perplexity": {
+    "hi": 0.027777777777777762,
+    "lo": -0.026455026455026454,
+    "n_draws": 10000,
+    "point": -5.551115123125783e-17
+   },
+   "pair|exa|serper": {
+    "hi": 0.026455026455026398,
+    "lo": -0.027777777777777762,
+    "n_draws": 10000,
+    "point": -0.0013227513227513088
+   },
+   "pair|keenable|parallel": {
+    "hi": 0.0376984126984127,
+    "lo": -0.015873015873015844,
+    "n_draws": 10000,
+    "point": 0.010582010582010526
+   },
+   "pair|perplexity|keenable": {
+    "hi": 0.015873015873015844,
+    "lo": -0.03571428571428567,
+    "n_draws": 10000,
+    "point": -0.00925925925925919
+   },
+   "pair|perplexity|parallel": {
+    "hi": 0.024470899470899532,
+    "lo": -0.021825396825396803,
+    "n_draws": 10000,
+    "point": 0.0013227513227513366
+   },
+   "pair|serper|keenable": {
+    "hi": 0.01785714285714285,
+    "lo": -0.03439153439153439,
+    "n_draws": 10000,
+    "point": -0.007936507936507936
+   },
+   "pair|serper|parallel": {
+    "hi": 0.025793650793650758,
+    "lo": -0.020502645502645522,
+    "n_draws": 10000,
+    "point": 0.00264550264550259
+   },
+   "pair|serper|perplexity": {
+    "hi": 0.027777777777777818,
+    "lo": -0.02645502645502637,
+    "n_draws": 10000,
+    "point": 0.0013227513227512533
+   },
+   "sens|vendor_vs_no_search": {
+    "hi": 0.07341269841269837,
+    "lo": -0.0025165343915343748,
+    "n_draws": 10000,
+    "point": 0.03214285714285715
+   },
+   "sens|vendor_vs_offline_pool": {
+    "hi": 0.008333333333333361,
+    "lo": -0.0277777777777778,
+    "n_draws": 10000,
+    "point": -0.00965608465608466
+   },
+   "sens|vendor_vs_untrained": {
+    "hi": 0.10595238095238095,
+    "lo": 0.02103174603174605,
+    "n_draws": 10000,
+    "point": 0.060714285714285735
+   },
+   "t1|exa|other_acc": {
+    "hi": 0.7996031746031745,
+    "lo": 0.6825396825396824,
+    "n_draws": 10000,
+    "point": 0.7414021164021164
+   },
+   "t1|exa|other_gain": {
+    "hi": 0.10846560846560852,
+    "lo": 0.013888888888888895,
+    "n_draws": 10000,
+    "point": 0.058862433862433866
+   },
+   "t1|exa|own_acc": {
+    "hi": 0.8915343915343915,
+    "lo": 0.7645502645502645,
+    "n_draws": 10000,
+    "point": 0.8306878306878307
+   },
+   "t1|exa|own_gain": {
+    "hi": 0.1534391534391535,
+    "lo": 0.03968253968253965,
+    "n_draws": 10000,
+    "point": 0.09259259259259256
+   },
+   "t1|keenable|other_acc": {
+    "hi": 0.8101851851851851,
+    "lo": 0.6951058201058201,
+    "n_draws": 10000,
+    "point": 0.7546296296296297
+   },
+   "t1|keenable|other_gain": {
+    "hi": 0.11507936507936511,
+    "lo": 0.02513227513227516,
+    "n_draws": 10000,
+    "point": 0.06812169312169311
+   },
+   "t1|keenable|own_acc": {
+    "hi": 0.8412698412698413,
+    "lo": 0.6957671957671957,
+    "n_draws": 10000,
+    "point": 0.7698412698412698
+   },
+   "t1|keenable|own_gain": {
+    "hi": 0.10582010582010581,
+    "lo": -0.007936507936507908,
+    "n_draws": 10000,
+    "point": 0.04761904761904756
+   },
+   "t1|no_search|other_acc": {
+    "hi": 0.7851851851851852,
+    "lo": 0.656600529100529,
+    "n_draws": 10000,
+    "point": 0.7222222222222222
+   },
+   "t1|no_search|other_gain": {
+    "hi": 0.06825396825396826,
+    "lo": -0.0037037037037036978,
+    "n_draws": 10000,
+    "point": 0.028571428571428515
+   },
+   "t1|no_search|own_acc": {
+    "hi": 0.42328042328042326,
+    "lo": 0.25925925925925924,
+    "n_draws": 10000,
+    "point": 0.3386243386243386
+   },
+   "t1|no_search|own_gain": {
+    "hi": 0.09788359788359785,
+    "lo": 0.015873015873015872,
+    "n_draws": 10000,
+    "point": 0.05291005291005291
+   },
+   "t1|offline_pool|other_acc": {
+    "hi": 0.819047619047619,
+    "lo": 0.7068783068783069,
+    "n_draws": 10000,
+    "point": 0.764021164021164
+   },
+   "t1|offline_pool|other_gain": {
+    "hi": 0.11904761904761907,
+    "lo": 0.025925925925925908,
+    "n_draws": 10000,
+    "point": 0.07037037037037037
+   },
+   "t1|parallel|other_acc": {
+    "hi": 0.796957671957672,
+    "lo": 0.6785714285714285,
+    "n_draws": 10000,
+    "point": 0.7380952380952382
+   },
+   "t1|parallel|other_gain": {
+    "hi": 0.10582010582010581,
+    "lo": 0.013888888888888867,
+    "n_draws": 10000,
+    "point": 0.057539682539682585
+   },
+   "t1|parallel|own_acc": {
+    "hi": 0.8650793650793651,
+    "lo": 0.7063492063492064,
+    "n_draws": 10000,
+    "point": 0.7883597883597884
+   },
+   "t1|parallel|own_gain": {
+    "hi": 0.11111111111111116,
+    "lo": -0.023809523809523836,
+    "n_draws": 10000,
+    "point": 0.042328042328042326
+   },
+   "t1|perplexity|other_acc": {
+    "hi": 0.8055555555555555,
+    "lo": 0.6917989417989417,
+    "n_draws": 10000,
+    "point": 0.7493386243386244
+   },
+   "t1|perplexity|other_gain": {
+    "hi": 0.10846560846560846,
+    "lo": 0.014550264550264563,
+    "n_draws": 10000,
+    "point": 0.05886243386243392
+   },
+   "t1|perplexity|own_acc": {
+    "hi": 0.8412698412698413,
+    "lo": 0.6984126984126985,
+    "n_draws": 10000,
+    "point": 0.7724867724867724
+   },
+   "t1|perplexity|own_gain": {
+    "hi": 0.12698412698412698,
+    "lo": 0.005291005291005346,
+    "n_draws": 10000,
+    "point": 0.06613756613756605
+   },
+   "t1|serper|other_acc": {
+    "hi": 0.8445767195767195,
+    "lo": 0.7288359788359788,
+    "n_draws": 10000,
+    "point": 0.7883597883597884
+   },
+   "t1|serper|other_gain": {
+    "hi": 0.10582010582010576,
+    "lo": 0.021164021164021135,
+    "n_draws": 10000,
+    "point": 0.060185185185185175
+   },
+   "t1|serper|own_acc": {
+    "hi": 0.6772486772486772,
+    "lo": 0.5158730158730159,
+    "n_draws": 10000,
+    "point": 0.5952380952380952
+   },
+   "t1|serper|own_gain": {
+    "hi": 0.11375661375661372,
+    "lo": -0.031746031746031744,
+    "n_draws": 10000,
+    "point": 0.03968253968253965
+   },
+   "t1|untrained|other_acc": {
+    "hi": 0.7587301587301587,
+    "lo": 0.6269841269841271,
+    "n_draws": 10000,
+    "point": 0.6936507936507936
+   }
+  },
+  "musique": {
+   "acc|exa|exa": {
+    "hi": 0.6878306878306878,
+    "lo": 0.5238095238095238,
+    "n_draws": 10000,
+    "point": 0.6084656084656085
+   },
+   "acc|exa|keenable": {
+    "hi": 0.5793650793650794,
+    "lo": 0.41269841269841273,
+    "n_draws": 10000,
+    "point": 0.4973544973544974
+   },
+   "acc|exa|no_search": {
+    "hi": 0.07936507936507936,
+    "lo": 0.010582010582010581,
+    "n_draws": 10000,
+    "point": 0.042328042328042326
+   },
+   "acc|exa|parallel": {
+    "hi": 0.6878306878306879,
+    "lo": 0.5238095238095238,
+    "n_draws": 10000,
+    "point": 0.6084656084656085
+   },
+   "acc|exa|perplexity": {
+    "hi": 0.6428571428571428,
+    "lo": 0.4682539682539682,
+    "n_draws": 10000,
+    "point": 0.5555555555555555
+   },
+   "acc|exa|serper": {
+    "hi": 0.45502645502645506,
+    "lo": 0.29365079365079366,
+    "n_draws": 10000,
+    "point": 0.373015873015873
+   },
+   "acc|keenable|exa": {
+    "hi": 0.7142857142857143,
+    "lo": 0.5476190476190476,
+    "n_draws": 10000,
+    "point": 0.6322751322751322
+   },
+   "acc|keenable|keenable": {
+    "hi": 0.582010582010582,
+    "lo": 0.4074074074074074,
+    "n_draws": 10000,
+    "point": 0.4947089947089947
+   },
+   "acc|keenable|no_search": {
+    "hi": 0.08730158730158728,
+    "lo": 0.015873015873015872,
+    "n_draws": 10000,
+    "point": 0.047619047619047616
+   },
+   "acc|keenable|parallel": {
+    "hi": 0.6772486772486772,
+    "lo": 0.5132275132275131,
+    "n_draws": 10000,
+    "point": 0.5952380952380953
+   },
+   "acc|keenable|perplexity": {
+    "hi": 0.6243386243386243,
+    "lo": 0.4523809523809524,
+    "n_draws": 10000,
+    "point": 0.5396825396825397
+   },
+   "acc|keenable|serper": {
+    "hi": 0.45502645502645506,
+    "lo": 0.3015873015873016,
+    "n_draws": 10000,
+    "point": 0.3783068783068783
+   },
+   "acc|no_search|exa": {
+    "hi": 0.6560846560846562,
+    "lo": 0.48148148148148145,
+    "n_draws": 10000,
+    "point": 0.5687830687830687
+   },
+   "acc|no_search|keenable": {
+    "hi": 0.5185185185185185,
+    "lo": 0.34920634920634913,
+    "n_draws": 10000,
+    "point": 0.4338624338624339
+   },
+   "acc|no_search|no_search": {
+    "hi": 0.10317460317460318,
+    "lo": 0.023809523809523808,
+    "n_draws": 10000,
+    "point": 0.0582010582010582
+   },
+   "acc|no_search|parallel": {
+    "hi": 0.6084656084656085,
+    "lo": 0.42857142857142855,
+    "n_draws": 10000,
+    "point": 0.5185185185185185
+   },
+   "acc|no_search|perplexity": {
+    "hi": 0.5820767195767186,
+    "lo": 0.4126984126984126,
+    "n_draws": 10000,
+    "point": 0.4973544973544974
+   },
+   "acc|no_search|serper": {
+    "hi": 0.4365079365079365,
+    "lo": 0.2777777777777778,
+    "n_draws": 10000,
+    "point": 0.35714285714285715
+   },
+   "acc|offline_pool|exa": {
+    "hi": 0.6984126984126983,
+    "lo": 0.5370370370370371,
+    "n_draws": 10000,
+    "point": 0.6190476190476191
+   },
+   "acc|offline_pool|keenable": {
+    "hi": 0.6005291005291006,
+    "lo": 0.4365079365079365,
+    "n_draws": 10000,
+    "point": 0.5185185185185186
+   },
+   "acc|offline_pool|no_search": {
+    "hi": 0.10052910052910052,
+    "lo": 0.015873015873015872,
+    "n_draws": 10000,
+    "point": 0.05555555555555555
+   },
+   "acc|offline_pool|parallel": {
+    "hi": 0.7275132275132274,
+    "lo": 0.5291005291005292,
+    "n_draws": 10000,
+    "point": 0.626984126984127
+   },
+   "acc|offline_pool|perplexity": {
+    "hi": 0.6428571428571428,
+    "lo": 0.4656084656084656,
+    "n_draws": 10000,
+    "point": 0.5529100529100529
+   },
+   "acc|offline_pool|serper": {
+    "hi": 0.4708994708994709,
+    "lo": 0.31216931216931215,
+    "n_draws": 10000,
+    "point": 0.38888888888888884
+   },
+   "acc|parallel|exa": {
+    "hi": 0.7116402116402116,
+    "lo": 0.5343915343915344,
+    "n_draws": 10000,
+    "point": 0.6243386243386243
+   },
+   "acc|parallel|keenable": {
+    "hi": 0.5925925925925926,
+    "lo": 0.42063492063492064,
+    "n_draws": 10000,
+    "point": 0.507936507936508
+   },
+   "acc|parallel|no_search": {
+    "hi": 0.07671957671957672,
+    "lo": 0.007936507936507936,
+    "n_draws": 10000,
+    "point": 0.03968253968253968
+   },
+   "acc|parallel|parallel": {
+    "hi": 0.6693121693121693,
+    "lo": 0.4947089947089947,
+    "n_draws": 10000,
+    "point": 0.5846560846560847
+   },
+   "acc|parallel|perplexity": {
+    "hi": 0.6190476190476191,
+    "lo": 0.4523809523809524,
+    "n_draws": 10000,
+    "point": 0.5370370370370371
+   },
+   "acc|parallel|serper": {
+    "hi": 0.4735449735449735,
+    "lo": 0.31216931216931215,
+    "n_draws": 10000,
+    "point": 0.39153439153439146
+   },
+   "acc|perplexity|exa": {
+    "hi": 0.6984126984126983,
+    "lo": 0.5317460317460317,
+    "n_draws": 10000,
+    "point": 0.6164021164021164
+   },
+   "acc|perplexity|keenable": {
+    "hi": 0.5846560846560847,
+    "lo": 0.41005291005291006,
+    "n_draws": 10000,
+    "point": 0.4973544973544974
+   },
+   "acc|perplexity|no_search": {
+    "hi": 0.08730158730158728,
+    "lo": 0.013227513227513227,
+    "n_draws": 10000,
+    "point": 0.04497354497354497
+   },
+   "acc|perplexity|parallel": {
+    "hi": 0.6560846560846562,
+    "lo": 0.48412698412698413,
+    "n_draws": 10000,
+    "point": 0.5714285714285715
+   },
+   "acc|perplexity|perplexity": {
+    "hi": 0.6402116402116401,
+    "lo": 0.46560846560846564,
+    "n_draws": 10000,
+    "point": 0.5529100529100529
+   },
+   "acc|perplexity|serper": {
+    "hi": 0.4656084656084656,
+    "lo": 0.2989417989417989,
+    "n_draws": 10000,
+    "point": 0.38095238095238093
+   },
+   "acc|serper|exa": {
+    "hi": 0.6693121693121693,
+    "lo": 0.5026455026455027,
+    "n_draws": 10000,
+    "point": 0.5873015873015873
+   },
+   "acc|serper|keenable": {
+    "hi": 0.5529100529100529,
+    "lo": 0.38359788359788355,
+    "n_draws": 10000,
+    "point": 0.4682539682539682
+   },
+   "acc|serper|no_search": {
+    "hi": 0.07671957671957672,
+    "lo": 0.007936507936507936,
+    "n_draws": 10000,
+    "point": 0.03968253968253968
+   },
+   "acc|serper|parallel": {
+    "hi": 0.626984126984127,
+    "lo": 0.4576719576719577,
+    "n_draws": 10000,
+    "point": 0.5423280423280423
+   },
+   "acc|serper|perplexity": {
+    "hi": 0.6058201058201059,
+    "lo": 0.42328042328042326,
+    "n_draws": 10000,
+    "point": 0.5158730158730158
+   },
+   "acc|serper|serper": {
+    "hi": 0.42063492063492064,
+    "lo": 0.2671957671957672,
+    "n_draws": 10000,
+    "point": 0.3439153439153439
+   },
+   "acc|untrained|exa": {
+    "hi": 0.5952380952380952,
+    "lo": 0.42063492063492064,
+    "n_draws": 10000,
+    "point": 0.5079365079365079
+   },
+   "acc|untrained|keenable": {
+    "hi": 0.48412698412698413,
+    "lo": 0.30952380952380953,
+    "n_draws": 10000,
+    "point": 0.3968253968253968
+   },
+   "acc|untrained|no_search": {
+    "hi": 0.06349206349206349,
+    "lo": 0.007936507936507936,
+    "n_draws": 10000,
+    "point": 0.031746031746031744
+   },
+   "acc|untrained|parallel": {
+    "hi": 0.5634920634920635,
+    "lo": 0.3888888888888889,
+    "n_draws": 10000,
+    "point": 0.47619047619047616
+   },
+   "acc|untrained|perplexity": {
+    "hi": 0.5238095238095238,
+    "lo": 0.3492063492063492,
+    "n_draws": 10000,
+    "point": 0.4365079365079365
+   },
+   "acc|untrained|serper": {
+    "hi": 0.3968253968253968,
+    "lo": 0.23809523809523808,
+    "n_draws": 10000,
+    "point": 0.31746031746031744
+   },
+   "allmodels|exa": {
+    "hi": 0.6800144300144297,
+    "lo": 0.5256042568542568,
+    "n_draws": 10000,
+    "point": 0.6035353535353534
+   },
+   "allmodels|keenable": {
+    "hi": 0.559532828282828,
+    "lo": 0.407638888888889,
+    "n_draws": 10000,
+    "point": 0.4841269841269842
+   },
+   "allmodels|no_search": {
+    "hi": 0.08189033189033189,
+    "lo": 0.016594516594516592,
+    "n_draws": 10000,
+    "point": 0.046176046176046176
+   },
+   "allmodels|parallel": {
+    "hi": 0.647186147186147,
+    "lo": 0.49927849927849927,
+    "n_draws": 10000,
+    "point": 0.5735930735930734
+   },
+   "allmodels|perplexity": {
+    "hi": 0.608225108225108,
+    "lo": 0.4531024531024532,
+    "n_draws": 10000,
+    "point": 0.5313852813852813
+   },
+   "allmodels|serper": {
+    "hi": 0.4408459595959596,
+    "lo": 0.3015873015873015,
+    "n_draws": 10000,
+    "point": 0.37085137085137093
+   },
+   "gain|exa|exa": {
+    "hi": 0.1693121693121693,
+    "lo": 0.03439153439153442,
+    "n_draws": 10000,
+    "point": 0.10052910052910058
+   },
+   "gain|exa|keenable": {
+    "hi": 0.1746031746031746,
+    "lo": 0.031746031746031744,
+    "n_draws": 10000,
+    "point": 0.10052910052910058
+   },
+   "gain|exa|no_search": {
+    "hi": 0.03174603174603173,
+    "lo": 0.0,
+    "n_draws": 10000,
+    "point": 0.010582010582010581
+   },
+   "gain|exa|parallel": {
+    "hi": 0.20105820105820105,
+    "lo": 0.06613756613756627,
+    "n_draws": 10000,
+    "point": 0.13227513227513232
+   },
+   "gain|exa|perplexity": {
+    "hi": 0.19047619047619047,
+    "lo": 0.05555555555555547,
+    "n_draws": 10000,
+    "point": 0.11904761904761896
+   },
+   "gain|exa|serper": {
+    "hi": 0.12169312169312174,
+    "lo": -0.007936507936507964,
+    "n_draws": 10000,
+    "point": 0.05555555555555558
+   },
+   "gain|keenable|exa": {
+    "hi": 0.19047619047619047,
+    "lo": 0.0634920634920636,
+    "n_draws": 10000,
+    "point": 0.1243386243386243
+   },
+   "gain|keenable|keenable": {
+    "hi": 0.15873015873015883,
+    "lo": 0.03968253968253965,
+    "n_draws": 10000,
+    "point": 0.0978835978835979
+   },
+   "gain|keenable|no_search": {
+    "hi": 0.03968253968253968,
+    "lo": 0.0,
+    "n_draws": 10000,
+    "point": 0.015873015873015872
+   },
+   "gain|keenable|parallel": {
+    "hi": 0.18518518518518523,
+    "lo": 0.05555555555555547,
+    "n_draws": 10000,
+    "point": 0.11904761904761918
+   },
+   "gain|keenable|perplexity": {
+    "hi": 0.164021164021164,
+    "lo": 0.044973544973545,
+    "n_draws": 10000,
+    "point": 0.10317460317460314
+   },
+   "gain|keenable|serper": {
+    "hi": 0.12698412698412698,
+    "lo": -0.005291005291005291,
+    "n_draws": 10000,
+    "point": 0.06084656084656087
+   },
+   "gain|no_search|exa": {
+    "hi": 0.10846560846560843,
+    "lo": 0.021164021164021163,
+    "n_draws": 10000,
+    "point": 0.060846560846560815
+   },
+   "gain|no_search|keenable": {
+    "hi": 0.09788359788359785,
+    "lo": -0.021164021164021163,
+    "n_draws": 10000,
+    "point": 0.03703703703703709
+   },
+   "gain|no_search|no_search": {
+    "hi": 0.055555555555555566,
+    "lo": 0.0,
+    "n_draws": 10000,
+    "point": 0.026455026455026454
+   },
+   "gain|no_search|parallel": {
+    "hi": 0.10582010582010587,
+    "lo": -0.021164021164021163,
+    "n_draws": 10000,
+    "point": 0.042328042328042326
+   },
+   "gain|no_search|perplexity": {
+    "hi": 0.10846560846560849,
+    "lo": 0.018518518518518545,
+    "n_draws": 10000,
+    "point": 0.06084656084656087
+   },
+   "gain|no_search|serper": {
+    "hi": 0.0978835978835979,
+    "lo": -0.015873015873015928,
+    "n_draws": 10000,
+    "point": 0.03968253968253971
+   },
+   "gain|offline_pool|exa": {
+    "hi": 0.17989417989417983,
+    "lo": 0.044973544973545,
+    "n_draws": 10000,
+    "point": 0.11111111111111116
+   },
+   "gain|offline_pool|keenable": {
+    "hi": 0.19312169312169314,
+    "lo": 0.05026455026455029,
+    "n_draws": 10000,
+    "point": 0.1216931216931218
+   },
+   "gain|offline_pool|no_search": {
+    "hi": 0.06084656084656084,
+    "lo": 0.0,
+    "n_draws": 10000,
+    "point": 0.023809523809523808
+   },
+   "gain|offline_pool|parallel": {
+    "hi": 0.24338624338624343,
+    "lo": 0.06613756613756616,
+    "n_draws": 10000,
+    "point": 0.1507936507936508
+   },
+   "gain|offline_pool|perplexity": {
+    "hi": 0.19318783068782985,
+    "lo": 0.04497354497354494,
+    "n_draws": 10000,
+    "point": 0.1164021164021164
+   },
+   "gain|offline_pool|serper": {
+    "hi": 0.13756613756613761,
+    "lo": 0.005291005291005346,
+    "n_draws": 10000,
+    "point": 0.0714285714285714
+   },
+   "gain|parallel|exa": {
+    "hi": 0.18783068783068785,
+    "lo": 0.050264550264550234,
+    "n_draws": 10000,
+    "point": 0.1164021164021164
+   },
+   "gain|parallel|keenable": {
+    "hi": 0.1825396825396825,
+    "lo": 0.042328042328042326,
+    "n_draws": 10000,
+    "point": 0.11111111111111122
+   },
+   "gain|parallel|no_search": {
+    "hi": 0.023809523809523808,
+    "lo": 0.0,
+    "n_draws": 10000,
+    "point": 0.007936507936507936
+   },
+   "gain|parallel|parallel": {
+    "hi": 0.18518518518518529,
+    "lo": 0.0369708994709,
+    "n_draws": 10000,
+    "point": 0.10846560846560849
+   },
+   "gain|parallel|perplexity": {
+    "hi": 0.16666666666666669,
+    "lo": 0.03968253968253965,
+    "n_draws": 10000,
+    "point": 0.10052910052910058
+   },
+   "gain|parallel|serper": {
+    "hi": 0.14550264550264552,
+    "lo": 0.0026455026455026176,
+    "n_draws": 10000,
+    "point": 0.07407407407407401
+   },
+   "gain|perplexity|exa": {
+    "hi": 0.1693121693121693,
+    "lo": 0.05291005291005296,
+    "n_draws": 10000,
+    "point": 0.10846560846560849
+   },
+   "gain|perplexity|keenable": {
+    "hi": 0.1720238095238087,
+    "lo": 0.031746031746031744,
+    "n_draws": 10000,
+    "point": 0.10052910052910058
+   },
+   "gain|perplexity|no_search": {
+    "hi": 0.042328042328042326,
+    "lo": -0.013227513227513227,
+    "n_draws": 10000,
+    "point": 0.013227513227513227
+   },
+   "gain|perplexity|parallel": {
+    "hi": 0.16666666666666674,
+    "lo": 0.023809523809523725,
+    "n_draws": 10000,
+    "point": 0.09523809523809534
+   },
+   "gain|perplexity|perplexity": {
+    "hi": 0.18518518518518523,
+    "lo": 0.04761904761904767,
+    "n_draws": 10000,
+    "point": 0.1164021164021164
+   },
+   "gain|perplexity|serper": {
+    "hi": 0.13492063492063494,
+    "lo": -0.013227513227513199,
+    "n_draws": 10000,
+    "point": 0.06349206349206349
+   },
+   "gain|serper|exa": {
+    "hi": 0.13756613756613761,
+    "lo": 0.02380952380952389,
+    "n_draws": 10000,
+    "point": 0.07936507936507942
+   },
+   "gain|serper|keenable": {
+    "hi": 0.13492063492063494,
+    "lo": 0.010582010582010581,
+    "n_draws": 10000,
+    "point": 0.0714285714285714
+   },
+   "gain|serper|no_search": {
+    "hi": 0.023809523809523808,
+    "lo": 0.0,
+    "n_draws": 10000,
+    "point": 0.007936507936507936
+   },
+   "gain|serper|parallel": {
+    "hi": 0.13227513227513227,
+    "lo": 0.002645502645502562,
+    "n_draws": 10000,
+    "point": 0.06613756613756616
+   },
+   "gain|serper|perplexity": {
+    "hi": 0.14550264550264552,
+    "lo": 0.015873015873015928,
+    "n_draws": 10000,
+    "point": 0.0793650793650793
+   },
+   "gain|serper|serper": {
+    "hi": 0.08994708994708997,
+    "lo": -0.037037037037037035,
+    "n_draws": 10000,
+    "point": 0.026455026455026454
+   },
+   "home|exa": {
+    "hi": 0.014920634920634885,
+    "lo": -0.04560846560846564,
+    "n_draws": 10000,
+    "point": -0.013650793650793636
+   },
+   "home|keenable": {
+    "hi": 0.02888888888888884,
+    "lo": -0.040634920634920635,
+    "n_draws": 10000,
+    "point": -0.006243386243386273
+   },
+   "home|mean": {
+    "hi": 0.012380952380952381,
+    "lo": -0.01936507936507937,
+    "n_draws": 10000,
+    "point": -0.0032804232804232976
+   },
+   "home|parallel": {
+    "hi": 0.027724867724867736,
+    "lo": -0.035873015873015876,
+    "n_draws": 10000,
+    "point": -0.004656084656084719
+   },
+   "home|perplexity": {
+    "hi": 0.04476455026455024,
+    "lo": -0.02539682539682539,
+    "n_draws": 10000,
+    "point": 0.009100529100529095
+   },
+   "home|serper": {
+    "hi": 0.027830687830687845,
+    "lo": -0.029735449735449768,
+    "n_draws": 10000,
+    "point": -0.0009523809523809545
+   },
+   "pair|exa|keenable": {
+    "hi": 0.032407407407407426,
+    "lo": -0.0291005291005291,
+    "n_draws": 10000,
+    "point": -1.3877787807814457e-17
+   },
+   "pair|exa|parallel": {
+    "hi": 0.03769841269841272,
+    "lo": -0.03373015873015872,
+    "n_draws": 10000,
+    "point": 0.0013227513227513088
+   },
+   "pair|exa|perplexity": {
+    "hi": 0.049603174603174593,
+    "lo": -0.0224867724867725,
+    "n_draws": 10000,
+    "point": 0.009920634920634885
+   },
+   "pair|exa|serper": {
+    "hi": 0.07605820105820105,
+    "lo": -0.016550925925925827,
+    "n_draws": 10000,
+    "point": 0.02777777777777779
+   },
+   "pair|keenable|parallel": {
+    "hi": 0.032407407407407385,
+    "lo": -0.02976190476190478,
+    "n_draws": 10000,
+    "point": 0.0013227513227513227
+   },
+   "pair|perplexity|keenable": {
+    "hi": 0.015211640211640218,
+    "lo": -0.03571428571428571,
+    "n_draws": 10000,
+    "point": -0.0099206349206349
+   },
+   "pair|perplexity|parallel": {
+    "hi": 0.019841269841269868,
+    "lo": -0.03835978835978836,
+    "n_draws": 10000,
+    "point": -0.008597883597883577
+   },
+   "pair|serper|keenable": {
+    "hi": 0.009920634920634941,
+    "lo": -0.06746031746031743,
+    "n_draws": 10000,
+    "point": -0.027777777777777804
+   },
+   "pair|serper|parallel": {
+    "hi": 0.009920634920634941,
+    "lo": -0.06944444444444443,
+    "n_draws": 10000,
+    "point": -0.02645502645502648
+   },
+   "pair|serper|perplexity": {
+    "hi": 0.01785714285714282,
+    "lo": -0.054894179894179926,
+    "n_draws": 10000,
+    "point": -0.017857142857142905
+   },
+   "sens|vendor_vs_no_search": {
+    "hi": 0.08306878306878307,
+    "lo": 0.012698412698412698,
+    "n_draws": 10000,
+    "point": 0.0458994708994709
+   },
+   "sens|vendor_vs_offline_pool": {
+    "hi": 0.008465608465608464,
+    "lo": -0.054761904761904755,
+    "n_draws": 10000,
+    "point": -0.02023809523809525
+   },
+   "sens|vendor_vs_untrained": {
+    "hi": 0.1379662698412698,
+    "lo": 0.05330687830687832,
+    "n_draws": 10000,
+    "point": 0.09404761904761907
+   },
+   "t1|exa|other_acc": {
+    "hi": 0.5753968253968254,
+    "lo": 0.4398148148148149,
+    "n_draws": 10000,
+    "point": 0.5085978835978836
+   },
+   "t1|exa|other_gain": {
+    "hi": 0.15279431216931197,
+    "lo": 0.05489417989417991,
+    "n_draws": 10000,
+    "point": 0.10185185185185186
+   },
+   "t1|exa|own_acc": {
+    "hi": 0.6878306878306878,
+    "lo": 0.5238095238095238,
+    "n_draws": 10000,
+    "point": 0.6084656084656085
+   },
+   "t1|exa|own_gain": {
+    "hi": 0.1693121693121693,
+    "lo": 0.03439153439153442,
+    "n_draws": 10000,
+    "point": 0.10052910052910058
+   },
+   "t1|keenable|other_acc": {
+    "hi": 0.6011904761904762,
+    "lo": 0.46825396825396826,
+    "n_draws": 10000,
+    "point": 0.5363756613756614
+   },
+   "t1|keenable|other_gain": {
+    "hi": 0.1494708994708995,
+    "lo": 0.05753968253968253,
+    "n_draws": 10000,
+    "point": 0.10185185185185187
+   },
+   "t1|keenable|own_acc": {
+    "hi": 0.582010582010582,
+    "lo": 0.4074074074074074,
+    "n_draws": 10000,
+    "point": 0.4947089947089947
+   },
+   "t1|keenable|own_gain": {
+    "hi": 0.15873015873015883,
+    "lo": 0.03968253968253965,
+    "n_draws": 10000,
+    "point": 0.0978835978835979
+   },
+   "t1|no_search|other_acc": {
+    "hi": 0.5444444444444445,
+    "lo": 0.40476190476190477,
+    "n_draws": 10000,
+    "point": 0.4751322751322752
+   },
+   "t1|no_search|other_gain": {
+    "hi": 0.08359788359788362,
+    "lo": 0.01587301587301589,
+    "n_draws": 10000,
+    "point": 0.04814814814814816
+   },
+   "t1|no_search|own_acc": {
+    "hi": 0.10317460317460318,
+    "lo": 0.023809523809523808,
+    "n_draws": 10000,
+    "point": 0.0582010582010582
+   },
+   "t1|no_search|own_gain": {
+    "hi": 0.055555555555555566,
+    "lo": 0.0,
+    "n_draws": 10000,
+    "point": 0.026455026455026454
+   },
+   "t1|offline_pool|other_acc": {
+    "hi": 0.608994708994709,
+    "lo": 0.4714285714285714,
+    "n_draws": 10000,
+    "point": 0.5412698412698413
+   },
+   "t1|offline_pool|other_gain": {
+    "hi": 0.16825396825396827,
+    "lo": 0.0656084656084656,
+    "n_draws": 10000,
+    "point": 0.11428571428571432
+   },
+   "t1|parallel|other_acc": {
+    "hi": 0.5833333333333333,
+    "lo": 0.4457671957671958,
+    "n_draws": 10000,
+    "point": 0.5152116402116402
+   },
+   "t1|parallel|other_gain": {
+    "hi": 0.1507936507936508,
+    "lo": 0.054232804232804244,
+    "n_draws": 10000,
+    "point": 0.10052910052910055
+   },
+   "t1|parallel|own_acc": {
+    "hi": 0.6693121693121693,
+    "lo": 0.4947089947089947,
+    "n_draws": 10000,
+    "point": 0.5846560846560847
+   },
+   "t1|parallel|own_gain": {
+    "hi": 0.18518518518518529,
+    "lo": 0.0369708994709,
+    "n_draws": 10000,
+    "point": 0.10846560846560849
+   },
+   "t1|perplexity|other_acc": {
+    "hi": 0.5833333333333333,
+    "lo": 0.44642857142857145,
+    "n_draws": 10000,
+    "point": 0.5165343915343915
+   },
+   "t1|perplexity|other_gain": {
+    "hi": 0.14087301587301587,
+    "lo": 0.04563492063492064,
+    "n_draws": 10000,
+    "point": 0.09193121693121697
+   },
+   "t1|perplexity|own_acc": {
+    "hi": 0.6402116402116401,
+    "lo": 0.46560846560846564,
+    "n_draws": 10000,
+    "point": 0.5529100529100529
+   },
+   "t1|perplexity|own_gain": {
+    "hi": 0.18518518518518523,
+    "lo": 0.04761904761904767,
+    "n_draws": 10000,
+    "point": 0.1164021164021164
+   },
+   "t1|serper|other_acc": {
+    "hi": 0.6005291005291005,
+    "lo": 0.45502645502645506,
+    "n_draws": 10000,
+    "point": 0.5284391534391535
+   },
+   "t1|serper|other_gain": {
+    "hi": 0.12303240740740722,
+    "lo": 0.02976190476190474,
+    "n_draws": 10000,
+    "point": 0.07407407407407407
+   },
+   "t1|serper|own_acc": {
+    "hi": 0.42063492063492064,
+    "lo": 0.2671957671957672,
+    "n_draws": 10000,
+    "point": 0.3439153439153439
+   },
+   "t1|serper|own_gain": {
+    "hi": 0.08994708994708997,
+    "lo": -0.037037037037037035,
+    "n_draws": 10000,
+    "point": 0.026455026455026454
+   },
+   "t1|untrained|other_acc": {
+    "hi": 0.4968650793650788,
+    "lo": 0.3555555555555555,
+    "n_draws": 10000,
+    "point": 0.42698412698412697
+   }
+  },
+  "pooled": {
+   "acc|exa|exa": {
+    "hi": 0.771164021164021,
+    "lo": 0.6666335978835981,
+    "n_draws": 10000,
+    "point": 0.7195767195767195
+   },
+   "acc|exa|keenable": {
+    "hi": 0.6759259259259259,
+    "lo": 0.5648148148148148,
+    "n_draws": 10000,
+    "point": 0.6203703703703703
+   },
+   "acc|exa|no_search": {
+    "hi": 0.22883597883597884,
+    "lo": 0.14150132275132302,
+    "n_draws": 10000,
+    "point": 0.18386243386243387
+   },
+   "acc|exa|parallel": {
+    "hi": 0.7619047619047619,
+    "lo": 0.6534391534391535,
+    "n_draws": 10000,
+    "point": 0.7076719576719577
+   },
+   "acc|exa|perplexity": {
+    "hi": 0.7275132275132276,
+    "lo": 0.6124338624338624,
+    "n_draws": 10000,
+    "point": 0.6706349206349206
+   },
+   "acc|exa|serper": {
+    "hi": 0.5568783068783069,
+    "lo": 0.44708994708994715,
+    "n_draws": 10000,
+    "point": 0.5013227513227513
+   },
+   "acc|keenable|exa": {
+    "hi": 0.7830687830687831,
+    "lo": 0.6732804232804233,
+    "n_draws": 10000,
+    "point": 0.728835978835979
+   },
+   "acc|keenable|keenable": {
+    "hi": 0.6891534391534391,
+    "lo": 0.5740740740740741,
+    "n_draws": 10000,
+    "point": 0.6322751322751322
+   },
+   "acc|keenable|no_search": {
+    "hi": 0.2341269841269841,
+    "lo": 0.14417989417989419,
+    "n_draws": 10000,
+    "point": 0.18783068783068782
+   },
+   "acc|keenable|parallel": {
+    "hi": 0.7566137566137566,
+    "lo": 0.6494708994708994,
+    "n_draws": 10000,
+    "point": 0.7037037037037037
+   },
+   "acc|keenable|perplexity": {
+    "hi": 0.7182539682539683,
+    "lo": 0.6071428571428572,
+    "n_draws": 10000,
+    "point": 0.6626984126984127
+   },
+   "acc|keenable|serper": {
+    "hi": 0.5423280423280423,
+    "lo": 0.43250661375661403,
+    "n_draws": 10000,
+    "point": 0.48677248677248675
+   },
+   "acc|no_search|exa": {
+    "hi": 0.7275132275132274,
+    "lo": 0.6163690476190479,
+    "n_draws": 10000,
+    "point": 0.671957671957672
+   },
+   "acc|no_search|keenable": {
+    "hi": 0.6441798941798943,
+    "lo": 0.5277777777777778,
+    "n_draws": 10000,
+    "point": 0.5859788359788359
+   },
+   "acc|no_search|no_search": {
+    "hi": 0.24470899470899468,
+    "lo": 0.15343915343915346,
+    "n_draws": 10000,
+    "point": 0.1984126984126984
+   },
+   "acc|no_search|parallel": {
+    "hi": 0.701058201058201,
+    "lo": 0.5886243386243386,
+    "n_draws": 10000,
+    "point": 0.6455026455026455
+   },
+   "acc|no_search|perplexity": {
+    "hi": 0.6825396825396824,
+    "lo": 0.5648148148148149,
+    "n_draws": 10000,
+    "point": 0.6243386243386243
+   },
+   "acc|no_search|serper": {
+    "hi": 0.5224867724867726,
+    "lo": 0.4087301587301588,
+    "n_draws": 10000,
+    "point": 0.4656084656084656
+   },
+   "acc|offline_pool|exa": {
+    "hi": 0.7711640211640213,
+    "lo": 0.6666666666666666,
+    "n_draws": 10000,
+    "point": 0.7195767195767195
+   },
+   "acc|offline_pool|keenable": {
+    "hi": 0.6917989417989417,
+    "lo": 0.5806878306878307,
+    "n_draws": 10000,
+    "point": 0.6362433862433862
+   },
+   "acc|offline_pool|no_search": {
+    "hi": 0.24603174603174602,
+    "lo": 0.1455026455026455,
+    "n_draws": 10000,
+    "point": 0.19444444444444442
+   },
+   "acc|offline_pool|parallel": {
+    "hi": 0.7870370370370371,
+    "lo": 0.6653439153439153,
+    "n_draws": 10000,
+    "point": 0.7261904761904763
+   },
+   "acc|offline_pool|perplexity": {
+    "hi": 0.7328042328042329,
+    "lo": 0.6243386243386243,
+    "n_draws": 10000,
+    "point": 0.6785714285714285
+   },
+   "acc|offline_pool|serper": {
+    "hi": 0.5568783068783069,
+    "lo": 0.44708994708994704,
+    "n_draws": 10000,
+    "point": 0.5026455026455027
+   },
+   "acc|parallel|exa": {
+    "hi": 0.7777777777777778,
+    "lo": 0.6600198412698414,
+    "n_draws": 10000,
+    "point": 0.7195767195767195
+   },
+   "acc|parallel|keenable": {
+    "hi": 0.6904761904761904,
+    "lo": 0.582010582010582,
+    "n_draws": 10000,
+    "point": 0.6362433862433862
+   },
+   "acc|parallel|no_search": {
+    "hi": 0.2222222222222222,
+    "lo": 0.1349206349206349,
+    "n_draws": 10000,
+    "point": 0.17724867724867724
+   },
+   "acc|parallel|parallel": {
+    "hi": 0.7380952380952381,
+    "lo": 0.6335978835978836,
+    "n_draws": 10000,
+    "point": 0.6865079365079364
+   },
+   "acc|parallel|perplexity": {
+    "hi": 0.7103174603174603,
+    "lo": 0.6018518518518519,
+    "n_draws": 10000,
+    "point": 0.6560846560846562
+   },
+   "acc|parallel|serper": {
+    "hi": 0.5515873015873015,
+    "lo": 0.44047619047619047,
+    "n_draws": 10000,
+    "point": 0.4947089947089947
+   },
+   "acc|perplexity|exa": {
+    "hi": 0.7658730158730158,
+    "lo": 0.6587301587301587,
+    "n_draws": 10000,
+    "point": 0.7129629629629629
+   },
+   "acc|perplexity|keenable": {
+    "hi": 0.6904761904761904,
+    "lo": 0.578042328042328,
+    "n_draws": 10000,
+    "point": 0.6349206349206349
+   },
+   "acc|perplexity|no_search": {
+    "hi": 0.22883597883597884,
+    "lo": 0.13888888888888887,
+    "n_draws": 10000,
+    "point": 0.18253968253968253
+   },
+   "acc|perplexity|parallel": {
+    "hi": 0.7447089947089948,
+    "lo": 0.6375661375661376,
+    "n_draws": 10000,
+    "point": 0.6917989417989419
+   },
+   "acc|perplexity|perplexity": {
+    "hi": 0.7182539682539683,
+    "lo": 0.6071428571428571,
+    "n_draws": 10000,
+    "point": 0.6626984126984127
+   },
+   "acc|perplexity|serper": {
+    "hi": 0.5502645502645502,
+    "lo": 0.4338624338624339,
+    "n_draws": 10000,
+    "point": 0.4920634920634921
+   },
+   "acc|serper|exa": {
+    "hi": 0.746031746031746,
+    "lo": 0.6362433862433862,
+    "n_draws": 10000,
+    "point": 0.6917989417989419
+   },
+   "acc|serper|keenable": {
+    "hi": 0.6825396825396824,
+    "lo": 0.5714285714285714,
+    "n_draws": 10000,
+    "point": 0.626984126984127
+   },
+   "acc|serper|no_search": {
+    "hi": 0.22751322751322747,
+    "lo": 0.1388888888888889,
+    "n_draws": 10000,
+    "point": 0.18253968253968256
+   },
+   "acc|serper|parallel": {
+    "hi": 0.7248677248677248,
+    "lo": 0.6164021164021164,
+    "n_draws": 10000,
+    "point": 0.6706349206349206
+   },
+   "acc|serper|perplexity": {
+    "hi": 0.7010582010582009,
+    "lo": 0.5873015873015873,
+    "n_draws": 10000,
+    "point": 0.6441798941798941
+   },
+   "acc|serper|serper": {
+    "hi": 0.5264550264550265,
+    "lo": 0.41269841269841273,
+    "n_draws": 10000,
+    "point": 0.46957671957671954
+   },
+   "acc|untrained|exa": {
+    "hi": 0.6825396825396826,
+    "lo": 0.5634920634920635,
+    "n_draws": 10000,
+    "point": 0.623015873015873
+   },
+   "acc|untrained|keenable": {
+    "hi": 0.6190476190476191,
+    "lo": 0.5,
+    "n_draws": 10000,
+    "point": 0.5595238095238095
+   },
+   "acc|untrained|no_search": {
+    "hi": 0.20238095238095238,
+    "lo": 0.11904761904761904,
+    "n_draws": 10000,
+    "point": 0.15873015873015872
+   },
+   "acc|untrained|parallel": {
+    "hi": 0.6666666666666666,
+    "lo": 0.5555555555555556,
+    "n_draws": 10000,
+    "point": 0.6111111111111112
+   },
+   "acc|untrained|perplexity": {
+    "hi": 0.6309523809523809,
+    "lo": 0.5119047619047619,
+    "n_draws": 10000,
+    "point": 0.5714285714285714
+   },
+   "acc|untrained|serper": {
+    "hi": 0.49603174603174605,
+    "lo": 0.376984126984127,
+    "n_draws": 10000,
+    "point": 0.4365079365079365
+   },
+   "allmodels|exa": {
+    "hi": 0.7539682539682538,
+    "lo": 0.6551226551226552,
+    "n_draws": 10000,
+    "point": 0.7052669552669552
+   },
+   "allmodels|keenable": {
+    "hi": 0.6720779220779218,
+    "lo": 0.5701659451659452,
+    "n_draws": 10000,
+    "point": 0.6217532467532467
+   },
+   "allmodels|no_search": {
+    "hi": 0.22943722943722947,
+    "lo": 0.14285714285714282,
+    "n_draws": 10000,
+    "point": 0.1854256854256854
+   },
+   "allmodels|parallel": {
+    "hi": 0.7346681096681096,
+    "lo": 0.6376262626262627,
+    "n_draws": 10000,
+    "point": 0.6866883116883117
+   },
+   "allmodels|perplexity": {
+    "hi": 0.7029265873015874,
+    "lo": 0.602994227994228,
+    "n_draws": 10000,
+    "point": 0.6531385281385282
+   },
+   "allmodels|serper": {
+    "hi": 0.5335542929292931,
+    "lo": 0.4372294372294372,
+    "n_draws": 10000,
+    "point": 0.4852092352092352
+   },
+   "gain|exa|exa": {
+    "hi": 0.1428571428571428,
+    "lo": 0.05291005291005302,
+    "n_draws": 10000,
+    "point": 0.09656084656084651
+   },
+   "gain|exa|keenable": {
+    "hi": 0.11111111111111116,
+    "lo": 0.010582010582010581,
+    "n_draws": 10000,
+    "point": 0.060846560846560815
+   },
+   "gain|exa|no_search": {
+    "hi": 0.04365079365079366,
+    "lo": 0.009259259259259245,
+    "n_draws": 10000,
+    "point": 0.025132275132275145
+   },
+   "gain|exa|parallel": {
+    "hi": 0.14153439153439162,
+    "lo": 0.05291005291005291,
+    "n_draws": 10000,
+    "point": 0.09656084656084651
+   },
+   "gain|exa|perplexity": {
+    "hi": 0.14947089947089942,
+    "lo": 0.05291005291005291,
+    "n_draws": 10000,
+    "point": 0.09920634920634919
+   },
+   "gain|exa|serper": {
+    "hi": 0.11243386243386233,
+    "lo": 0.01848544973545,
+    "n_draws": 10000,
+    "point": 0.06481481481481477
+   },
+   "gain|keenable|exa": {
+    "hi": 0.14947089947089953,
+    "lo": 0.06613756613756605,
+    "n_draws": 10000,
+    "point": 0.10582010582010593
+   },
+   "gain|keenable|keenable": {
+    "hi": 0.11640211640211628,
+    "lo": 0.03171296296296315,
+    "n_draws": 10000,
+    "point": 0.07275132275132268
+   },
+   "gain|keenable|no_search": {
+    "hi": 0.05026455026455026,
+    "lo": 0.01058201058201061,
+    "n_draws": 10000,
+    "point": 0.0291005291005291
+   },
+   "gain|keenable|parallel": {
+    "hi": 0.134920634920635,
+    "lo": 0.051587301587301515,
+    "n_draws": 10000,
+    "point": 0.09259259259259256
+   },
+   "gain|keenable|perplexity": {
+    "hi": 0.13227513227513232,
+    "lo": 0.051587301587301515,
+    "n_draws": 10000,
+    "point": 0.09126984126984128
+   },
+   "gain|keenable|serper": {
+    "hi": 0.10052910052910058,
+    "lo": 0.0,
+    "n_draws": 10000,
+    "point": 0.050264550264550234
+   },
+   "gain|no_search|exa": {
+    "hi": 0.0793650793650793,
+    "lo": 0.022486772486772555,
+    "n_draws": 10000,
+    "point": 0.04894179894179895
+   },
+   "gain|no_search|keenable": {
+    "hi": 0.06746031746031744,
+    "lo": -0.013227513227513255,
+    "n_draws": 10000,
+    "point": 0.026455026455026398
+   },
+   "gain|no_search|no_search": {
+    "hi": 0.06481481481481483,
+    "lo": 0.01719576719576718,
+    "n_draws": 10000,
+    "point": 0.03968253968253968
+   },
+   "gain|no_search|parallel": {
+    "hi": 0.07142857142857129,
+    "lo": -1.1102230246251565e-16,
+    "n_draws": 10000,
+    "point": 0.034391534391534306
+   },
+   "gain|no_search|perplexity": {
+    "hi": 0.08730158730158721,
+    "lo": 0.023809523809523832,
+    "n_draws": 10000,
+    "point": 0.05291005291005291
+   },
+   "gain|no_search|serper": {
+    "hi": 0.07142857142857145,
+    "lo": -0.013227513227513255,
+    "n_draws": 10000,
+    "point": 0.02910052910052907
+   },
+   "gain|offline_pool|exa": {
+    "hi": 0.1428571428571428,
+    "lo": 0.05423280423280408,
+    "n_draws": 10000,
+    "point": 0.09656084656084651
+   },
+   "gain|offline_pool|keenable": {
+    "hi": 0.12830687830687815,
+    "lo": 0.02645502645502651,
+    "n_draws": 10000,
+    "point": 0.07671957671957663
+   },
+   "gain|offline_pool|no_search": {
+    "hi": 0.07010582010582012,
+    "lo": 0.009259259259259273,
+    "n_draws": 10000,
+    "point": 0.0357142857142857
+   },
+   "gain|offline_pool|parallel": {
+    "hi": 0.17460317460317465,
+    "lo": 0.060846560846560815,
+    "n_draws": 10000,
+    "point": 0.11507936507936511
+   },
+   "gain|offline_pool|perplexity": {
+    "hi": 0.15611772486772446,
+    "lo": 0.060846560846560926,
+    "n_draws": 10000,
+    "point": 0.1071428571428571
+   },
+   "gain|offline_pool|serper": {
+    "hi": 0.11904761904761907,
+    "lo": 0.011904761904761918,
+    "n_draws": 10000,
+    "point": 0.06613756613756616
+   },
+   "gain|parallel|exa": {
+    "hi": 0.14682539682539686,
+    "lo": 0.04894179894179895,
+    "n_draws": 10000,
+    "point": 0.09656084656084651
+   },
+   "gain|parallel|keenable": {
+    "hi": 0.12301587301587302,
+    "lo": 0.031746031746031744,
+    "n_draws": 10000,
+    "point": 0.07671957671957663
+   },
+   "gain|parallel|no_search": {
+    "hi": 0.035714285714285726,
+    "lo": 0.003968253968253982,
+    "n_draws": 10000,
+    "point": 0.018518518518518517
+   },
+   "gain|parallel|parallel": {
+    "hi": 0.11904761904761918,
+    "lo": 0.031746031746031744,
+    "n_draws": 10000,
+    "point": 0.07539682539682524
+   },
+   "gain|parallel|perplexity": {
+    "hi": 0.12698412698412687,
+    "lo": 0.04365079365079372,
+    "n_draws": 10000,
+    "point": 0.08465608465608476
+   },
+   "gain|parallel|serper": {
+    "hi": 0.10846560846560854,
+    "lo": 0.007936507936507908,
+    "n_draws": 10000,
+    "point": 0.0582010582010582
+   },
+   "gain|perplexity|exa": {
+    "hi": 0.1322751322751322,
+    "lo": 0.051587301587301404,
+    "n_draws": 10000,
+    "point": 0.08994708994708989
+   },
+   "gain|perplexity|keenable": {
+    "hi": 0.12301587301587302,
+    "lo": 0.02777777777777779,
+    "n_draws": 10000,
+    "point": 0.07539682539682535
+   },
+   "gain|perplexity|no_search": {
+    "hi": 0.047619047619047616,
+    "lo": 0.003968253968253954,
+    "n_draws": 10000,
+    "point": 0.023809523809523808
+   },
+   "gain|perplexity|parallel": {
+    "hi": 0.12566137566137559,
+    "lo": 0.03703703703703709,
+    "n_draws": 10000,
+    "point": 0.0806878306878307
+   },
+   "gain|perplexity|perplexity": {
+    "hi": 0.13492063492063494,
+    "lo": 0.04761904761904767,
+    "n_draws": 10000,
+    "point": 0.09126984126984128
+   },
+   "gain|perplexity|serper": {
+    "hi": 0.10978835978835977,
+    "lo": 0.001322751322751281,
+    "n_draws": 10000,
+    "point": 0.05555555555555558
+   },
+   "gain|serper|exa": {
+    "hi": 0.10846560846560838,
+    "lo": 0.033068783068783025,
+    "n_draws": 10000,
+    "point": 0.06878306878306883
+   },
+   "gain|serper|keenable": {
+    "hi": 0.11111111111111105,
+    "lo": 0.025132275132275117,
+    "n_draws": 10000,
+    "point": 0.06746031746031744
+   },
+   "gain|serper|no_search": {
+    "hi": 0.04232804232804235,
+    "lo": 0.007936507936507936,
+    "n_draws": 10000,
+    "point": 0.023809523809523836
+   },
+   "gain|serper|parallel": {
+    "hi": 0.09920634920634919,
+    "lo": 0.01984126984126977,
+    "n_draws": 10000,
+    "point": 0.05952380952380942
+   },
+   "gain|serper|perplexity": {
+    "hi": 0.115079365079365,
+    "lo": 0.03439153439153442,
+    "n_draws": 10000,
+    "point": 0.07275132275132268
+   },
+   "gain|serper|serper": {
+    "hi": 0.08333333333333326,
+    "lo": -0.015873015873015872,
+    "n_draws": 10000,
+    "point": 0.033068783068783025
+   },
+   "home|exa": {
+    "hi": 0.016244708994709065,
+    "lo": -0.02206481481481488,
+    "n_draws": 10000,
+    "point": -0.0019047619047619369
+   },
+   "home|keenable": {
+    "hi": 0.016825396825396827,
+    "lo": -0.024179894179894097,
+    "n_draws": 10000,
+    "point": -0.0037566137566137914
+   },
+   "home|mean": {
+    "hi": 0.006666666666666685,
+    "lo": -0.012698412698412653,
+    "n_draws": 10000,
+    "point": -0.002857142857142889
+   },
+   "home|parallel": {
+    "hi": 0.012910052910052847,
+    "lo": -0.027301587301587216,
+    "n_draws": 10000,
+    "point": -0.007195767195767269
+   },
+   "home|perplexity": {
+    "hi": 0.021269841269841272,
+    "lo": -0.018359788359788368,
+    "n_draws": 10000,
+    "point": 0.001534391534391527
+   },
+   "home|serper": {
+    "hi": 0.018730158730158687,
+    "lo": -0.024710317460317474,
+    "n_draws": 10000,
+    "point": -0.002962962962962973
+   },
+   "pair|exa|keenable": {
+    "hi": 0.01620370370370372,
+    "lo": -0.02380952380952378,
+    "n_draws": 10000,
+    "point": -0.004629629629629678
+   },
+   "pair|exa|parallel": {
+    "hi": 0.02513227513227516,
+    "lo": -0.0208333333333333,
+    "n_draws": 10000,
+    "point": 0.001322751322751295
+   },
+   "pair|exa|perplexity": {
+    "hi": 0.029431216931216905,
+    "lo": -0.015873015873015872,
+    "n_draws": 10000,
+    "point": 0.004960317460317443
+   },
+   "pair|exa|serper": {
+    "hi": 0.041997354497354394,
+    "lo": -0.012566137566137559,
+    "n_draws": 10000,
+    "point": 0.013227513227513227
+   },
+   "pair|keenable|parallel": {
+    "hi": 0.027447089947089873,
+    "lo": -0.014880952380952439,
+    "n_draws": 10000,
+    "point": 0.005952380952380973
+   },
+   "pair|perplexity|keenable": {
+    "hi": 0.007605820105820088,
+    "lo": -0.0267857142857143,
+    "n_draws": 10000,
+    "point": -0.00958994708994712
+   },
+   "pair|perplexity|parallel": {
+    "hi": 0.014880952380952411,
+    "lo": -0.022486772486772486,
+    "n_draws": 10000,
+    "point": -0.0036375661375661478
+   },
+   "pair|serper|keenable": {
+    "hi": 0.004629629629629555,
+    "lo": -0.04133597883597889,
+    "n_draws": 10000,
+    "point": -0.017857142857142905
+   },
+   "pair|serper|parallel": {
+    "hi": 0.010251322751322664,
+    "lo": -0.03703703703703706,
+    "n_draws": 10000,
+    "point": -0.011904761904761932
+   },
+   "pair|serper|perplexity": {
+    "hi": 0.01421957671957673,
+    "lo": -0.03240740740740741,
+    "n_draws": 10000,
+    "point": -0.008267195767195784
+   },
+   "sens|vendor_vs_no_search": {
+    "hi": 0.06660218253968252,
+    "lo": 0.015079365079365064,
+    "n_draws": 10000,
+    "point": 0.03902116402116402
+   },
+   "sens|vendor_vs_offline_pool": {
+    "hi": 0.0019841269841269797,
+    "lo": -0.035515873015873015,
+    "n_draws": 10000,
+    "point": -0.014947089947089948
+   },
+   "sens|vendor_vs_untrained": {
+    "hi": 0.10873181216931216,
+    "lo": 0.04861111111111109,
+    "n_draws": 10000,
+    "point": 0.07738095238095236
+   },
+   "t1|exa|other_acc": {
+    "hi": 0.6693121693121693,
+    "lo": 0.5796957671957672,
+    "n_draws": 10000,
+    "point": 0.625
+   },
+   "t1|exa|other_gain": {
+    "hi": 0.11574074074074074,
+    "lo": 0.04761904761904767,
+    "n_draws": 10000,
+    "point": 0.08035714285714282
+   },
+   "t1|exa|own_acc": {
+    "hi": 0.771164021164021,
+    "lo": 0.6666335978835981,
+    "n_draws": 10000,
+    "point": 0.7195767195767195
+   },
+   "t1|exa|own_gain": {
+    "hi": 0.1428571428571428,
+    "lo": 0.05291005291005302,
+    "n_draws": 10000,
+    "point": 0.09656084656084651
+   },
+   "t1|keenable|other_acc": {
+    "hi": 0.6888227513227513,
+    "lo": 0.6011904761904762,
+    "n_draws": 10000,
+    "point": 0.6455026455026455
+   },
+   "t1|keenable|other_gain": {
+    "hi": 0.11805555555555557,
+    "lo": 0.053571428571428575,
+    "n_draws": 10000,
+    "point": 0.0849867724867725
+   },
+   "t1|keenable|own_acc": {
+    "hi": 0.6891534391534391,
+    "lo": 0.5740740740740741,
+    "n_draws": 10000,
+    "point": 0.6322751322751322
+   },
+   "t1|keenable|own_gain": {
+    "hi": 0.11640211640211628,
+    "lo": 0.03171296296296315,
+    "n_draws": 10000,
+    "point": 0.07275132275132268
+   },
+   "t1|no_search|other_acc": {
+    "hi": 0.6452447089947091,
+    "lo": 0.5518518518518519,
+    "n_draws": 10000,
+    "point": 0.5986772486772487
+   },
+   "t1|no_search|other_gain": {
+    "hi": 0.06322751322751324,
+    "lo": 0.01640211640211643,
+    "n_draws": 10000,
+    "point": 0.03835978835978833
+   },
+   "t1|no_search|own_acc": {
+    "hi": 0.24470899470899468,
+    "lo": 0.15343915343915346,
+    "n_draws": 10000,
+    "point": 0.1984126984126984
+   },
+   "t1|no_search|own_gain": {
+    "hi": 0.06481481481481483,
+    "lo": 0.01719576719576718,
+    "n_draws": 10000,
+    "point": 0.03968253968253968
+   },
+   "t1|offline_pool|other_acc": {
+    "hi": 0.696031746031746,
+    "lo": 0.6079365079365079,
+    "n_draws": 10000,
+    "point": 0.6526455026455026
+   },
+   "t1|offline_pool|other_gain": {
+    "hi": 0.1288359788359788,
+    "lo": 0.05899470899470897,
+    "n_draws": 10000,
+    "point": 0.0923280423280423
+   },
+   "t1|parallel|other_acc": {
+    "hi": 0.6726190476190477,
+    "lo": 0.5806878306878307,
+    "n_draws": 10000,
+    "point": 0.6266534391534391
+   },
+   "t1|parallel|other_gain": {
+    "hi": 0.11408730158730158,
+    "lo": 0.046626984126984086,
+    "n_draws": 10000,
+    "point": 0.07903439153439153
+   },
+   "t1|parallel|own_acc": {
+    "hi": 0.7380952380952381,
+    "lo": 0.6335978835978836,
+    "n_draws": 10000,
+    "point": 0.6865079365079364
+   },
+   "t1|parallel|own_gain": {
+    "hi": 0.11904761904761918,
+    "lo": 0.031746031746031744,
+    "n_draws": 10000,
+    "point": 0.07539682539682524
+   },
+   "t1|perplexity|other_acc": {
+    "hi": 0.6769179894179894,
+    "lo": 0.5886243386243386,
+    "n_draws": 10000,
+    "point": 0.6329365079365079
+   },
+   "t1|perplexity|other_gain": {
+    "hi": 0.11011904761904756,
+    "lo": 0.043320105820105786,
+    "n_draws": 10000,
+    "point": 0.07539682539682538
+   },
+   "t1|perplexity|own_acc": {
+    "hi": 0.7182539682539683,
+    "lo": 0.6071428571428571,
+    "n_draws": 10000,
+    "point": 0.6626984126984127
+   },
+   "t1|perplexity|own_gain": {
+    "hi": 0.13492063492063494,
+    "lo": 0.04761904761904767,
+    "n_draws": 10000,
+    "point": 0.09126984126984128
+   },
+   "t1|serper|other_acc": {
+    "hi": 0.7050264550264551,
+    "lo": 0.6111111111111112,
+    "n_draws": 10000,
+    "point": 0.6583994708994708
+   },
+   "t1|serper|other_gain": {
+    "hi": 0.10152116402116398,
+    "lo": 0.036375661375661394,
+    "n_draws": 10000,
+    "point": 0.0671296296296296
+   },
+   "t1|serper|own_acc": {
+    "hi": 0.5264550264550265,
+    "lo": 0.41269841269841273,
+    "n_draws": 10000,
+    "point": 0.46957671957671954
+   },
+   "t1|serper|own_gain": {
+    "hi": 0.08333333333333326,
+    "lo": -0.015873015873015872,
+    "n_draws": 10000,
+    "point": 0.033068783068783025
+   },
+   "t1|untrained|other_acc": {
+    "hi": 0.6079365079365079,
+    "lo": 0.5126984126984127,
+    "n_draws": 10000,
+    "point": 0.5603174603174603
+   }
+  }
+ },
+ "search_failures_exam": {
+  "exa": {
+   "blocked_results": 175,
+   "failures": 0,
+   "rate": 0.0,
+   "searches": 5363
+  },
+  "keenable": {
+   "blocked_results": 237,
+   "failures": 2,
+   "rate": 0.00036859565057132326,
+   "searches": 5426
+  },
+  "no_search": {
+   "blocked_results": 0,
+   "failures": 0,
+   "rate": null,
+   "searches": 0
+  },
+  "parallel": {
+   "blocked_results": 231,
+   "failures": 0,
+   "rate": 0.0,
+   "searches": 5334
+  },
+  "perplexity": {
+   "blocked_results": 2018,
+   "failures": 0,
+   "rate": 0.0,
+   "searches": 5384
+  },
+  "serper": {
+   "blocked_results": 274,
+   "failures": 0,
+   "rate": 0.0,
+   "searches": 5533
+  }
+ },
+ "secondary_vendors": {
+  "other_tools_score": {},
+  "pairs": {},
+  "vendors": {}
+ },
+ "seed_spread": {
+  "exa": {
+   "noise_sd_per_seed": 0.008324510320448274,
+   "raw_sd": 0.00694444444444442,
+   "raw_sd_hi": 0.02038885441751378,
+   "raw_sd_lo": 0.0017183043725881658,
+   "seeds": 3,
+   "tau_hat": 0.0,
+   "tau_hat_hi": 0.01863459166326579,
+   "tau_hat_lo": 0.0
+  },
+  "keenable": {
+   "noise_sd_per_seed": 0.007677998898579479,
+   "raw_sd": 0.0020651448407402037,
+   "raw_sd_hi": 0.015400966960575418,
+   "raw_sd_lo": 0.0011455362483921746,
+   "seeds": 3,
+   "tau_hat": 0.0,
+   "tau_hat_hi": 0.013050631524877733,
+   "tau_hat_lo": 0.0
+  },
+  "no_search": {
+   "noise_sd_per_seed": 0.00668050968928081,
+   "raw_sd": 0.009198591878684529,
+   "raw_sd_hi": 0.02081726515651422,
+   "raw_sd_lo": 0.0020998026278290535,
+   "seeds": 3,
+   "tau_hat": 0.006323360091124512,
+   "tau_hat_hi": 0.019378380373174815,
+   "tau_hat_lo": 0.0
+  },
+  "offline_pool": {
+   "noise_sd_per_seed": 0.00778932303682201,
+   "raw_sd": 0.010568774791237046,
+   "raw_sd_hi": 0.023260874428179076,
+   "raw_sd_lo": 0.002749286996140937,
+   "seeds": 3,
+   "tau_hat": 0.007143209867834041,
+   "tau_hat_hi": 0.021788221318895202,
+   "tau_hat_lo": 0.0
+  },
+  "parallel": {
+   "noise_sd_per_seed": 0.008923131793892203,
+   "raw_sd": 0.008946924112743806,
+   "raw_sd_hi": 0.023504961855971927,
+   "raw_sd_lo": 0.0020651448407402037,
+   "seeds": 3,
+   "tau_hat": 0.0006520506636962048,
+   "tau_hat_hi": 0.021646056912186698,
+   "tau_hat_lo": 0.0
+  },
+  "perplexity": {
+   "noise_sd_per_seed": 0.007641508174590259,
+   "raw_sd": 0.004960317460317443,
+   "raw_sd_hi": 0.017077713404332485,
+   "raw_sd_lo": 0.0015154020155277194,
+   "seeds": 3,
+   "tau_hat": 0.0,
+   "tau_hat_hi": 0.015370605862691285,
+   "tau_hat_lo": 0.0
+  },
+  "serper": {
+   "noise_sd_per_seed": 0.009073052065789535,
+   "raw_sd": 0.013469187734402326,
+   "raw_sd_hi": 0.027319298349633456,
+   "raw_sd_lo": 0.00447346205637196,
+   "seeds": 3,
+   "tau_hat": 0.00995483522897523,
+   "tau_hat_hi": 0.025392573848123517,
+   "tau_hat_lo": 0.0
+  }
+ },
+ "seed_spread_primary_vendors_rms_tau_hat": 0.0044614776588944825,
+ "settings": {
+  "alpha": 0.05,
+  "boot_seed": 20261201,
+  "equivalence_margin": 0.04,
+  "min_primary_vendors": 3,
+  "n_boot": 10000,
+  "n_perm": 10000,
+  "perm_seed": 20261202
+ },
+ "training": {
+  "excluded_attempts": [
+   {
+    "reason": "exit 3, paused_null_rewards (Jev HTTP 400 'Unknown model' 2026-11-26T00:33:56Z-00:33:58Z)",
+    "replaced_by": "parallel-s20261122 (session 2, from update 0)",
+    "run": "failed/parallel-s20261122.attempt1"
+   },
+   {
+    "reason": "exit 3, paused_null_rewards (Jev HTTP 400 'Unknown model' 2026-11-26T00:35:36Z-00:35:41Z)",
+    "replaced_by": "no_search-s20261122 (session 2, from update 0)",
+    "run": "failed/no_search-s20261122.attempt1"
+   }
+  ],
+  "incomplete_or_failed": [],
+  "missing_runs": [],
+  "per_run": [
+   {
+    "arm": "keenable",
+    "learning_last5_minus_first5": -0.028124999999999956,
+    "needs_review_total": 0,
+    "search_calls": 1636,
+    "search_failure_rate": 0.0,
+    "search_failures": 0,
+    "searches_per_attempt": 0.8520833333333333,
+    "seed": 20261121,
+    "status": "complete",
+    "updates": "30/30"
+   },
+   {
+    "arm": "keenable",
+    "learning_last5_minus_first5": 0.078125,
+    "needs_review_total": 0,
+    "search_calls": 1846,
+    "search_failure_rate": 0.0,
+    "search_failures": 0,
+    "searches_per_attempt": 0.9614583333333333,
+    "seed": 20261122,
+    "status": "complete",
+    "updates": "30/30"
+   },
+   {
+    "arm": "keenable",
+    "learning_last5_minus_first5": 0.015625,
+    "needs_review_total": 0,
+    "search_calls": 1819,
+    "search_failure_rate": 0.0,
+    "search_failures": 0,
+    "searches_per_attempt": 0.9473958333333333,
+    "seed": 20261123,
+    "status": "complete",
+    "updates": "30/30"
+   },
+   {
+    "arm": "exa",
+    "learning_last5_minus_first5": 0.11562499999999998,
+    "needs_review_total": 0,
+    "search_calls": 1821,
+    "search_failure_rate": 0.0,
+    "search_failures": 0,
+    "searches_per_attempt": 0.9484375,
+    "seed": 20261121,
+    "status": "complete",
+    "updates": "30/30"
+   },
+   {
+    "arm": "serper",
+    "learning_last5_minus_first5": 0.07500000000000001,
+    "needs_review_total": 1,
+    "search_calls": 1654,
+    "search_failure_rate": 0.0,
+    "search_failures": 0,
+    "searches_per_attempt": 0.8614583333333333,
+    "seed": 20261121,
+    "status": "complete",
+    "updates": "30/30"
+   },
+   {
+    "arm": "perplexity",
+    "learning_last5_minus_first5": 0.15000000000000002,
+    "needs_review_total": 0,
+    "search_calls": 1879,
+    "search_failure_rate": 0.0,
+    "search_failures": 0,
+    "searches_per_attempt": 0.9786458333333333,
+    "seed": 20261121,
+    "status": "complete",
+    "updates": "30/30"
+   },
+   {
+    "arm": "parallel",
+    "learning_last5_minus_first5": 0.09687499999999993,
+    "needs_review_total": 0,
+    "search_calls": 1805,
+    "search_failure_rate": 0.0,
+    "search_failures": 0,
+    "searches_per_attempt": 0.9401041666666666,
+    "seed": 20261121,
+    "status": "complete",
+    "updates": "30/30"
+   },
+   {
+    "arm": "no_search",
+    "learning_last5_minus_first5": -0.06562499999999999,
+    "needs_review_total": 0,
+    "search_calls": 0,
+    "search_failure_rate": null,
+    "search_failures": 0,
+    "searches_per_attempt": 0.0,
+    "seed": 20261121,
+    "status": "complete",
+    "updates": "30/30"
+   },
+   {
+    "arm": "offline_pool",
+    "learning_last5_minus_first5": 0.275,
+    "needs_review_total": 0,
+    "search_calls": 1795,
+    "search_failure_rate": 0.0,
+    "search_failures": 0,
+    "searches_per_attempt": 0.9348958333333334,
+    "seed": 20261121,
+    "status": "complete",
+    "updates": "30/30"
+   },
+   {
+    "arm": "exa",
+    "learning_last5_minus_first5": 0.140625,
+    "needs_review_total": 0,
+    "search_calls": 1795,
+    "search_failure_rate": 0.0,
+    "search_failures": 0,
+    "searches_per_attempt": 0.9348958333333334,
+    "seed": 20261122,
+    "status": "complete",
+    "updates": "30/30"
+   },
+   {
+    "arm": "serper",
+    "learning_last5_minus_first5": 0.10000000000000003,
+    "needs_review_total": 3,
+    "search_calls": 1811,
+    "search_failure_rate": 0.0,
+    "search_failures": 0,
+    "searches_per_attempt": 0.9432291666666667,
+    "seed": 20261122,
+    "status": "complete",
+    "updates": "30/30"
+   },
+   {
+    "arm": "perplexity",
+    "learning_last5_minus_first5": 0.13124999999999998,
+    "needs_review_total": 0,
+    "search_calls": 1801,
+    "search_failure_rate": 0.0,
+    "search_failures": 0,
+    "searches_per_attempt": 0.9380208333333333,
+    "seed": 20261122,
+    "status": "complete",
+    "updates": "30/30"
+   },
+   {
+    "arm": "parallel",
+    "learning_last5_minus_first5": 0.171875,
+    "needs_review_total": 0,
+    "search_calls": 1797,
+    "search_failure_rate": 0.0,
+    "search_failures": 0,
+    "searches_per_attempt": 0.9359375,
+    "seed": 20261122,
+    "status": "complete",
+    "updates": "30/30"
+   },
+   {
+    "arm": "no_search",
+    "learning_last5_minus_first5": 0.003124999999999989,
+    "needs_review_total": 0,
+    "search_calls": 0,
+    "search_failure_rate": null,
+    "search_failures": 0,
+    "searches_per_attempt": 0.0,
+    "seed": 20261122,
+    "status": "complete",
+    "updates": "30/30"
+   },
+   {
+    "arm": "offline_pool",
+    "learning_last5_minus_first5": -0.050000000000000044,
+    "needs_review_total": 0,
+    "search_calls": 1844,
+    "search_failure_rate": 0.0,
+    "search_failures": 0,
+    "searches_per_attempt": 0.9604166666666667,
+    "seed": 20261122,
+    "status": "complete",
+    "updates": "30/30"
+   },
+   {
+    "arm": "exa",
+    "learning_last5_minus_first5": 0.009374999999999911,
+    "needs_review_total": 0,
+    "search_calls": 1786,
+    "search_failure_rate": 0.0,
+    "search_failures": 0,
+    "searches_per_attempt": 0.9302083333333333,
+    "seed": 20261123,
+    "status": "complete",
+    "updates": "30/30"
+   },
+   {
+    "arm": "serper",
+    "learning_last5_minus_first5": 0.08124999999999999,
+    "needs_review_total": 2,
+    "search_calls": 1813,
+    "search_failure_rate": 0.0,
+    "search_failures": 0,
+    "searches_per_attempt": 0.9442708333333333,
+    "seed": 20261123,
+    "status": "complete",
+    "updates": "30/30"
+   },
+   {
+    "arm": "perplexity",
+    "learning_last5_minus_first5": 0.015625,
+    "needs_review_total": 0,
+    "search_calls": 1807,
+    "search_failure_rate": 0.0,
+    "search_failures": 0,
+    "searches_per_attempt": 0.9411458333333333,
+    "seed": 20261123,
+    "status": "complete",
+    "updates": "30/30"
+   },
+   {
+    "arm": "parallel",
+    "learning_last5_minus_first5": 0.025000000000000022,
+    "needs_review_total": 0,
+    "search_calls": 1795,
+    "search_failure_rate": 0.0,
+    "search_failures": 0,
+    "searches_per_attempt": 0.9348958333333334,
+    "seed": 20261123,
+    "status": "complete",
+    "updates": "30/30"
+   },
+   {
+    "arm": "no_search",
+    "learning_last5_minus_first5": -0.009374999999999994,
+    "needs_review_total": 0,
+    "search_calls": 0,
+    "search_failure_rate": null,
+    "search_failures": 0,
+    "searches_per_attempt": 0.0,
+    "seed": 20261123,
+    "status": "complete",
+    "updates": "30/30"
+   },
+   {
+    "arm": "offline_pool",
+    "learning_last5_minus_first5": 0.10624999999999996,
+    "needs_review_total": 0,
+    "search_calls": 1790,
+    "search_failure_rate": 0.0,
+    "search_failures": 0,
+    "searches_per_attempt": 0.9322916666666666,
+    "seed": 20261123,
+    "status": "complete",
+    "updates": "30/30"
+   }
+  ],
+  "skipped_vendors": []
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "runs": [
+  {
+   "run": "keenable-s20261121",
+   "arm": "keenable",
+   "seed": 20261121,
+   "status": "complete",
+   "updates": "30/30"
+  },
+  {
+   "run": "keenable-s20261122",
+   "arm": "keenable",
+   "seed": 20261122,
+   "status": "complete",
+   "updates": "30/30"
+  },
+  {
+   "run": "keenable-s20261123",
+   "arm": "keenable",
+   "seed": 20261123,
+   "status": "complete",
+   "updates": "30/30"
+  },
+  {
+   "run": "exa-s20261121",
+   "arm": "exa",
+   "seed": 20261121,
+   "status": "complete",
+   "updates": "30/30"
+  },
+  {
+   "run": "serper-s20261121",
+   "arm": "serper",
+   "seed": 20261121,
+   "status": "complete",
+   "updates": "30/30"
+  },
+  {
+   "run": "perplexity-s20261121",
+   "arm": "perplexity",
+   "seed": 20261121,
+   "status": "complete",
+   "updates": "30/30"
+  },
+  {
+   "run": "parallel-s20261121",
+   "arm": "parallel",
+   "seed": 20261121,
+   "status": "complete",
+   "updates": "30/30"
+  },
+  {
+   "run": "no_search-s20261121",
+   "arm": "no_search",
+   "seed": 20261121,
+   "status": "complete",
+   "updates": "30/30"
+  },
+  {
+   "run": "offline_pool-s20261121",
+   "arm": "offline_pool",
+   "seed": 20261121,
+   "status": "complete",
+   "updates": "30/30"
+  },
+  {
+   "run": "exa-s20261122",
+   "arm": "exa",
+   "seed": 20261122,
+   "status": "complete",
+   "updates": "30/30"
+  },
+  {
+   "run": "serper-s20261122",
+   "arm": "serper",
+   "seed": 20261122,
+   "status": "complete",
+   "updates": "30/30"
+  },
+  {
+   "run": "perplexity-s20261122",
+   "arm": "perplexity",
+   "seed": 20261122,
+   "status": "complete",
+   "updates": "30/30"
+  },
+  {
+   "run": "parallel-s20261122",
+   "arm": "parallel",
+   "seed": 20261122,
+   "status": "complete",
+   "updates": "30/30"
+  },
+  {
+   "run": "no_search-s20261122",
+   "arm": "no_search",
+   "seed": 20261122,
+   "status": "complete",
+   "updates": "30/30"
+  },
+  {
+   "run": "offline_pool-s20261122",
+   "arm": "offline_pool",
+   "seed": 20261122,
+   "status": "complete",
+   "updates": "30/30"
+  },
+  {
+   "run": "exa-s20261123",
+   "arm": "exa",
+   "seed": 20261123,
+   "status": "complete",
+   "updates": "30/30"
+  },
+  {
+   "run": "serper-s20261123",
+   "arm": "serper",
+   "seed": 20261123,
+   "status": "complete",
+   "updates": "30/30"
+  },
+  {
+   "run": "perplexity-s20261123",
+   "arm": "perplexity",
+   "seed": 20261123,
+   "status": "complete",
+   "updates": "30/30"
+  },
+  {
+   "run": "parallel-s20261123",
+   "arm": "parallel",
+   "seed": 20261123,
+   "status": "complete",
+   "updates": "30/30"
+  },
+  {
+   "run": "no_search-s20261123",
+   "arm": "no_search",
+   "seed": 20261123,
+   "status": "complete",
+   "updates": "30/30"
+  },
+  {
+   "run": "offline_pool-s20261123",
+   "arm": "offline_pool",
+   "seed": 20261123,
+   "status": "complete",
+   "updates": "30/30"
+  }
+ ],
+ "excluded_attempts": [
+  {
+   "run": "failed/parallel-s20261122.attempt1",
+   "reason": "exit 3, paused_null_rewards (Jev HTTP 400 'Unknown model' 2026-11-26T00:33:56Z-00:33:58Z)",
+   "replaced_by": "parallel-s20261122 (session 2, from update 0)"
+  },
+  {
+   "run": "failed/no_search-s20261122.attempt1",
+   "reason": "exit 3, paused_null_rewards (Jev HTTP 400 'Unknown model' 2026-11-26T00:35:36Z-00:35:41Z)",
+   "replaced_by": "no_search-s20261122 (session 2, from update 0)"
+  }
+ ]
+}

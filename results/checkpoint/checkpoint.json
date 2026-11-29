@@ -1,0 +1,379 @@
+{
+ "boot_seed": 20261201,
+ "conditions": [
+  "keenable",
+  "no_search"
+ ],
+ "grader": "codex",
+ "inputs": {
+  "config_sha256": "9ae26758f829ceecd6b77d5439f1b3ffe54e638a7a7ceb6d072870c333d5bf9b",
+  "exam_rows": 2016,
+  "questions_sha256": "c6e38e3a098c9fd33a034693f6f22cc9e3800a867ee3e0117e08a42f07af228b",
+  "script_sha256": "0fe0aae579ac59abe5d611def7f908028cff26c440c3330f84a612585a43d06d"
+ },
+ "interval_note": "per-seed values: questions resampled within dataset, seeds fixed; means over seeds: questions and seeds resampled (rule 2.8)",
+ "missing_answers": {},
+ "n_boot": 10000,
+ "needs_review_codex": 5,
+ "seed_spread": {
+  "keenable": {
+   "noise_sd_per_seed": 0.009415165143378035,
+   "raw_sd": 0.015023567052381661,
+   "raw_sd_hi": 0.030993054269470802,
+   "raw_sd_lo": 0.004582144993568442,
+   "seeds": 3,
+   "tau_hat": 0.011707358041006822,
+   "tau_hat_hi": 0.029128227556814528,
+   "tau_hat_lo": 0.0
+  },
+  "no_search": {
+   "noise_sd_per_seed": 0.004595870870524649,
+   "raw_sd": 0.0022910724967842213,
+   "raw_sd_hi": 0.010499013139145206,
+   "raw_sd_lo": 0.0,
+   "seeds": 3,
+   "tau_hat": 0.0,
+   "tau_hat_hi": 0.008887471542329795,
+   "tau_hat_lo": 0.0
+  }
+ },
+ "seeds": [
+  20261121,
+  20261122,
+  20261123
+ ],
+ "spread_flag": {
+  "above": false,
+  "guide": "the 2-point line is a guide for the user's decision, not a rule; read it with the raw SD beside it and the gain over the untrained model with its interval. On simulated data with no true spread, tau_hat was above 2 points in 17% of replicates and the raw SD in 45%; three seeds give two degrees of freedom. This is an early reading (one arm, its own tool plus no_search), not the same quantity as section 11's spread (plan 4.3)",
+  "quantity": "tau_hat, keenable condition, pooled",
+  "statement": "a seed-to-seed spread above 2 points means the design is unlikely to detect a vendor spread under 8 points (plan section 11)",
+  "threshold": 0.02,
+  "value": 0.011707358041006822
+ },
+ "values": {
+  "hotpotqa|keenable|acc|20261121": {
+   "hi": 0.8333333333333334,
+   "lo": 0.6825396825396826,
+   "n_draws": 10000,
+   "point": 0.7619047619047619
+  },
+  "hotpotqa|keenable|acc|20261122": {
+   "hi": 0.8412698412698413,
+   "lo": 0.6984126984126984,
+   "n_draws": 10000,
+   "point": 0.7698412698412699
+  },
+  "hotpotqa|keenable|acc|20261123": {
+   "hi": 0.8492063492063492,
+   "lo": 0.7063492063492064,
+   "n_draws": 10000,
+   "point": 0.7777777777777778
+  },
+  "hotpotqa|keenable|acc|mean": {
+   "hi": 0.8412698412698413,
+   "lo": 0.6957671957671957,
+   "n_draws": 10000,
+   "point": 0.7698412698412698
+  },
+  "hotpotqa|keenable|acc|untrained": {
+   "hi": 0.8015873015873016,
+   "lo": 0.6428571428571429,
+   "n_draws": 10000,
+   "point": 0.7222222222222222
+  },
+  "hotpotqa|keenable|gain|20261121": {
+   "hi": 0.10317460317460314,
+   "lo": -0.015873015873015928,
+   "n_draws": 10000,
+   "point": 0.03968253968253965
+  },
+  "hotpotqa|keenable|gain|20261122": {
+   "hi": 0.10317460317460325,
+   "lo": -0.007936507936507908,
+   "n_draws": 10000,
+   "point": 0.04761904761904767
+  },
+  "hotpotqa|keenable|gain|20261123": {
+   "hi": 0.11904761904761896,
+   "lo": 0.0,
+   "n_draws": 10000,
+   "point": 0.05555555555555558
+  },
+  "hotpotqa|keenable|gain|mean": {
+   "hi": 0.10582010582010581,
+   "lo": -0.007936507936507908,
+   "n_draws": 10000,
+   "point": 0.04761904761904756
+  },
+  "hotpotqa|no_search|acc|20261121": {
+   "hi": 0.4126984126984127,
+   "lo": 0.24603174603174602,
+   "n_draws": 10000,
+   "point": 0.3253968253968254
+  },
+  "hotpotqa|no_search|acc|20261122": {
+   "hi": 0.4126984126984127,
+   "lo": 0.24603174603174602,
+   "n_draws": 10000,
+   "point": 0.3253968253968254
+  },
+  "hotpotqa|no_search|acc|20261123": {
+   "hi": 0.42063492063492064,
+   "lo": 0.25396825396825395,
+   "n_draws": 10000,
+   "point": 0.3333333333333333
+  },
+  "hotpotqa|no_search|acc|mean": {
+   "hi": 0.41269841269841273,
+   "lo": 0.24603174603174602,
+   "n_draws": 10000,
+   "point": 0.3280423280423281
+  },
+  "hotpotqa|no_search|acc|untrained": {
+   "hi": 0.36507936507936506,
+   "lo": 0.20634920634920634,
+   "n_draws": 10000,
+   "point": 0.2857142857142857
+  },
+  "hotpotqa|no_search|gain|20261121": {
+   "hi": 0.07936507936507936,
+   "lo": 0.007936507936507964,
+   "n_draws": 10000,
+   "point": 0.03968253968253971
+  },
+  "hotpotqa|no_search|gain|20261122": {
+   "hi": 0.07936507936507936,
+   "lo": 0.007936507936507964,
+   "n_draws": 10000,
+   "point": 0.03968253968253971
+  },
+  "hotpotqa|no_search|gain|20261123": {
+   "hi": 0.08730158730158732,
+   "lo": 0.015873015873015872,
+   "n_draws": 10000,
+   "point": 0.047619047619047616
+  },
+  "hotpotqa|no_search|gain|mean": {
+   "hi": 0.07936507936507936,
+   "lo": 0.010582010582010637,
+   "n_draws": 10000,
+   "point": 0.04232804232804238
+  },
+  "musique|keenable|acc|20261121": {
+   "hi": 0.5555555555555556,
+   "lo": 0.38095238095238093,
+   "n_draws": 10000,
+   "point": 0.46825396825396826
+  },
+  "musique|keenable|acc|20261122": {
+   "hi": 0.6031746031746031,
+   "lo": 0.42857142857142855,
+   "n_draws": 10000,
+   "point": 0.5158730158730159
+  },
+  "musique|keenable|acc|20261123": {
+   "hi": 0.5873015873015873,
+   "lo": 0.4126984126984127,
+   "n_draws": 10000,
+   "point": 0.5
+  },
+  "musique|keenable|acc|mean": {
+   "hi": 0.582010582010582,
+   "lo": 0.4074074074074074,
+   "n_draws": 10000,
+   "point": 0.4947089947089947
+  },
+  "musique|keenable|acc|untrained": {
+   "hi": 0.48412698412698413,
+   "lo": 0.30952380952380953,
+   "n_draws": 10000,
+   "point": 0.3968253968253968
+  },
+  "musique|keenable|gain|20261121": {
+   "hi": 0.13492063492063489,
+   "lo": 0.015873015873015872,
+   "n_draws": 10000,
+   "point": 0.07142857142857145
+  },
+  "musique|keenable|gain|20261122": {
+   "hi": 0.18253968253968256,
+   "lo": 0.06349206349206349,
+   "n_draws": 10000,
+   "point": 0.11904761904761912
+  },
+  "musique|keenable|gain|20261123": {
+   "hi": 0.15873015873015878,
+   "lo": 0.047619047619047616,
+   "n_draws": 10000,
+   "point": 0.1031746031746032
+  },
+  "musique|keenable|gain|mean": {
+   "hi": 0.15873015873015883,
+   "lo": 0.03968253968253965,
+   "n_draws": 10000,
+   "point": 0.0978835978835979
+  },
+  "musique|no_search|acc|20261121": {
+   "hi": 0.0873015873015873,
+   "lo": 0.015873015873015872,
+   "n_draws": 10000,
+   "point": 0.047619047619047616
+  },
+  "musique|no_search|acc|20261122": {
+   "hi": 0.0873015873015873,
+   "lo": 0.015873015873015872,
+   "n_draws": 10000,
+   "point": 0.047619047619047616
+  },
+  "musique|no_search|acc|20261123": {
+   "hi": 0.0873015873015873,
+   "lo": 0.015873015873015872,
+   "n_draws": 10000,
+   "point": 0.047619047619047616
+  },
+  "musique|no_search|acc|mean": {
+   "hi": 0.08730158730158728,
+   "lo": 0.015873015873015872,
+   "n_draws": 10000,
+   "point": 0.047619047619047616
+  },
+  "musique|no_search|acc|untrained": {
+   "hi": 0.06349206349206349,
+   "lo": 0.007936507936507936,
+   "n_draws": 10000,
+   "point": 0.031746031746031744
+  },
+  "musique|no_search|gain|20261121": {
+   "hi": 0.03968253968253968,
+   "lo": 0.0,
+   "n_draws": 10000,
+   "point": 0.015873015873015872
+  },
+  "musique|no_search|gain|20261122": {
+   "hi": 0.03968253968253968,
+   "lo": 0.0,
+   "n_draws": 10000,
+   "point": 0.015873015873015872
+  },
+  "musique|no_search|gain|20261123": {
+   "hi": 0.03968253968253968,
+   "lo": 0.0,
+   "n_draws": 10000,
+   "point": 0.015873015873015872
+  },
+  "musique|no_search|gain|mean": {
+   "hi": 0.03968253968253968,
+   "lo": 0.0,
+   "n_draws": 10000,
+   "point": 0.015873015873015872
+  },
+  "pooled|keenable|acc|20261121": {
+   "hi": 0.6706349206349206,
+   "lo": 0.5555555555555556,
+   "n_draws": 10000,
+   "point": 0.6150793650793651
+  },
+  "pooled|keenable|acc|20261122": {
+   "hi": 0.6984126984126984,
+   "lo": 0.5833333333333334,
+   "n_draws": 10000,
+   "point": 0.6428571428571429
+  },
+  "pooled|keenable|acc|20261123": {
+   "hi": 0.6944444444444444,
+   "lo": 0.5833333333333334,
+   "n_draws": 10000,
+   "point": 0.6388888888888888
+  },
+  "pooled|keenable|acc|mean": {
+   "hi": 0.6891534391534391,
+   "lo": 0.5740740740740741,
+   "n_draws": 10000,
+   "point": 0.6322751322751322
+  },
+  "pooled|keenable|acc|untrained": {
+   "hi": 0.6190476190476191,
+   "lo": 0.5,
+   "n_draws": 10000,
+   "point": 0.5595238095238095
+  },
+  "pooled|keenable|gain|20261121": {
+   "hi": 0.09920634920634919,
+   "lo": 0.011904761904761973,
+   "n_draws": 10000,
+   "point": 0.05555555555555558
+  },
+  "pooled|keenable|gain|20261122": {
+   "hi": 0.12698412698412698,
+   "lo": 0.04365079365079361,
+   "n_draws": 10000,
+   "point": 0.08333333333333337
+  },
+  "pooled|keenable|gain|20261123": {
+   "hi": 0.12301587301587302,
+   "lo": 0.03968253968253965,
+   "n_draws": 10000,
+   "point": 0.0793650793650793
+  },
+  "pooled|keenable|gain|mean": {
+   "hi": 0.11640211640211628,
+   "lo": 0.03171296296296315,
+   "n_draws": 10000,
+   "point": 0.07275132275132268
+  },
+  "pooled|no_search|acc|20261121": {
+   "hi": 0.23015873015873015,
+   "lo": 0.14285714285714285,
+   "n_draws": 10000,
+   "point": 0.1865079365079365
+  },
+  "pooled|no_search|acc|20261122": {
+   "hi": 0.23412698412698413,
+   "lo": 0.14285714285714285,
+   "n_draws": 10000,
+   "point": 0.1865079365079365
+  },
+  "pooled|no_search|acc|20261123": {
+   "hi": 0.23809523809523808,
+   "lo": 0.14682539682539683,
+   "n_draws": 10000,
+   "point": 0.19047619047619047
+  },
+  "pooled|no_search|acc|mean": {
+   "hi": 0.2341269841269841,
+   "lo": 0.14417989417989419,
+   "n_draws": 10000,
+   "point": 0.18783068783068782
+  },
+  "pooled|no_search|acc|untrained": {
+   "hi": 0.20238095238095238,
+   "lo": 0.11904761904761904,
+   "n_draws": 10000,
+   "point": 0.15873015873015872
+  },
+  "pooled|no_search|gain|20261121": {
+   "hi": 0.047619047619047616,
+   "lo": 0.007936507936507936,
+   "n_draws": 10000,
+   "point": 0.02777777777777779
+  },
+  "pooled|no_search|gain|20261122": {
+   "hi": 0.047619047619047616,
+   "lo": 0.007936507936507936,
+   "n_draws": 10000,
+   "point": 0.02777777777777779
+  },
+  "pooled|no_search|gain|20261123": {
+   "hi": 0.05555555555555555,
+   "lo": 0.01190476190476189,
+   "n_draws": 10000,
+   "point": 0.031746031746031744
+  },
+  "pooled|no_search|gain|mean": {
+   "hi": 0.05026455026455026,
+   "lo": 0.01058201058201061,
+   "n_draws": 10000,
+   "point": 0.0291005291005291
+  }
+ }
+}

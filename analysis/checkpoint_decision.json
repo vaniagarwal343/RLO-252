@@ -1,0 +1,5 @@
+{
+ "date": "2026-11-27",
+ "decision": "continue with the full exam",
+ "reason": "With Keenable search, training raised accuracy by 7.3 points [3.2, 11.6] over the untrained model. The seed-to-seed spread estimate is 1.2 points, below the 2-point guide. Codex and Jev agreed on 97.9% of answers and no answer was missing."
+}
